@@ -650,7 +650,7 @@
         "image": "shopify://shop_images/CANTINFLAS_CARTOON.png",
         "image_position": "right",
         "alignment": "center",
-        "desktop_size": 70,
+        "desktop_size": 90,
         "mobile_size": 32,
         "image_width": 128,
         "vertical_padding": 28
