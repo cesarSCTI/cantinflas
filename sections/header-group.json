@@ -116,10 +116,8 @@
       "type": "page-header-logo-banner",
       "custom_css": [],
       "settings": {
-        "logo_image": "shopify://shop_images/logo-Cantinflas-Oficial-blanco.png",
+        "logo_image": "shopify://shop_images/Group_2756.png",
         "video_hosted": "shopify://files/videos/Video 1.mp4",
-        "image_hosted": "shopify://shop_images/banner-Cantinflas-home-min.png",
-        "image_hosted_mobile": "shopify://shop_images/banner-Cantinflas-home-responsivo-nuevo-min.png",
         "additional_text": "",
         "button_style": "link",
         "button_label": "",
@@ -128,7 +126,7 @@
         "button_link_in_new_window": false,
         "color-body-text": "#ffffff",
         "color-overlay": "#000000",
-        "color-overlay-opacity": 0
+        "color-overlay-opacity": 25
       }
     },
     "notification_popup_LER4nx": {
