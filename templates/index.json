@@ -35,9 +35,7 @@
     },
     "featured": {
       "type": "featured-collection",
-      "custom_css": [
-        ".card__price span {color: #2b3d8f !important;}"
-      ],
+      "custom_css": [],
       "settings": {
         "xd_link_label": "Ir a productos",
         "xd_link": "shopify://collections/mas-vendidos",
