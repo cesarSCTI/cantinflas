@@ -77,7 +77,12 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    text-align: center;
     text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: max-content;
+    max-width: none;
     {% if section.settings.xd_btn_align_mobile == 'full' %}width: 100%;{% endif %}
   }
 
@@ -91,6 +96,8 @@
     }
     #shopify-section-{{ section.id }} .cantinflas-featured-head > .cantinflas-featured-action {
       justify-content: flex-end;
+      min-width: max-content;
+      width: auto;
     }
     #shopify-section-{{ section.id }} .cantinflas-featured-btn {
       width: auto;
