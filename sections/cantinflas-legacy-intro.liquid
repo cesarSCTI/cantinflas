@@ -43,8 +43,10 @@
   --cl-copy-column: {{ 100 | minus: section.settings.heading_width }}fr;
   --cl-max: {{ section.settings.content_width }}px;
   --cl-gap: {{ section.settings.column_gap }}px;
-  --cl-padding: {{ section.settings.padding }}px;
-  --cl-mobile-padding: {{ section.settings.mobile_padding }}px;
+  --cl-pt-desktop: {{ section.settings.padding_top_desktop }}px;
+  --cl-pb-desktop: {{ section.settings.padding_bottom_desktop }}px;
+  --cl-pt-mobile: {{ section.settings.padding_top_mobile }}px;
+  --cl-pb-mobile: {{ section.settings.padding_bottom_mobile }}px;
   --cl-image-opacity: {{ section.settings.image_opacity | divided_by: 100.0 }};
 ">
   {% if section.settings.background_image != blank %}
@@ -68,7 +70,8 @@
     position: relative;
     isolation: isolate;
     background: var(--cl-background);
-    padding-block: var(--cl-mobile-padding);
+    padding-top: var(--cl-pt-mobile);
+    padding-bottom: var(--cl-pb-mobile);
   }
   .cantinflas-legacy-intro__background {
     position: absolute;
@@ -111,7 +114,7 @@
     .cantinflas-legacy-intro--text-first .cantinflas-legacy-intro__copy { order: -1; }
   }
   @media (min-width: 750px) {
-    .cantinflas-legacy-intro { padding-block: var(--cl-padding); }
+    .cantinflas-legacy-intro { padding-top: var(--cl-pt-desktop); padding-bottom: var(--cl-pb-desktop); }
     .cantinflas-legacy-intro__grid {
       grid-template-columns: minmax(0, var(--cl-title-column)) minmax(0, var(--cl-copy-column));
       align-items: var(--cl-vertical);
@@ -324,26 +327,11 @@
       "default": 48,
       "unit": "px"
     },
-    {
-      "type": "range",
-      "id": "padding",
-      "label": "Espacio vertical escritorio",
-      "min": 0,
-      "max": 200,
-      "step": 4,
-      "default": 72,
-      "unit": "px"
-    },
-    {
-      "type": "range",
-      "id": "mobile_padding",
-      "label": "Espacio vertical móvil",
-      "min": 0,
-      "max": 96,
-      "step": 2,
-      "default": 28,
-      "unit": "px"
-    },
+    {"type": "header", "content": "Padding de la sección"},
+    {"type": "range", "id": "padding_top_desktop", "label": "Padding superior · Escritorio", "min": 0, "max": 240, "step": 4, "unit": "px", "default": 72},
+    {"type": "range", "id": "padding_bottom_desktop", "label": "Padding inferior · Escritorio", "min": 0, "max": 240, "step": 4, "unit": "px", "default": 72},
+    {"type": "range", "id": "padding_top_mobile", "label": "Padding superior · Móvil", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 28},
+    {"type": "range", "id": "padding_bottom_mobile", "label": "Padding inferior · Móvil", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 28},
 
     {"type": "header", "content": "Texto de cierre"},
     {"type": "inline_richtext", "id": "closing_text", "label": "Texto", "default": "Su legado también vive en la cultura actual.", "info": "Puedes usar negritas, cursivas y enlaces. Déjalo vacío para ocultarlo."},

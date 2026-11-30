@@ -1304,7 +1304,7 @@
         "piece1": {
           "type": "image",
           "settings": {
-            "xd_process_photo": false,
+            "xd_process_photo": true,
             "xd_step_text": "",
             "xd_step_color": "",
             "desktop_image": "shopify://shop_images/img-peliculas-legado.png",
@@ -1321,7 +1321,7 @@
         "piece2": {
           "type": "image",
           "settings": {
-            "xd_process_photo": false,
+            "xd_process_photo": true,
             "xd_step_text": "",
             "xd_step_color": "",
             "desktop_image": "shopify://shop_images/img-frases-cantinflas.png",
