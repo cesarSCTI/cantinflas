@@ -143,12 +143,12 @@
         "xd_padding_bottom_desktop": 100,
         "xd_padding_x_desktop": 0,
         "xd_padding_top_mobile": 48,
-        "xd_padding_bottom_mobile": 48,
+        "xd_padding_bottom_mobile": 60,
         "xd_padding_x_mobile": 0,
         "xd_gap_heading_intro": 40,
         "xd_gap_intro_content": 22,
         "xd_gap_items_desktop": 60,
-        "xd_gap_items_mobile": 32
+        "xd_gap_items_mobile": 30
       }
     },
     "origins": {
@@ -235,6 +235,9 @@
         "piece3",
         "piece2"
       ],
+      "custom_css": [
+        "h2 {font-family: \"baga\", sans-serif !important;}"
+      ],
       "settings": {
         "heading_in_copy": false,
         "film_use_default_background": true,
@@ -251,7 +254,7 @@
         "heading_align": "center",
         "intro_align": "center",
         "intro_color": "",
-        "heading_size": 82,
+        "heading_size": 90,
         "heading_mobile": 36,
         "focus_image": "shopify://shop_images/img-Cantinflas-de_las_carpas_al_cine.png",
         "hotspot_full_width": false,
