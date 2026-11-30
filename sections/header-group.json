@@ -77,8 +77,8 @@
       "settings": {
         "xd_overlay": "all",
         "xd_overlay_bg": "rgba(0,0,0,0)",
-        "xd_surface_bg": "#252525",
-        "xd_overlay_text": "#ffffff",
+        "xd_surface_bg": "#FFFFFF",
+        "xd_overlay_text": "#000000",
         "xd_overlay_logo": true,
         "xd_text_controls": true,
         "xd_nav_color": "#252525",
