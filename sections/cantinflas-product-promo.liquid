@@ -65,6 +65,16 @@
     }
   }
 
+  /* Tamaño de la imagen del producto */
+  #shopify-section-{{ section.id }} .cantinflas-promo__product-image {
+    height: {{ section.settings.product_image_height_mobile }}px !important;
+  }
+  @media (min-width: 900px) {
+    #shopify-section-{{ section.id }} .cantinflas-promo__product-image {
+      height: {{ section.settings.product_image_height_desktop }}px !important;
+    }
+  }
+
   /* Botones: se anulan los estilos globales de "button" del tema (main.css) */
   #shopify-section-{{ section.id }} .cantinflas-promo__actions .cantinflas-promo__buy,
   #shopify-section-{{ section.id }} .cantinflas-promo__actions .cantinflas-promo__discover {
@@ -274,6 +284,26 @@
       "type": "image_picker",
       "id": "product_image",
       "label": "Imagen alternativa del producto"
+    },
+    {
+      "type": "range",
+      "id": "product_image_height_desktop",
+      "label": "Alto de la imagen del producto · Escritorio",
+      "min": 100,
+      "max": 900,
+      "step": 10,
+      "default": 460,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "product_image_height_mobile",
+      "label": "Alto de la imagen del producto · Móvil",
+      "min": 100,
+      "max": 600,
+      "step": 10,
+      "default": 280,
+      "unit": "px"
     },
     {
       "type": "text",
