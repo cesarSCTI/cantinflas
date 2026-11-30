@@ -170,7 +170,7 @@
         "copy": {
           "type": "text",
           "settings": {
-            "text": "<p><strong>Detrás de Cantinflas estaba Mario Moreno</strong></p><p>Actor, comediante y uno de los grandes referentes del cine mexicano, Mario Moreno creó un personaje que convirtió el ingenio, la picardía y una manera muy particular de hablar en una forma única de hacer comedia.<br><br>De las carpas de la Ciudad de México al cine y al reconocimiento internacional, su historia es mucho más grande que un personaje.</p>",
+            "text": "<h3><strong>Detrás de Cantinflas estaba Mario Moreno</strong></h3><p></p><p>Actor, comediante y uno de los grandes referentes del cine mexicano, Mario Moreno creó un personaje que convirtió el ingenio, la picardía y una manera muy particular de hablar en una forma única de hacer comedia.<br/><br/>De las carpas de la Ciudad de México al cine y al reconocimiento internacional, su historia es mucho más grande que un personaje.</p>",
             "disable_on_mobile": false
           }
         },
@@ -179,7 +179,7 @@
           "settings": {
             "button_select": "primary",
             "button_label": "Conoce su historia",
-            "button_link": "shopify://collections/all",
+            "button_link": "shopify://pages/cantinflas",
             "disable_on_mobile": false
           }
         }
@@ -190,7 +190,8 @@
         "button"
       ],
       "custom_css": [
-        "h2 {color: #c22921; font-size: 60px;}"
+        "h2 {color: #c22921; font-size: 90px;}",
+        "@media screen and (max-width: 769px) {h2 {font-size: 35px;}}"
       ],
       "settings": {
         "desktop_text_horizontal_position": "center",
