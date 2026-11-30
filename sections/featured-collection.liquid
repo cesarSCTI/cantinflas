@@ -13,11 +13,7 @@
       {% unless section.settings.xd_cards_align == 'inherit' %}text-align: {{ section.settings.xd_cards_align }};{% endunless %}
     }
 
-    /* ---- Encabezado: tamaño de título y padding lateral ---- */
-    #shopify-section-{{ section.id }} .cantinflas-featured-head {
-      padding-left: {{ section.settings.xd_head_padding_x_mobile }}px;
-      padding-right: {{ section.settings.xd_head_padding_x_mobile }}px;
-    }
+    /* ---- Encabezado: tamaño de título ---- */
     #shopify-section-{{ section.id }} .cantinflas-featured-head .headline__title {
       font-size: {{ section.settings.xd_title_size_mobile }}px;
     }
@@ -39,10 +35,6 @@
     }
 
     @media (min-width: 900px) {
-      #shopify-section-{{ section.id }} .cantinflas-featured-head {
-        padding-left: {{ section.settings.xd_head_padding_x_desktop }}px;
-        padding-right: {{ section.settings.xd_head_padding_x_desktop }}px;
-      }
       #shopify-section-{{ section.id }} .cantinflas-featured-head .headline__title {
         font-size: {{ section.settings.xd_title_size_desktop }}px;
       }
@@ -59,13 +51,23 @@
     grid-template-areas: "title" "intro" "action";
     row-gap: {{ section.settings.xd_head_gap }}px;
     margin-bottom: {{ section.settings.xd_head_margin_bottom }}px;
+    padding-left: {{ section.settings.xd_head_padding_x_mobile }}px !important;
+    padding-right: {{ section.settings.xd_head_padding_x_mobile }}px !important;
+    box-sizing: border-box;
   }
-  #shopify-section-{{ section.id }} .cantinflas-featured-head > .headline { grid-area: title; margin: 0; }
-  #shopify-section-{{ section.id }} .cantinflas-featured-head .headline__title { margin: 0; }
-  #shopify-section-{{ section.id }} .cantinflas-featured-head > .cantinflas-featured-intro { grid-area: intro; margin: 0; }
+  /* Se quita el padding propio del tema en título y subtítulo para que los 3 elementos compartan el mismo borde */
+  #shopify-section-{{ section.id }} .cantinflas-featured-head > .headline,
+  #shopify-section-{{ section.id }} .cantinflas-featured-head .headline__title,
+  #shopify-section-{{ section.id }} .cantinflas-featured-head > .cantinflas-featured-intro,
+  #shopify-section-{{ section.id }} .cantinflas-featured-head > .cantinflas-featured-action {
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  #shopify-section-{{ section.id }} .cantinflas-featured-head > .headline { grid-area: title; }
+  #shopify-section-{{ section.id }} .cantinflas-featured-head > .cantinflas-featured-intro { grid-area: intro; }
   #shopify-section-{{ section.id }} .cantinflas-featured-head > .cantinflas-featured-action {
     grid-area: action;
-    margin: 0;
     display: flex;
     {% case section.settings.xd_btn_align_mobile %}
       {% when 'center' %}justify-content: center;
@@ -89,6 +91,8 @@
   /* Escritorio: título y botón en la misma fila, botón centrado verticalmente al título */
   @media (min-width: 900px) {
     #shopify-section-{{ section.id }} .cantinflas-featured-head {
+      padding-left: {{ section.settings.xd_head_padding_x_desktop }}px !important;
+      padding-right: {{ section.settings.xd_head_padding_x_desktop }}px !important;
       grid-template-columns: minmax(0, 1fr) auto;
       grid-template-areas: "title action" "intro intro";
       column-gap: 32px;
@@ -372,7 +376,7 @@
     {"type": "select", "id": "xd_body_align", "label": "Alineación · Texto", "default": "inherit", "options": [{"value": "inherit", "label": "Tema"}, {"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
     {"type": "color", "id": "xd_cards_color", "label": "Color · Tarjetas"},
     {"type": "select", "id": "xd_cards_align", "label": "Alineación · Tarjetas", "default": "inherit", "options": [{"value": "inherit", "label": "Tema"}, {"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
-    {"type": "header", "content": "Encabezado (título, subtítulo y botón)", "info": "Tamaños y padding se aplican solo con 'Usar ajustes de texto del rediseño' activado."},
+    {"type": "header", "content": "Encabezado (título, subtítulo y botón)", "info": "El padding lateral siempre se aplica. Los tamaños del título solo con 'Usar ajustes de texto del rediseño' activado."},
     {"type": "range", "id": "xd_title_size_desktop", "label": "Tamaño del título · Escritorio", "min": 24, "max": 120, "step": 2, "unit": "px", "default": 64},
     {"type": "range", "id": "xd_title_size_mobile", "label": "Tamaño del título · Móvil", "min": 16, "max": 72, "step": 2, "unit": "px", "default": 36},
     {"type": "range", "id": "xd_head_padding_x_desktop", "label": "Padding lateral (izq./der.) · Escritorio", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 0},
