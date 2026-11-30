@@ -988,7 +988,8 @@
         "media_XLBJ4M"
       ],
       "custom_css": [
-        "h2 {font-family: \"baga\", sans-serif !important;}"
+        "h2 {font-family: \"baga\", sans-serif !important;}",
+        ".cantinflas-film__intro {width: 80% !important;}"
       ],
       "settings": {
         "heading": "Cantinflas en la Pantalla",
