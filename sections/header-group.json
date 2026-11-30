@@ -26,7 +26,7 @@
         "announcement_pHd987"
       ],
       "custom_css": [
-        ".wt-announcement {font-weight: bold !important;}"
+        ".wt-announcement {font-weight: bold !important; text-transform: uppercase; padding: 5px 0px;}"
       ],
       "settings": {
         "xd_text_controls": true,
@@ -74,6 +74,7 @@
       "block_order": [
         "column_W3ihtQ"
       ],
+      "custom_css": [],
       "settings": {
         "layout": "option_4",
         "sticky_header": true,
@@ -91,7 +92,7 @@
         "mobile_footer_menu": "",
         "transparent_logo": "shopify://shop_images/logo-Cantinflas-Oficial-blanco.png",
         "transparent_header_color": "#ffffff",
-        "show_country_selector": true,
+        "show_country_selector": false,
         "show_country_selector_label": false,
         "show_country_selector_flag": false,
         "show_language_selector": false,
