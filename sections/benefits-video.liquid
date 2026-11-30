@@ -7,6 +7,65 @@
 <script src="{{ 'video-reels.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
 
+{%- assign s = '#shopify-section-' | append: section.id -%}
+{% style %}
+  {% if section.settings.custom_type %}
+    /* ===== Tipografía · Móvil ===== */
+    {{ s }} .headline__title {
+      font-size: {{ section.settings.title_size_mobile }}px !important;
+      {% if section.settings.title_font != blank %}font-family: {{ section.settings.title_font }} !important;{% endif %}
+    }
+    {{ s }} .video-reels__intro,
+    {{ s }} .video-reels__intro :is(p, li) {
+      font-size: {{ section.settings.intro_size_mobile }}px !important;
+    }
+    {{ s }} .video-reels__text,
+    {{ s }} .video-reels__text :is(p, li, h1, h2, h3, h4, h5, h6) {
+      font-size: {{ section.settings.video_text_size_mobile }}px !important;
+    }
+
+    /* ===== Tipografía · Escritorio ===== */
+    @media (min-width: 750px) {
+      {{ s }} .headline__title {
+        font-size: {{ section.settings.title_size_desktop }}px !important;
+      }
+      {{ s }} .video-reels__intro,
+      {{ s }} .video-reels__intro :is(p, li) {
+        font-size: {{ section.settings.intro_size_desktop }}px !important;
+      }
+      {{ s }} .video-reels__text,
+      {{ s }} .video-reels__text :is(p, li, h1, h2, h3, h4, h5, h6) {
+        font-size: {{ section.settings.video_text_size_desktop }}px !important;
+      }
+    }
+  {% endif %}
+
+  {% if section.settings.custom_spacing %}
+    /* ===== Espacios · Móvil ===== */
+    {{ s }} .video-reels .headline {
+      margin-bottom: {% if section.settings.intro != blank %}{{ section.settings.gap_title_intro }}{% else %}{{ section.settings.gap_text_videos_mobile }}{% endif %}px !important;
+    }
+    {{ s }} .video-reels .headline__title { margin-bottom: 0 !important; }
+    {{ s }} .video-reels .video-reels__intro {
+      margin-bottom: {{ section.settings.gap_text_videos_mobile }}px !important;
+    }
+    {{ s }} .video-reels .video-reels__text {
+      margin-top: {{ section.settings.gap_video_caption }}px !important;
+    }
+    {{ s }} .video-reels .video-reels__text > :first-child { margin-top: 0; }
+
+    /* ===== Espacios · Escritorio ===== */
+    @media (min-width: 750px) {
+      {% if section.settings.intro == blank %}
+        {{ s }} .video-reels .headline { margin-bottom: {{ section.settings.gap_text_videos_desktop }}px !important; }
+      {% endif %}
+      {{ s }} .video-reels .video-reels__intro {
+        margin-bottom: {{ section.settings.gap_text_videos_desktop }}px !important;
+      }
+    }
+  {% endif %}
+{% endstyle %}
+
 {% assign background_rgb = section.settings['color-overlay'] | color_to_rgb %}
 {% assign text_rgb = section.settings['color-body-text'] | color_to_rgb %}
 
@@ -240,6 +299,22 @@
       "default": "body",
       "label": "t:sections.benefits-video.settings.text_style.label"
     },
+    {"type": "header", "content": "Tamaños de tipografía"},
+    {"type": "checkbox", "id": "custom_type", "label": "Personalizar tamaños", "info": "Apagado = se usan los tamaños del tema.", "default": false},
+    {"type": "range", "id": "title_size_desktop", "label": "Título · Escritorio", "min": 16, "max": 140, "step": 2, "unit": "px", "default": 56, "visible_if": "{{ section.settings.custom_type }}"},
+    {"type": "range", "id": "title_size_mobile", "label": "Título · Móvil", "min": 14, "max": 72, "step": 1, "unit": "px", "default": 32, "visible_if": "{{ section.settings.custom_type }}"},
+    {"type": "text", "id": "title_font", "label": "Título · Familia tipográfica", "info": "Ejemplo: \"baga\", sans-serif. Vacío = la del tema.", "visible_if": "{{ section.settings.custom_type }}"},
+    {"type": "range", "id": "intro_size_desktop", "label": "Introducción · Escritorio", "min": 10, "max": 40, "step": 1, "unit": "px", "default": 18, "visible_if": "{{ section.settings.custom_type }}"},
+    {"type": "range", "id": "intro_size_mobile", "label": "Introducción · Móvil", "min": 10, "max": 28, "step": 1, "unit": "px", "default": 15, "visible_if": "{{ section.settings.custom_type }}"},
+    {"type": "range", "id": "video_text_size_desktop", "label": "Texto de cada video · Escritorio", "min": 10, "max": 48, "step": 1, "unit": "px", "default": 18, "visible_if": "{{ section.settings.custom_type }}"},
+    {"type": "range", "id": "video_text_size_mobile", "label": "Texto de cada video · Móvil", "min": 10, "max": 32, "step": 1, "unit": "px", "default": 15, "visible_if": "{{ section.settings.custom_type }}"},
+
+    {"type": "header", "content": "Espacios"},
+    {"type": "checkbox", "id": "custom_spacing", "label": "Personalizar espacios", "info": "Apagado = se usan los espacios del tema.", "default": false},
+    {"type": "range", "id": "gap_title_intro", "label": "Entre título e introducción", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 16, "visible_if": "{{ section.settings.custom_spacing }}"},
+    {"type": "range", "id": "gap_text_videos_desktop", "label": "Entre textos y videos · Escritorio", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 40, "visible_if": "{{ section.settings.custom_spacing }}"},
+    {"type": "range", "id": "gap_text_videos_mobile", "label": "Entre textos y videos · Móvil", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 24, "visible_if": "{{ section.settings.custom_spacing }}"},
+    {"type": "range", "id": "gap_video_caption", "label": "Entre cada video y su texto", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 12, "visible_if": "{{ section.settings.custom_spacing }}"},
     {
       "type": "header",
       "content": "t:sections.global.colors",
