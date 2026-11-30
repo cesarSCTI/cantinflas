@@ -1371,7 +1371,7 @@
         "xd_process_heading_size": 80,
         "xd_process_heading_mobile": 30,
         "xd_process_body_size": 19,
-        "xd_process_radius": 16,
+        "xd_process_radius": 20,
         "xd_process_gradient": "",
         "layout": "image_first",
         "full-width-enabled": false,
