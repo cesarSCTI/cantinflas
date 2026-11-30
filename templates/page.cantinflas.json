@@ -1281,7 +1281,21 @@
         "content_width": 1740,
         "column_gap": 48,
         "padding": 80,
-        "mobile_padding": 48
+        "mobile_padding": 48,
+        "closing_text": "Su legado también vive en la cultura actual.",
+        "closing_color": "#ffffff",
+        "closing_font": "\"baga\", sans-serif",
+        "closing_size_desktop": 26,
+        "closing_size_mobile": 20,
+        "closing_weight": "700",
+        "closing_italic": false,
+        "closing_line_height": 120,
+        "closing_letter_spacing": 0,
+        "closing_align_desktop": "center",
+        "closing_align_mobile": "center",
+        "closing_gap_desktop": 60,
+        "closing_gap_mobile": 32,
+        "closing_max_width": 1740
       }
     },
     "legacy": {
@@ -1362,7 +1376,7 @@
         "image_ratio": "adapt",
         "desktop_text_horizontal_position": "left",
         "mobile_text_horizontal_position": "left",
-        "color-body-text": "#F4EDE1",
+        "color-body-text": "#f4ede1",
         "background_color": "#c22921",
         "margin-top": 0,
         "margin-bottom": 0
