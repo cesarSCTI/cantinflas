@@ -52,6 +52,9 @@
         "content",
         "social_sharing"
       ],
+      "custom_css": [
+        "h1 {font-family: baga, san serif !important;}"
+      ],
       "settings": {
         "margin-top": 48,
         "margin-bottom": 48
