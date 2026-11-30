@@ -74,7 +74,7 @@
           "settings": {
             "content": "",
             "desktop_text_horizontal_position": "center",
-            "badge_type": "payment_icons",
+            "badge_type": "image",
             "desktop_image": "shopify://shop_images/Group_4.png",
             "color-body-text": "rgba(0,0,0,0)",
             "background_color": "rgba(0,0,0,0)"

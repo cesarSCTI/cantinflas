@@ -164,7 +164,7 @@
         "feature_tags_44iTGm"
       ],
       "custom_css": [
-        ".wt-product__add-to-cart_form .shopify-payment-button__button--unbranded {background: #36845D !important; border-color: #36845D !important;}"
+        ".wt-product__add-to-cart_form .shopify-payment-button__button--unbranded {background: #36845d !important; border-color: #36845d !important;}"
       ],
       "settings": {
         "xd_tequila_design": true,
