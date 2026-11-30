@@ -33,9 +33,7 @@
         "piece1",
         "piece2"
       ],
-      "custom_css": [
-        "h {color: blue;}"
-      ],
+      "custom_css": [],
       "settings": {
         "section_width": "regular",
         "desktop_text_horizontal_position": "center",
