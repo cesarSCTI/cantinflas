@@ -1111,7 +1111,9 @@
       ],
       "custom_css": [
         ".cantinflas-journey article:last-of-type {background: linear-gradient( 180deg, rgba(255, 255, 255, 0) 20%, rgba(244, 237, 225, 1) 73% );}",
-        ".cantinflas-journey {padding-bottom: 0px;}"
+        ".cantinflas-journey {padding-bottom: 0px;}",
+        "h2 {font-family: \"baga\", sans-serif !important;}",
+        "h3 {font-family: \"baga\", sans-serif !important;}"
       ],
       "settings": {
         "heading": "De México para el Mundo",
