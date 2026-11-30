@@ -23,10 +23,10 @@
         "background": "#252525",
         "background_gradient": "",
         "text_color": "#ffffff",
-        "overlay": 0,
+        "overlay": 30,
         "heading_align": "left",
         "subheading_align": "left",
-        "heading_color": "",
+        "heading_color": "#F2B846",
         "subheading_color": "",
         "heading_size": 108,
         "heading_mobile": 42
@@ -57,8 +57,24 @@
         "text_mobile": 16,
         "content_width": 1740,
         "column_gap": 48,
-        "padding": 72,
-        "mobile_padding": 28
+        "padding_top_desktop": 72,
+        "padding_bottom_desktop": 72,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "closing_text": "Su legado también vive en la cultura actual.",
+        "closing_color": "#ffffff",
+        "closing_font": "\"baga\", sans-serif",
+        "closing_size_desktop": 32,
+        "closing_size_mobile": 20,
+        "closing_weight": "700",
+        "closing_italic": false,
+        "closing_line_height": 120,
+        "closing_letter_spacing": 0,
+        "closing_align_desktop": "center",
+        "closing_align_mobile": "center",
+        "closing_gap_desktop": 96,
+        "closing_gap_mobile": 32,
+        "closing_max_width": 1740
       }
     },
     "main": {
@@ -298,6 +314,8 @@
         "desktop_count": 0,
         "mobile_count": 0,
         "show_navigation": true,
+        "infinite_loop": false,
+        "autoplay": false,
         "navigation_color": "",
         "navigation_background": ""
       }
@@ -358,7 +376,7 @@
       ],
       "custom_css": [
         "h2 {font-size: 50px;}",
-        "p{font-size:16px !important;}"
+        "p {font-size: 16px !important;}"
       ],
       "name": "t:sections.benefits-video.name",
       "settings": {
