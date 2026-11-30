@@ -34,7 +34,7 @@
         "piece2"
       ],
       "custom_css": [
-        "h{color:blue;}"
+        "h {color: blue;}"
       ],
       "settings": {
         "section_width": "regular",
@@ -77,11 +77,11 @@
         "xd_buy_label": "Comprar",
         "xd_buy_background": "#c22921",
         "xd_buy_color": "#ffffff",
-        "products_per_page": 24,
+        "products_per_page": 36,
         "columns_mobile": "2",
         "columns_desktop": "4",
         "spacing_desktop": "24",
-        "full-width-enabled": false,
+        "full-width-enabled": true,
         "spacing_mobile": "12",
         "image_ratio": "portrait",
         "show_video": false,
@@ -106,7 +106,7 @@
         "image_CKCXhM": {
           "type": "image",
           "settings": {
-            "desktop_image": "shopify://shop_images/icono-envios.png",
+            "desktop_image": "shopify://shop_images/icono-atencion_personalizada.png",
             "select_icon": "bag",
             "heading": "Atención personalizada",
             "text": "<p>Expertos te ayudaran</p>",
@@ -116,7 +116,7 @@
         "image_VGUkeA": {
           "type": "image",
           "settings": {
-            "desktop_image": "shopify://shop_images/icono-contamos_con_garantia.png",
+            "desktop_image": "shopify://shop_images/icono-envios.png",
             "select_icon": "bag",
             "heading": "Envíos",
             "text": "<p>Rápidos y a tiempo</p>",
@@ -126,7 +126,7 @@
         "image_McECbz": {
           "type": "image",
           "settings": {
-            "desktop_image": "shopify://shop_images/icono-pago_seguro.png",
+            "desktop_image": "shopify://shop_images/icono-contamos_con_garantia.png",
             "select_icon": "bag",
             "heading": "Contamos con garantía",
             "text": "<p>Nuestra promesa para tí</p>",
@@ -136,7 +136,7 @@
         "image_LpU9LC": {
           "type": "image",
           "settings": {
-            "desktop_image": "shopify://shop_images/icono-atencion_personalizada.png",
+            "desktop_image": "shopify://shop_images/icono-pago_seguro.png",
             "select_icon": "bag",
             "heading": "Pago seguro",
             "text": "<p>Tus datos protegidos</p>",
