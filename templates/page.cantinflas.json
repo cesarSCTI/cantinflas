@@ -1,0 +1,1152 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "cantinflas-video-hero",
+      "settings": {
+        "heading": "Cantinflas",
+        "subheading": "El hombre, el personaje y una forma única de hacer reír.",
+        "video": "shopify://files/videos/Video 3.mp4",
+        "cover_asset": "",
+        "cover_width": 1920,
+        "cover_height": 1080,
+        "autoplay": true,
+        "alignment": "left",
+        "background": "#252525",
+        "background_gradient": "",
+        "text_color": "#ffffff",
+        "overlay": 0,
+        "heading_align": "left",
+        "subheading_align": "left",
+        "heading_color": "",
+        "subheading_color": "",
+        "heading_size": 108,
+        "heading_mobile": 42
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "compact-size-enabled": true,
+        "size_heading": 140,
+        "size_heading_mobile": 100,
+        "color-body-text": "rgba(0,0,0,0)",
+        "color-bg-overlay": "rgba(0,0,0,0)",
+        "color-overlay-opacity": 100,
+        "margin-top": 40,
+        "margin-bottom": 0
+      }
+    },
+    "person": {
+      "type": "cantinflas-editorial",
+      "blocks": {
+        "portrait": {
+          "type": "item",
+          "settings": {
+            "film_kicker": "",
+            "heading": "",
+            "text": "<p>Mario Moreno nació en la Ciudad de México en 1911. Desde joven fue una persona inquieta y versátil: practicó boxeo, trabajó como bailarín y cantante y pasó por distintos oficios antes de encontrar su camino en el espectáculo.<br/>Su entrada al mundo artístico ocurrió en las carpas, escenarios populares e itinerantes donde comenzó a trabajar como bailarín y poco a poco fue incorporándose a distintos números. Ahí descubrió su facilidad para conectar con el público y para hacer de la improvisación una parte esencial de su trabajo.<br/>Con el tiempo, Mario Moreno fue construyendo una carrera como comediante y actor, mientras aquel personaje que comenzaba a tomar forma frente al público se convertiría en Cantinflas.<br/><br/><strong>Así comenzó una trayectoria que lo llevaría de los escenarios populares a convertirse en una de las figuras más reconocidas del espectáculo mexicano.</strong></p>",
+            "image": "shopify://shop_images/Cantinflas-el_hombre_detras_del_personaje.png",
+            "label": "",
+            "link": "",
+            "image_asset": "",
+            "image_alt": "",
+            "image_width": 1080,
+            "image_height": 1080,
+            "title_align": "left",
+            "text_align": "left",
+            "button_align": "left",
+            "title_color": "",
+            "copy_color": "",
+            "card_color": "",
+            "button_color": "",
+            "hide_media": false,
+            "marker_x": 48,
+            "marker_y": 64,
+            "product": ""
+          }
+        }
+      },
+      "block_order": [
+        "portrait"
+      ],
+      "custom_css": [
+        "p strong {color: #2b3d8f; font-size: 16px;}",
+        " /*.cantinflas-editorial__item {align-items: flex-start;}.cantinflas-editorial__copy {display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch;}*/"
+      ],
+      "settings": {
+        "heading_in_copy": true,
+        "film_use_default_background": true,
+        "film_heading_line": "",
+        "film_kicker_color": "#c22921",
+        "card_purchase_buttons": false,
+        "card_purchase_bg": "#c22921",
+        "heading": "El hombre detrás del personaje",
+        "intro": "",
+        "layout": "alternating",
+        "background": "#ffffff",
+        "text_color": "#252525",
+        "accent": "#c22921",
+        "heading_align": "left",
+        "intro_align": "left",
+        "intro_color": "",
+        "heading_size": 52,
+        "heading_mobile": 32,
+        "hotspot_full_width": false,
+        "hotspot_overlay_copy": false,
+        "hotspot_anatomy_image": false,
+        "show_focus": false,
+        "collage_label_1": "",
+        "collage_link_1": "",
+        "collage_button_bg_1": "#36845d",
+        "collage_button_text_1": "#ffffff",
+        "collage_label_2": "",
+        "collage_link_2": "",
+        "collage_button_bg_2": "#252525",
+        "collage_button_text_2": "#ffffff",
+        "collage_motion": false,
+        "column_order": "text_first"
+      }
+    },
+    "origins": {
+      "type": "cantinflas-editorial",
+      "blocks": {
+        "piece1": {
+          "type": "item",
+          "settings": {
+            "film_kicker": "Donde todo comenzó",
+            "heading": "Carpas",
+            "text": "<p>Entre escenarios itinerantes, personajes y público, Mario Moreno comenzó a encontrar su propia forma de hacer comedia</p>",
+            "label": "",
+            "link": "",
+            "image_asset": "",
+            "image_alt": "",
+            "image_width": 1080,
+            "image_height": 1080,
+            "title_align": "right",
+            "text_align": "right",
+            "button_align": "left",
+            "title_color": "",
+            "copy_color": "",
+            "card_color": "",
+            "button_color": "",
+            "hide_media": true,
+            "marker_x": 48,
+            "marker_y": 64,
+            "product": ""
+          }
+        },
+        "piece3": {
+          "type": "item",
+          "settings": {
+            "film_kicker": "El personaje tomó forma.",
+            "heading": "Teatro",
+            "text": "<p>La experiencia sobre el escenario ayudó a construir la personalidad, los gestos y el lenguaje que harían reconocible a Cantinflas.</p>",
+            "label": "",
+            "link": "",
+            "image_asset": "",
+            "image_alt": "",
+            "image_width": 1080,
+            "image_height": 1080,
+            "title_align": "left",
+            "text_align": "left",
+            "button_align": "left",
+            "title_color": "",
+            "copy_color": "",
+            "card_color": "",
+            "button_color": "",
+            "hide_media": true,
+            "marker_x": 48,
+            "marker_y": 64,
+            "product": ""
+          }
+        },
+        "piece2": {
+          "type": "item",
+          "settings": {
+            "film_kicker": "Cantinflas llegó a la pantalla",
+            "heading": "Cine",
+            "text": "<p>El personaje que nació frente al público encontró un nuevo escenario y llegó a millones de espectadores.</p>",
+            "label": "",
+            "link": "",
+            "image_asset": "",
+            "image_alt": "",
+            "image_width": 1080,
+            "image_height": 1080,
+            "title_align": "right",
+            "text_align": "right",
+            "button_align": "left",
+            "title_color": "",
+            "copy_color": "",
+            "card_color": "",
+            "button_color": "",
+            "hide_media": true,
+            "marker_x": 48,
+            "marker_y": 64,
+            "product": ""
+          }
+        }
+      },
+      "block_order": [
+        "piece1",
+        "piece3",
+        "piece2"
+      ],
+      "settings": {
+        "heading_in_copy": false,
+        "film_use_default_background": true,
+        "film_heading_line": "al cine",
+        "film_kicker_color": "#c22921",
+        "card_purchase_buttons": false,
+        "card_purchase_bg": "#c22921",
+        "heading": "De las carpas",
+        "intro": "",
+        "layout": "filmstrip",
+        "background": "#f2b846",
+        "text_color": "#252525",
+        "accent": "#2b3d8f",
+        "heading_align": "center",
+        "intro_align": "center",
+        "intro_color": "",
+        "heading_size": 82,
+        "heading_mobile": 36,
+        "focus_image": "shopify://shop_images/img-Cantinflas-de_las_carpas_al_cine.png",
+        "hotspot_full_width": false,
+        "hotspot_overlay_copy": false,
+        "hotspot_anatomy_image": false,
+        "show_focus": true,
+        "collage_label_1": "",
+        "collage_link_1": "",
+        "collage_button_bg_1": "#36845d",
+        "collage_button_text_1": "#ffffff",
+        "collage_label_2": "",
+        "collage_link_2": "",
+        "collage_button_bg_2": "#252525",
+        "collage_button_text_2": "#ffffff",
+        "collage_motion": false,
+        "column_order": "alternate"
+      }
+    },
+    "anatomy": {
+      "type": "cantinflas-editorial",
+      "blocks": {
+        "sombrero": {
+          "type": "hotspot",
+          "settings": {
+            "heading": "El sombrero",
+            "text": "<p>Parte de su inconfundible apariencia.</p>",
+            "label": "",
+            "link": "",
+            "title_color": "#2b3d8f",
+            "copy_color": "",
+            "card_color": "",
+            "button_color": "",
+            "marker_x": 47,
+            "marker_y": 6,
+            "marker_color": "#ffffff",
+            "marker_text_color": "#252525"
+          }
+        },
+        "voz": {
+          "type": "hotspot",
+          "settings": {
+            "heading": "La forma de hablar",
+            "text": "<p>Palabras, giros y frases que parecían no tener fin.</p>",
+            "label": "",
+            "link": "",
+            "title_color": "#2b3d8f",
+            "copy_color": "",
+            "card_color": "",
+            "button_color": "",
+            "marker_x": 17,
+            "marker_y": 45,
+            "marker_color": "#ffffff",
+            "marker_text_color": "#252525"
+          }
+        },
+        "gestos": {
+          "type": "hotspot",
+          "settings": {
+            "heading": "El ingenio",
+            "text": "<p>Su manera de salir de cualquier situación.</p>",
+            "label": "",
+            "link": "",
+            "title_color": "#2b3d8f",
+            "copy_color": "",
+            "card_color": "",
+            "button_color": "",
+            "marker_x": 85,
+            "marker_y": 16,
+            "marker_color": "#ffffff",
+            "marker_text_color": "#252525"
+          }
+        },
+        "sonrisa": {
+          "type": "hotspot",
+          "settings": {
+            "heading": "El bigote",
+            "text": "<p>Una de sus caracteristicas más reconocibles.</p>",
+            "label": "",
+            "link": "",
+            "title_color": "#2b3d8f",
+            "copy_color": "",
+            "card_color": "",
+            "button_color": "",
+            "marker_x": 61,
+            "marker_y": 40,
+            "marker_color": "#ffffff",
+            "marker_text_color": "#252525"
+          }
+        },
+        "piece1": {
+          "type": "hotspot",
+          "settings": {
+            "heading": "Los pantalones",
+            "text": "<p>Holgados, sencillos y parte de su estilo.</p>",
+            "label": "",
+            "link": "",
+            "title_color": "#2b3d8f",
+            "copy_color": "",
+            "card_color": "",
+            "button_color": "",
+            "marker_x": 48,
+            "marker_y": 64,
+            "marker_color": "#c22921",
+            "marker_text_color": "#ffffff"
+          }
+        },
+        "cine": {
+          "type": "hotspot",
+          "settings": {
+            "heading": "CANTINFLEAR",
+            "text": "<p>Una forma de hablar que terminó convirtiéndose incluso en una palabra del idioma español.</p>",
+            "label": "",
+            "link": "",
+            "title_color": "#2b3d8f",
+            "copy_color": "",
+            "card_color": "",
+            "button_color": "",
+            "marker_x": 74,
+            "marker_y": 69,
+            "marker_color": "#ffffff",
+            "marker_text_color": "#252525"
+          }
+        }
+      },
+      "block_order": [
+        "sombrero",
+        "voz",
+        "gestos",
+        "sonrisa",
+        "piece1",
+        "cine"
+      ],
+      "custom_css": [
+        "h3 {text-transform: uppercase; font-size: 18px; text-align: center;}",
+        "p {font-size: 14px; text-align: center;}"
+      ],
+      "settings": {
+        "heading_in_copy": false,
+        "film_use_default_background": true,
+        "film_heading_line": "",
+        "film_kicker_color": "#c22921",
+        "card_purchase_buttons": false,
+        "card_purchase_bg": "#c22921",
+        "heading": "",
+        "intro": "",
+        "layout": "hotspots",
+        "background": "#ffffff",
+        "text_color": "#252525",
+        "accent": "#c22921",
+        "heading_align": "left",
+        "intro_align": "right",
+        "intro_color": "",
+        "heading_size": 60,
+        "heading_mobile": 32,
+        "focus_image": "shopify://shop_images/cantinflas.anatomia.png",
+        "hotspot_full_width": true,
+        "hotspot_overlay_copy": true,
+        "hotspot_anatomy_image": true,
+        "show_focus": true,
+        "collage_label_1": "",
+        "collage_link_1": "",
+        "collage_button_bg_1": "#36845d",
+        "collage_button_text_1": "#ffffff",
+        "collage_label_2": "",
+        "collage_link_2": "",
+        "collage_button_bg_2": "#252525",
+        "collage_button_text_2": "#ffffff",
+        "collage_motion": false,
+        "column_order": "alternate"
+      }
+    },
+    "films": {
+      "type": "cantinflas-film-posters",
+      "blocks": {
+        "media_9RCAeB": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-El_Patrullero_777.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "media_UNUgxr": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-Caballero_a_la_medida.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "media_GfPHUd": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-El_Profe.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "media_kjteQc": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/bb54543173fcc246173d1cd9d630dbc2dce702a0bd944a2c7487b6d855cfec85.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "media_AYDq7q": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-El_Padrecito.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "media_cxKTJ3": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-El_senor_Doctor.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "media_bEL7rN": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-El_bombero_atomico.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "media_3qGcTM": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-El_senor_fotografo.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "media_BPFLtH": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-Entrega_Inmediata.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "media_HMaQYP": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-Ni_sangre_ni_arena.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "media_3q9jHV": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-El_bolero_de_Raquel.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "media_yMNJke": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-La_Vuelta_al_Mundo_en_80_Dias.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "media_r9Hqq3": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-El_barrendero.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "media_Pkkd3i": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-El_Extra.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "media_Qi9m4w": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-Conserje_en_Condominio.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "piece1": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-El_signo_de_la_muerte.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "piece2": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-Don_Quijote_Cabalga_de_Nuevo.png",
+            "title": "Ahí está el detalle",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "piece3": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-El_Circo.png",
+            "title": "El bolero de Raquel",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "piece4": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-Romeo_y_Julieta.png",
+            "title": "El Padrecito",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "piece5": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-Asi_es_mi_tierra.png",
+            "title": "El Patrullero 777",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "piece6": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-Un_dia_con_el_diablo.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "piece7": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-El_ministro_y_Yo.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "media_LpPMrV": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-Su_Excelencia.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "media_aBq76w": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-El_portero.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        },
+        "media_XLBJ4M": {
+          "type": "media",
+          "settings": {
+            "image": "shopify://shop_images/Cantinflas-Ahi_esta_el_detalle.png",
+            "title": "",
+            "caption": "",
+            "frame": "#f4ede1",
+            "caption_color": "#ffffff",
+            "title_color": "",
+            "title_align": "center",
+            "caption_align": "center",
+            "position": "auto"
+          }
+        }
+      },
+      "block_order": [
+        "media_9RCAeB",
+        "media_UNUgxr",
+        "media_GfPHUd",
+        "media_kjteQc",
+        "media_AYDq7q",
+        "media_cxKTJ3",
+        "media_bEL7rN",
+        "media_3qGcTM",
+        "media_BPFLtH",
+        "media_HMaQYP",
+        "media_3q9jHV",
+        "media_yMNJke",
+        "media_r9Hqq3",
+        "media_Pkkd3i",
+        "media_Qi9m4w",
+        "piece1",
+        "piece2",
+        "piece3",
+        "piece4",
+        "piece5",
+        "piece6",
+        "piece7",
+        "media_LpPMrV",
+        "media_aBq76w",
+        "media_XLBJ4M"
+      ],
+      "settings": {
+        "heading": "Cantinflas en la Pantalla",
+        "intro": "<p>Después de construir al personaje en los escenarios, Cantinflas llegó al cine en 1936 con No te engañes corazón.</p><p>A partir de entonces comenzó una extensa carrera cinematográfica en la que protagonizó algunas de las películas más recordadas de la comedia mexicana. &nbsp;En 1940, Ahí está el detalle se convirtió en un éxito decisivo para su carrera y consolidó a Cantinflas como una de las grandes figuras del cine nacional.</p><p>Durante las siguientes décadas, protagonizó numerosas películas y llevó su particular estilo de humor a diferentes historias y personajes, manteniéndose como uno de los actores más populares de México.</p>",
+        "heading_color": "#f2b846",
+        "intro_color": "#ffffff",
+        "heading_align": "center",
+        "intro_align": "center",
+        "heading_size": 48,
+        "heading_mobile": 30,
+        "intro_size": 15,
+        "intro_mobile": 14,
+        "intro_width": 800,
+        "desktop_count": 5,
+        "mobile_count": 2,
+        "poster_height": 150,
+        "image_fit": "contain",
+        "gap": 6,
+        "stagger": 18,
+        "show_captions": false,
+        "background": "#252525",
+        "gradient": "",
+        "padding_top": 44,
+        "rail_space": 56,
+        "padding_bottom": 28,
+        "show_navigation": true,
+        "navigation_color": "#dedbd6",
+        "navigation_active": "#ffffff"
+      }
+    },
+    "world": {
+      "type": "cantinflas-world-journey",
+      "blocks": {
+        "piece1": {
+          "type": "stage",
+          "settings": {
+            "heading": "México",
+            "watermark": "México",
+            "text": "<p>Cantinflas conquistó al público mexicano con su humor y su estilo inconfundible. Su popularidad sentó las bases para que su trabajo llegara a nuevos públicos.</p>",
+            "image_alt": "Cantinflas con traje de charro",
+            "photo_side": "auto",
+            "rotation": -6,
+            "title_color": "",
+            "copy_color": "",
+            "watermark_color": "",
+            "label": "",
+            "link": "",
+            "show_sample": true,
+            "image_asset": "cantinflas-xd-recorrido-mexico.webp",
+            "image_width": 1280,
+            "image_height": 720
+          }
+        },
+        "piece2": {
+          "type": "stage",
+          "settings": {
+            "heading": "Estados Unidos",
+            "watermark": "Estados Unidos",
+            "text": "<p>Su actuación en La vuelta al mundo en 80 días le valió el Globo de Oro como Mejor Actor de Comedia o Musical.</p>",
+            "image_alt": "Cantinflas con el Globo de Oro",
+            "photo_side": "auto",
+            "rotation": 6,
+            "title_color": "",
+            "copy_color": "",
+            "watermark_color": "",
+            "label": "",
+            "link": "",
+            "show_sample": true,
+            "image_asset": "cantinflas-xd-recorrido-estados-unidos.webp",
+            "image_width": 2048,
+            "image_height": 2048
+          }
+        },
+        "piece3": {
+          "type": "stage",
+          "settings": {
+            "heading": "Hollywood",
+            "watermark": "Hollywood",
+            "text": "<p>Su trayectoria fue reconocida con una estrella en el Paseo de la Fama de Hollywood.</p>",
+            "image_alt": "Cantinflas junto a su estrella en Hollywood",
+            "photo_side": "auto",
+            "rotation": -6,
+            "title_color": "",
+            "copy_color": "",
+            "watermark_color": "",
+            "label": "",
+            "link": "",
+            "show_sample": true,
+            "image_asset": "cantinflas-xd-recorrido-hollywood.webp",
+            "image_width": 1440,
+            "image_height": 2290
+          }
+        },
+        "piece4": {
+          "type": "stage",
+          "settings": {
+            "heading": "El Mundo",
+            "watermark": "El Mundo",
+            "text": "<p>Su humor y su estilo inconfundible cruzaron fronteras, convirtiéndolo en un referente de la comedia internacional.</p>",
+            "image_alt": "Cantinflas saludando al público",
+            "photo_side": "auto",
+            "rotation": 6,
+            "title_color": "",
+            "copy_color": "",
+            "watermark_color": "",
+            "label": "",
+            "link": "",
+            "show_sample": true,
+            "image_asset": "cantinflas-xd-recorrido-mundo.webp",
+            "image_width": 1728,
+            "image_height": 2304
+          }
+        }
+      },
+      "block_order": [
+        "piece1",
+        "piece2",
+        "piece3",
+        "piece4"
+      ],
+      "custom_css": [
+        ".cantinflas-journey article:last-of-type {background: linear-gradient( 180deg, rgba(255, 255, 255, 0) 20%, rgba(244, 237, 225, 1) 73% );}",
+        ".cantinflas-journey {padding-bottom: 0px;}"
+      ],
+      "settings": {
+        "heading": "De México para el Mundo",
+        "lead": "<p>Lo que comenzó en las carpas de México terminó dando la vuelta al mundo.</p>",
+        "intro_left": "<p>Cantinflas ya era una de las grandes figuras de la comedia mexicana cuando llegó una oportunidad que cambiaría la dimensión de su carrera. En 1956 protagonizó junto a David Niven La vuelta al mundo en 80 días, interpretando a Passepartout.</p>",
+        "intro_right": "<p>La película fue un fenómeno internacional y llevó a Cantinflas a públicos de distintos países. Su interpretación le valió el Globo de Oro como Mejor Actor de Comedia o Musical en 1957.</p>",
+        "background": "#ffffff",
+        "heading_color": "#36845d",
+        "text_color": "#252525",
+        "stage_heading_color": "#2b3d8f",
+        "watermark_color": "#e8e8e8",
+        "reveal_images": true
+      }
+    },
+    "legacycontext": {
+      "type": "cantinflas-editorial",
+      "custom_css": [
+        "span {color: #c22921;}"
+      ],
+      "settings": {
+        "heading_in_copy": false,
+        "film_use_default_background": true,
+        "film_heading_line": "",
+        "film_kicker_color": "#c22921",
+        "card_purchase_buttons": true,
+        "card_purchase_bg": "#c22921",
+        "heading": "<span>Cantinflas</span> había dejado de ser solamente un personaje mexicano",
+        "intro": "<p>Su humor, su imagen y su manera de interpretar trascendieron fronteras, llevando una parte de la cultura popular mexicana a millones de espectadores y demostrando hasta dónde puede llegar un personaje cuando conecta con públicos de todo el mundo.</p>",
+        "layout": "alternating",
+        "background": "#f4ede1",
+        "text_color": "#242424",
+        "accent": "#000000",
+        "heading_align": "center",
+        "intro_align": "center",
+        "intro_color": "",
+        "heading_size": 40,
+        "heading_mobile": 32,
+        "hotspot_full_width": false,
+        "hotspot_overlay_copy": false,
+        "hotspot_anatomy_image": false,
+        "show_focus": false,
+        "collage_label_1": "",
+        "collage_link_1": "",
+        "collage_button_bg_1": "#36845d",
+        "collage_button_text_1": "#ffffff",
+        "collage_label_2": "",
+        "collage_link_2": "",
+        "collage_button_bg_2": "#252525",
+        "collage_button_text_2": "#ffffff",
+        "collage_motion": false,
+        "column_order": "alternate"
+      }
+    },
+    "legacy_intro": {
+      "type": "cantinflas-legacy-intro",
+      "settings": {
+        "heading": "Un personaje que trascendió su tiempo",
+        "text": "<p>Su imagen, su humor y su particular manera de hablar forman parte de la cultura popular mexicana. Su nombre incluso llegó al lenguaje cotidiano con el verbo cantinflear, incorporado al diccionario de la Real Academia Española.</p>",
+        "heading_color": "#f2b846",
+        "text_color": "#ffffff",
+        "background": "#c22921",
+        "gradient": "",
+        "image_opacity": 50,
+        "heading_alignment": "left",
+        "text_alignment": "right",
+        "vertical_alignment": "start",
+        "stack_order": "heading_first",
+        "heading_width": 54,
+        "heading_size": 46,
+        "heading_mobile": 36,
+        "text_size": 16,
+        "text_mobile": 16,
+        "content_width": 1740,
+        "column_gap": 48,
+        "padding": 76,
+        "mobile_padding": 0
+      }
+    },
+    "legacy": {
+      "type": "image-with-scrolling-text",
+      "blocks": {
+        "piece1": {
+          "type": "image",
+          "settings": {
+            "xd_process_photo": false,
+            "xd_step_text": "",
+            "xd_step_color": "",
+            "desktop_image": "shopify://shop_images/img-peliculas-legado.png",
+            "heading": "En las películas que todavía se recuerdan.",
+            "size_heading": 100,
+            "size_heading_mobile": 100,
+            "text": "",
+            "button_select": "primary",
+            "button_label": "",
+            "button_link": "",
+            "disable_on_mobile": false
+          }
+        },
+        "piece2": {
+          "type": "image",
+          "settings": {
+            "xd_process_photo": false,
+            "xd_step_text": "",
+            "xd_step_color": "",
+            "desktop_image": "shopify://shop_images/img-frases-cantinflas.png",
+            "heading": "En las frases que seguimos repitiendo.",
+            "size_heading": 100,
+            "size_heading_mobile": 100,
+            "text": "",
+            "button_select": "primary",
+            "button_label": "",
+            "button_link": "",
+            "disable_on_mobile": false
+          }
+        },
+        "image_g8rUxJ": {
+          "type": "image",
+          "settings": {
+            "xd_process_photo": false,
+            "xd_step_text": "",
+            "xd_step_color": "",
+            "desktop_image": "shopify://shop_images/img-cantinflear-legado.png",
+            "heading": "En una palabra que pasó a formar parte del idioma.",
+            "size_heading": 100,
+            "size_heading_mobile": 100,
+            "text": "",
+            "button_select": "primary",
+            "button_label": "",
+            "button_link": "",
+            "disable_on_mobile": false
+          }
+        }
+      },
+      "block_order": [
+        "piece1",
+        "piece2",
+        "image_g8rUxJ"
+      ],
+      "custom_css": [
+        "h2.hero__title {font-family: \"Montserrat\" !important; font-size: 40px !important;}"
+      ],
+      "settings": {
+        "xd_process_design": false,
+        "xd_process_heading": "",
+        "xd_process_heading_color": "#36845d",
+        "xd_process_heading_align": "left",
+        "xd_process_heading_size": 80,
+        "xd_process_heading_mobile": 36,
+        "xd_process_body_size": 19,
+        "xd_process_radius": 16,
+        "xd_process_gradient": "",
+        "layout": "image_first",
+        "full-width-enabled": false,
+        "image_ratio": "portrait",
+        "desktop_text_horizontal_position": "left",
+        "mobile_text_horizontal_position": "left",
+        "color-body-text": "#ffffff",
+        "background_color": "#c22921",
+        "margin-top": 0,
+        "margin-bottom": 0
+      }
+    },
+    "closing": {
+      "type": "cantinflas-text-marquee",
+      "blocks": {
+        "piece1": {
+          "type": "phrase",
+          "settings": {
+            "text": "Legado",
+            "color": ""
+          }
+        },
+        "piece2": {
+          "type": "phrase",
+          "settings": {
+            "text": "Cine",
+            "color": ""
+          }
+        },
+        "piece3": {
+          "type": "phrase",
+          "settings": {
+            "text": "Humor",
+            "color": ""
+          }
+        },
+        "piece4": {
+          "type": "phrase",
+          "settings": {
+            "text": "Cantinflear",
+            "color": ""
+          }
+        },
+        "piece5": {
+          "type": "phrase",
+          "settings": {
+            "text": "Cultura",
+            "color": ""
+          }
+        },
+        "piece6": {
+          "type": "phrase",
+          "settings": {
+            "text": "México",
+            "color": ""
+          }
+        },
+        "piece7": {
+          "type": "phrase",
+          "settings": {
+            "text": "Mundo",
+            "color": ""
+          }
+        }
+      },
+      "block_order": [
+        "piece1",
+        "piece2",
+        "piece3",
+        "piece4",
+        "piece5",
+        "piece6",
+        "piece7"
+      ],
+      "settings": {
+        "font_family": "headline",
+        "font_weight": 500,
+        "text_size": 50,
+        "mobile_text_size": 18,
+        "letter_spacing": 0,
+        "text_color": "#fff3df",
+        "separator": "·",
+        "separator_color": "",
+        "spacing": 6,
+        "background_color": "#c22921",
+        "background_gradient": "",
+        "padding": 32,
+        "mobile_padding": 14,
+        "animate": true,
+        "direction": "normal",
+        "speed": 45
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "main",
+    "person",
+    "origins",
+    "anatomy",
+    "films",
+    "world",
+    "legacycontext",
+    "legacy_intro",
+    "legacy",
+    "closing"
+  ]
+}
