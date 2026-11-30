@@ -35,7 +35,9 @@
     },
     "featured": {
       "type": "featured-collection",
-      "custom_css": [],
+      "custom_css": [
+        ".card__price span {color: #2b3d8f !important;}"
+      ],
       "settings": {
         "xd_link_label": "Ir a productos",
         "xd_link": "shopify://collections/mas-vendidos",
@@ -52,15 +54,15 @@
         "xd_head_padding_x_mobile": 0,
         "xd_head_gap": 16,
         "xd_head_margin_bottom": 80,
-        "xd_btn_bg": "#36845D",
-        "xd_btn_text": "#FFFFFF",
-        "xd_btn_bg_hover": "",
-        "xd_btn_text_hover": "#36845D",
+        "xd_btn_bg": "#36845d",
+        "xd_btn_text": "#ffffff",
+        "xd_btn_bg_hover": "#246745",
+        "xd_btn_text_hover": "#FFFFFF",
         "xd_btn_font_size": 16,
-        "xd_btn_font_weight": "500",
+        "xd_btn_font_weight": "600",
         "xd_btn_radius": 40,
-        "xd_btn_padding_y": 11,
-        "xd_btn_padding_x": 28,
+        "xd_btn_padding_y": 10,
+        "xd_btn_padding_x": 30,
         "xd_btn_align_mobile": "center",
         "xd_intro": "<p>Los productos <strong>más vendidos</strong> del universo de Cantinflas</p>",
         "xd_sample_titles": "",
