@@ -45,8 +45,8 @@
         "overlay": 30,
         "heading_align": "left",
         "subheading_align": "left",
-        "heading_color": "#F2B846",
-        "subheading_color": "#FFFFFF",
+        "heading_color": "#f2b846",
+        "subheading_color": "#ffffff",
         "heading_size": 108,
         "heading_mobile": 42
       }
@@ -321,8 +321,25 @@
         "show_navigation": true,
         "infinite_loop": true,
         "autoplay": true,
-        "navigation_color": "#C22921",
-        "navigation_background": "#FFFFFF"
+        "autoplay_delay": 4.5,
+        "show_rotation_button": false,
+        "nav_icon": "chevron",
+        "nav_position": "below",
+        "navigation_color": "#c22921",
+        "navigation_background": "#ffffff",
+        "nav_border_color": "#C22921",
+        "nav_hover_color": "#F2B846",
+        "nav_hover_background": "",
+        "nav_size": 50,
+        "nav_size_mobile": 44,
+        "nav_icon_size": 20,
+        "nav_stroke": 2,
+        "nav_border_width": 2,
+        "nav_radius": 50,
+        "nav_shadow": false,
+        "nav_gap": 12,
+        "nav_space": 8,
+        "nav_side_offset": 16
       }
     },
     "reels": {
