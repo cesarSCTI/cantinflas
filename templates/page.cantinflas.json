@@ -373,10 +373,10 @@
             "marker_text_color": "#252525"
           }
         },
-        "piece1": {
+        "hotspot_hwRiDn": {
           "type": "hotspot",
           "settings": {
-            "heading": "Los pantalones",
+            "heading": "LOS PANTALONES",
             "text": "<p>Holgados, sencillos y parte de su estilo.</p>",
             "label": "",
             "link": "",
@@ -385,9 +385,9 @@
             "card_color": "",
             "button_color": "",
             "marker_x": 48,
-            "marker_y": 64,
-            "marker_color": "#c22921",
-            "marker_text_color": "#ffffff"
+            "marker_y": 58,
+            "marker_color": "#ffffff",
+            "marker_text_color": "#252525"
           }
         },
         "cine": {
@@ -413,7 +413,7 @@
         "voz",
         "gestos",
         "sonrisa",
-        "piece1",
+        "hotspot_hwRiDn",
         "cine"
       ],
       "custom_css": [
