@@ -1,4 +1,32 @@
 {% style %}
+  /* ===== Pulso de los marcadores interactivos ===== */
+  {% if section.settings.layout == 'hotspots' and section.settings.xd_pulse_enable %}
+    #shopify-section-{{ section.id }} .cantinflas-editorial__hotspot {
+      --ce-pulse-color: {{ section.settings.xd_pulse_color | color_modify: 'alpha', 0.75 }};
+      --ce-pulse-fade: {{ section.settings.xd_pulse_color | color_modify: 'alpha', 0 }};
+      --ce-pulse-size: {{ section.settings.xd_pulse_size }}px;
+    }
+    #shopify-section-{{ section.id }} .cantinflas-editorial:not(.cantinflas-editorial--hotspot-full) .cantinflas-editorial__hotspot summary,
+    #shopify-section-{{ section.id }} .cantinflas-editorial--hotspot-full .cantinflas-editorial__hotspot summary::before {
+      animation: cantinflas-hotspot-pulse {{ section.settings.xd_pulse_duration }}ms ease-out var(--ce-pulse-delay, 0s) infinite;
+    }
+    #shopify-section-{{ section.id }} .cantinflas-editorial__hotspot[open] summary,
+    #shopify-section-{{ section.id }} .cantinflas-editorial__hotspot[open] summary::before {
+      animation: none;
+    }
+    @keyframes cantinflas-hotspot-pulse {
+      0%   { box-shadow: 0 0 0 0 var(--ce-pulse-color); }
+      70%  { box-shadow: 0 0 0 var(--ce-pulse-size) var(--ce-pulse-fade); }
+      100% { box-shadow: 0 0 0 0 var(--ce-pulse-fade); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #shopify-section-{{ section.id }} .cantinflas-editorial__hotspot summary,
+      #shopify-section-{{ section.id }} .cantinflas-editorial__hotspot summary::before {
+        animation: none !important;
+      }
+    }
+  {% endif %}
+
   /* ===== Colores (solo se aplican si eliges uno) ===== */
   {% if section.settings.xd_heading_color != blank %}
     #shopify-section-{{ section.id }} .cantinflas-editorial .cantinflas-editorial__heading { color: {{ section.settings.xd_heading_color }}; }
@@ -168,6 +196,7 @@
                 --ce-panel-heading: {{ block.settings.title_color | default: section.settings.accent }};
                 --ce-panel-copy: {{ block.settings.copy_color | default: section.settings.text_color }};
                 --ce-panel-link: {{ block.settings.button_color | default: section.settings.accent }};
+                {% if section.settings.xd_pulse_stagger %}--ce-pulse-delay: {{ forloop.index0 | times: 0.35 }}s;{% endif %}
               ">
                 <summary aria-label="{{ marker_heading | escape }}">
                   <span class="cantinflas-editorial__hotspot-plus" aria-hidden="true">+</span>
@@ -728,6 +757,11 @@
       "default": false,
       "visible_if": "{{ section.settings.layout == 'hotspots' }}"
     },
+    {"type": "checkbox", "id": "xd_pulse_enable", "label": "Animar marcadores con pulso", "default": true, "visible_if": "{{ section.settings.layout == 'hotspots' }}"},
+    {"type": "color", "id": "xd_pulse_color", "label": "Color del pulso", "default": "#ffffff", "visible_if": "{{ section.settings.layout == 'hotspots' and section.settings.xd_pulse_enable }}"},
+    {"type": "range", "id": "xd_pulse_size", "label": "Tamaño del pulso", "min": 4, "max": 40, "step": 1, "unit": "px", "default": 14, "visible_if": "{{ section.settings.layout == 'hotspots' and section.settings.xd_pulse_enable }}"},
+    {"type": "range", "id": "xd_pulse_duration", "label": "Velocidad del pulso (duración)", "min": 600, "max": 4000, "step": 100, "unit": "ms", "default": 2000, "visible_if": "{{ section.settings.layout == 'hotspots' and section.settings.xd_pulse_enable }}"},
+    {"type": "checkbox", "id": "xd_pulse_stagger", "label": "Que cada marcador pulse en un momento distinto", "default": true, "visible_if": "{{ section.settings.layout == 'hotspots' and section.settings.xd_pulse_enable }}"},
     {
       "type": "checkbox",
       "id": "show_focus",

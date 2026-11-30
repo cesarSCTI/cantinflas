@@ -615,7 +615,7 @@
             "image": "shopify://shop_images/Cantinflas-El_Patrullero_777.png",
             "title": "",
             "caption": "",
-            "frame": "#f4ede1",
+            "frame": "#252525",
             "caption_color": "#ffffff",
             "title_color": "",
             "title_align": "center",
@@ -986,6 +986,9 @@
         "media_LpPMrV",
         "media_aBq76w",
         "media_XLBJ4M"
+      ],
+      "custom_css": [
+        "h2 {font-family: \"baga\", sans-serif !important;}"
       ],
       "settings": {
         "heading": "Cantinflas en la Pantalla",
