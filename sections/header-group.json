@@ -74,7 +74,9 @@
       "block_order": [
         "column_W3ihtQ"
       ],
-      "custom_css": [],
+      "custom_css": [
+        ".wt-header__nav-teaser__list {text-transform: uppercase !important; font-size: 13px !important;}"
+      ],
       "settings": {
         "layout": "option_4",
         "sticky_header": true,
