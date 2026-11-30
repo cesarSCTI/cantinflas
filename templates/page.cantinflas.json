@@ -1148,7 +1148,20 @@
         "text_color": "#252525",
         "stage_heading_color": "#2b3d8f",
         "watermark_color": "#e8e8e8",
-        "reveal_images": true
+        "reveal_images": true,
+        "custom_type": true,
+        "heading_size_desktop": 64,
+        "heading_size_mobile": 30,
+        "lead_size_desktop": 22,
+        "lead_size_mobile": 15,
+        "intro_size_desktop": 19,
+        "intro_size_mobile": 14,
+        "stage_title_size_desktop": 88,
+        "stage_title_size_mobile": 32,
+        "stage_text_size_desktop": 20,
+        "stage_text_size_mobile": 14,
+        "watermark_size_desktop": 164,
+        "watermark_size_mobile": 48
       }
     },
     "legacycontext": {
@@ -1164,7 +1177,7 @@
         "film_kicker_color": "#c22921",
         "card_purchase_buttons": true,
         "card_purchase_bg": "#c22921",
-        "heading": "<span>Cantinflas</span> había dejado de ser solamente un personaje mexicano",
+        "heading": "Cantinflas había dejado de ser solamente un personaje mexicano",
         "intro": "<p>Su humor, su imagen y su manera de interpretar trascendieron fronteras, llevando una parte de la cultura popular mexicana a millones de espectadores y demostrando hasta dónde puede llegar un personaje cuando conecta con públicos de todo el mundo.</p>",
         "layout": "alternating",
         "background": "#f4ede1",
@@ -1227,6 +1240,9 @@
     },
     "legacy_intro": {
       "type": "cantinflas-legacy-intro",
+      "custom_css": [
+        "h2 {font-family: \"baga\", sans-serif !important;}"
+      ],
       "settings": {
         "heading": "Un personaje que trascendió su tiempo",
         "text": "<p>Su imagen, su humor y su particular manera de hablar forman parte de la cultura popular mexicana. Su nombre incluso llegó al lenguaje cotidiano con el verbo cantinflear, incorporado al diccionario de la Real Academia Española.</p>",
@@ -1240,7 +1256,7 @@
         "vertical_alignment": "start",
         "stack_order": "heading_first",
         "heading_width": 54,
-        "heading_size": 46,
+        "heading_size": 54,
         "heading_mobile": 36,
         "text_size": 16,
         "text_mobile": 16,
