@@ -62,7 +62,7 @@
     "type_navigation_font_uppercase": "none",
     "type_navigation_font_letter_spacing": 0,
     "type_buttons_font": "figtree_n5",
-    "button_font_uppercase": "uppercase",
+    "button_font_uppercase": "none",
     "type_button_font_letter_spacing": 3,
     "type_price_font": "figtree_n5",
     "type_body_font_size_breadcrumbs": 12,
