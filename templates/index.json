@@ -191,7 +191,7 @@
       ],
       "custom_css": [
         "h2 {color: #c22921; font-size: 90px;}",
-        "@media screen and (max-width: 769px) {h2 {font-size: 35px;}}"
+        "@media screen and (max-width: 769px) {h2 {font-size: 35px; }}"
       ],
       "settings": {
         "desktop_text_horizontal_position": "center",
