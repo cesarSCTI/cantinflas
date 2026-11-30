@@ -3,7 +3,18 @@
   if section.settings.font_family == 'body'
     assign marquee_font = 'var(--font-base, Montserrat, sans-serif)'
   endif
+  if section.settings.custom_font != blank
+    assign marquee_font = section.settings.custom_font
+  endif
 -%}
+{%- if section.settings.custom_font != blank -%}
+  {% style %}
+    #shopify-section-{{ section.id }} cantinflas-text-marquee,
+    #shopify-section-{{ section.id }} cantinflas-text-marquee :is(span, div) {
+      font-family: {{ section.settings.custom_font }} !important;
+    }
+  {% endstyle %}
+{%- endif -%}
 {%- capture marquee_items -%}
   {%- for block in section.blocks -%}
     {%- if block.settings.text != blank -%}
@@ -25,7 +36,7 @@
       --ct-control-background: {{ section.settings.background_color }};
       --ct-color: {{ section.settings.text_color }};
       --ct-separator-color: {{ section.settings.separator_color | default: section.settings.text_color }};
-      --ct-font: {{ marquee_font }};
+      --ct-font: {{ marquee_font | escape }};
       --ct-weight: {{ section.settings.font_weight }};
       --ct-size: {{ section.settings.text_size }}px;
       --ct-mobile-size: {{ section.settings.mobile_text_size }}px;
@@ -265,6 +276,13 @@
           "label": "Texto del tema"
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "custom_font",
+      "label": "Familia tipográfica personalizada",
+      "default": "\"baga\", sans-serif",
+      "info": "Si escribes una familia aquí, se usa en lugar de la opción de arriba. Ejemplo: \"Montserrat\", sans-serif. Vacío = usa la opción de arriba."
     },
     {
       "type": "range",
