@@ -1,23 +1,87 @@
-{% if section.settings.xd_text_controls %}
-  {% style %}
+{% style %}
+  /* ---- Sección: padding arriba y abajo ---- */
+  #shopify-section-{{ section.id }} .cantinflas-product-tabs {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: {{ section.settings.xd_padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.xd_padding_bottom_mobile }}px;
+  }
+
+  /* ---- Título ---- */
+  #shopify-section-{{ section.id }} .cantinflas-product-tabs > h2 {
+    margin: 0;
+    font-size: {{ section.settings.xd_heading_size_mobile }}px;
+    {% if section.settings.xd_heading_color != blank %}color: {{ section.settings.xd_heading_color }};{% endif %}
+    {% unless section.settings.xd_heading_align == 'inherit' %}text-align: {{ section.settings.xd_heading_align }};{% endunless %}
+  }
+
+  /* ---- Subtítulo ---- */
+  #shopify-section-{{ section.id }} .cantinflas-tabs-intro {
+    margin: {{ section.settings.xd_gap_title_intro }}px 0 0;
+    font-size: {{ section.settings.xd_body_size_mobile }}px;
+    {% if section.settings.xd_body_color != blank %}color: {{ section.settings.xd_body_color }};{% endif %}
+    {% unless section.settings.xd_body_align == 'inherit' %}text-align: {{ section.settings.xd_body_align }};{% endunless %}
+  }
+  #shopify-section-{{ section.id }} .cantinflas-tabs-intro p {
+    margin: 0;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  /* ---- Pestañas ---- */
+  #shopify-section-{{ section.id }} .cantinflas-product-tabs [data-tab-list]:not([hidden]) {
+    margin: {{ section.settings.xd_gap_intro_tabs }}px 0 {{ section.settings.xd_gap_tabs_products }}px;
+    gap: 8px {{ section.settings.xd_tabs_gap }}px;
+    {% case section.settings.xd_tabs_align %}
+      {% when 'left' %}justify-content: flex-start;
+      {% when 'right' %}justify-content: flex-end;
+      {% when 'center' %}justify-content: center;
+    {% endcase %}
+  }
+  #shopify-section-{{ section.id }} .cantinflas-product-tabs [data-tab-list] button {
+    font-family: inherit;
+    font-size: {{ section.settings.xd_tabs_size_mobile }}px;
+    font-weight: {{ section.settings.xd_tabs_weight }};
+    text-transform: none;
+    letter-spacing: normal;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    {% if section.settings.xd_tabs_color != blank %}color: {{ section.settings.xd_tabs_color }};{% endif %}
+  }
+  #shopify-section-{{ section.id }} .cantinflas-product-tabs [data-tab-list] button:hover,
+  #shopify-section-{{ section.id }} .cantinflas-product-tabs [data-tab-list] button[aria-selected="true"] {
+    {% if section.settings.xd_tabs_active_color != blank %}color: {{ section.settings.xd_tabs_active_color }};{% endif %}
+  }
+  #shopify-section-{{ section.id }} .cantinflas-product-tabs [data-tab-list] button[aria-selected="true"] {
+    font-weight: {{ section.settings.xd_tabs_active_weight }};
+    text-decoration: {% if section.settings.xd_tabs_underline %}underline{% else %}none{% endif %};
+    text-underline-offset: .35em;
+  }
+
+  /* ---- Tarjetas ---- */
+  #shopify-section-{{ section.id }} .card__title, #shopify-section-{{ section.id }} .card__title a, #shopify-section-{{ section.id }} .card__price {
+    {% if section.settings.xd_cards_color != blank %}color: {{ section.settings.xd_cards_color }};{% endif %}
+    {% unless section.settings.xd_cards_align == 'inherit' %}text-align: {{ section.settings.xd_cards_align }};{% endunless %}
+  }
+
+  /* ---- Escritorio ---- */
+  @media (min-width: 900px) {
+    #shopify-section-{{ section.id }} .cantinflas-product-tabs {
+      padding-top: {{ section.settings.xd_padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.xd_padding_bottom_desktop }}px;
+    }
     #shopify-section-{{ section.id }} .cantinflas-product-tabs > h2 {
-      {% if section.settings.xd_heading_color != blank %}color: {{ section.settings.xd_heading_color }};{% endif %}
-      {% unless section.settings.xd_heading_align == 'inherit' %}text-align: {{ section.settings.xd_heading_align }};{% endunless %}
+      font-size: {{ section.settings.xd_heading_size_desktop }}px;
     }
     #shopify-section-{{ section.id }} .cantinflas-tabs-intro {
-      {% if section.settings.xd_body_color != blank %}color: {{ section.settings.xd_body_color }};{% endif %}
-      {% unless section.settings.xd_body_align == 'inherit' %}text-align: {{ section.settings.xd_body_align }};{% endunless %}
+      font-size: {{ section.settings.xd_body_size_desktop }}px;
     }
-    #shopify-section-{{ section.id }} [data-tab-list] button {
-      {% if section.settings.xd_tabs_color != blank %}color: {{ section.settings.xd_tabs_color }};{% endif %}
-      {% unless section.settings.xd_tabs_align == 'inherit' %}text-align: {{ section.settings.xd_tabs_align }};{% endunless %}
+    #shopify-section-{{ section.id }} .cantinflas-product-tabs [data-tab-list] button {
+      font-size: {{ section.settings.xd_tabs_size_desktop }}px;
     }
-    #shopify-section-{{ section.id }} .card__title, #shopify-section-{{ section.id }} .card__title a, #shopify-section-{{ section.id }} .card__price {
-      {% if section.settings.xd_cards_color != blank %}color: {{ section.settings.xd_cards_color }};{% endif %}
-      {% unless section.settings.xd_cards_align == 'inherit' %}text-align: {{ section.settings.xd_cards_align }};{% endunless %}
-    }
-  {% endstyle %}
-{% endif %}
+  }
+{% endstyle %}
 
 {% if section.settings.enable_quick_add_button and request.design_mode == false %}
   {% render 'catalog-quick-add-assets' %}
@@ -147,24 +211,51 @@
 {
   "name": "Pestañas de productos",
   "settings": [
-    {"type": "checkbox", "id": "xd_text_controls", "label": "Usar ajustes de texto del rediseño", "default": false},
-    {"type": "color", "id": "xd_heading_color", "label": "Color · Título"},
-    {"type": "select", "id": "xd_heading_align", "label": "Alineación · Título", "default": "inherit", "options": [{"value": "inherit", "label": "Tema"}, {"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
-    {"type": "color", "id": "xd_body_color", "label": "Color · Texto"},
-    {"type": "select", "id": "xd_body_align", "label": "Alineación · Texto", "default": "inherit", "options": [{"value": "inherit", "label": "Tema"}, {"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
-    {"type": "color", "id": "xd_tabs_color", "label": "Color · Pestañas"},
-    {"type": "select", "id": "xd_tabs_align", "label": "Alineación · Pestañas", "default": "inherit", "options": [{"value": "inherit", "label": "Tema"}, {"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
-    {"type": "color", "id": "xd_cards_color", "label": "Color · Tarjetas"},
-    {"type": "select", "id": "xd_cards_align", "label": "Alineación · Tarjetas", "default": "inherit", "options": [{"value": "inherit", "label": "Tema"}, {"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
-    {"type": "richtext", "id": "xd_intro", "label": "Subtítulo editorial"},
     { "type": "text", "id": "heading", "label": "Título" },
+    {"type": "richtext", "id": "xd_intro", "label": "Subtítulo editorial"},
     { "type": "range", "id": "products_to_show", "label": "Productos por pestaña", "min": 2, "max": 8, "step": 1, "default": 4 },
     {
       "type": "checkbox",
       "id": "enable_quick_add_button",
       "default": false,
       "label": "t:sections.featured-collection.settings.enable_quick_add_button.label"
-    }
+    },
+
+    {"type": "header", "content": "Título"},
+    {"type": "color", "id": "xd_heading_color", "label": "Color"},
+    {"type": "select", "id": "xd_heading_align", "label": "Alineación", "default": "inherit", "options": [{"value": "inherit", "label": "Tema"}, {"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
+    {"type": "range", "id": "xd_heading_size_desktop", "label": "Tamaño · Escritorio", "min": 16, "max": 120, "step": 2, "unit": "px", "default": 48},
+    {"type": "range", "id": "xd_heading_size_mobile", "label": "Tamaño · Móvil", "min": 14, "max": 72, "step": 2, "unit": "px", "default": 32},
+
+    {"type": "header", "content": "Subtítulo"},
+    {"type": "color", "id": "xd_body_color", "label": "Color"},
+    {"type": "select", "id": "xd_body_align", "label": "Alineación", "default": "inherit", "options": [{"value": "inherit", "label": "Tema"}, {"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
+    {"type": "range", "id": "xd_body_size_desktop", "label": "Tamaño · Escritorio", "min": 10, "max": 48, "step": 1, "unit": "px", "default": 18},
+    {"type": "range", "id": "xd_body_size_mobile", "label": "Tamaño · Móvil", "min": 10, "max": 36, "step": 1, "unit": "px", "default": 16},
+
+    {"type": "header", "content": "Pestañas"},
+    {"type": "color", "id": "xd_tabs_color", "label": "Color"},
+    {"type": "color", "id": "xd_tabs_active_color", "label": "Color · Pestaña activa y hover"},
+    {"type": "select", "id": "xd_tabs_align", "label": "Alineación", "default": "inherit", "options": [{"value": "inherit", "label": "Tema"}, {"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
+    {"type": "range", "id": "xd_tabs_size_desktop", "label": "Tamaño · Escritorio", "min": 10, "max": 40, "step": 1, "unit": "px", "default": 18},
+    {"type": "range", "id": "xd_tabs_size_mobile", "label": "Tamaño · Móvil", "min": 10, "max": 32, "step": 1, "unit": "px", "default": 15},
+    {"type": "select", "id": "xd_tabs_weight", "label": "Grosor", "default": "400", "options": [{"value": "300", "label": "300 · Light"}, {"value": "400", "label": "400 · Regular"}, {"value": "500", "label": "500 · Medium"}, {"value": "600", "label": "600 · Semibold"}, {"value": "700", "label": "700 · Bold"}]},
+    {"type": "select", "id": "xd_tabs_active_weight", "label": "Grosor · Pestaña activa", "default": "700", "options": [{"value": "300", "label": "300 · Light"}, {"value": "400", "label": "400 · Regular"}, {"value": "500", "label": "500 · Medium"}, {"value": "600", "label": "600 · Semibold"}, {"value": "700", "label": "700 · Bold"}]},
+    {"type": "checkbox", "id": "xd_tabs_underline", "label": "Subrayar pestaña activa", "default": true},
+    {"type": "range", "id": "xd_tabs_gap", "label": "Espacio entre pestañas", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 32},
+
+    {"type": "header", "content": "Tarjetas"},
+    {"type": "color", "id": "xd_cards_color", "label": "Color"},
+    {"type": "select", "id": "xd_cards_align", "label": "Alineación", "default": "inherit", "options": [{"value": "inherit", "label": "Tema"}, {"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
+
+    {"type": "header", "content": "Espacios"},
+    {"type": "range", "id": "xd_gap_title_intro", "label": "Entre título y subtítulo", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 16},
+    {"type": "range", "id": "xd_gap_intro_tabs", "label": "Entre subtítulo y pestañas", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 32},
+    {"type": "range", "id": "xd_gap_tabs_products", "label": "Entre pestañas y productos", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 32},
+    {"type": "range", "id": "xd_padding_top_desktop", "label": "Padding superior · Escritorio", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 80},
+    {"type": "range", "id": "xd_padding_bottom_desktop", "label": "Padding inferior · Escritorio", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 80},
+    {"type": "range", "id": "xd_padding_top_mobile", "label": "Padding superior · Móvil", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 48},
+    {"type": "range", "id": "xd_padding_bottom_mobile", "label": "Padding inferior · Móvil", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 48}
   ],
   "blocks": [
     {
