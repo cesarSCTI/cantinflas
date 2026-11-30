@@ -1359,10 +1359,10 @@
         "xd_process_gradient": "",
         "layout": "image_first",
         "full-width-enabled": false,
-        "image_ratio": "portrait",
+        "image_ratio": "adapt",
         "desktop_text_horizontal_position": "left",
         "mobile_text_horizontal_position": "left",
-        "color-body-text": "#ffffff",
+        "color-body-text": "#F4EDE1",
         "background_color": "#c22921",
         "margin-top": 0,
         "margin-bottom": 0
