@@ -39,6 +39,13 @@
     {% endif %}
   }
   {% endfor %}
+    /* Ocultar menú hamburguesa en escritorio */
+  @media (min-width: 1024px) {
+    header[id="shopify-section-{{ section.id }}"] .wt-header__menu-trigger,
+    header[id="shopify-section-{{ section.id }}"] .wt-header__sticky-menu-trigger {
+      display: none !important;
+    }
+  }
 </style>
 
 {% assign layout_options = 'option_3,option_4' | split: ',' %}
