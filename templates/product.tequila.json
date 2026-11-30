@@ -198,6 +198,9 @@
     },
     "tribute": {
       "type": "cantinflas-tequila-tribute",
+      "custom_css": [
+        ".ct-tribute__caption strong {font-family: baga, sans-serif !important;}"
+      ],
       "settings": {
         "heading": "Un homenaje al\nhombre que hizo\nsonreír al mundo",
         "heading_color": "#f2b846",
