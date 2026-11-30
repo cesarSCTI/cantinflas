@@ -724,14 +724,25 @@
         "background": "#ffffff",
         "card_color": "#2b3d8f",
         "heading_color": "#ffffff",
-        "text_color": "#FFFFFF",
+        "text_color": "#ffffff",
         "accent_color": "#c22921",
         "button_color": "#ffffff",
         "button_text_color": "#2b3d8f",
+        "button_hover_color": "",
+        "button_hover_text_color": "",
         "card_position": "flex-start",
         "text_alignment": "center",
         "card_width": 64,
-        "overlap": 176
+        "overlap": 176,
+        "custom_card_spacing": true,
+        "card_padding_y_desktop": 40,
+        "card_padding_x_desktop": 72,
+        "card_padding_y_mobile": 28,
+        "card_padding_x_mobile": 22,
+        "gap_heading_text": 20,
+        "gap_text_button": 30,
+        "button_padding_y": 14,
+        "button_padding_x": 32
       }
     },
     "closing": {
@@ -750,7 +761,7 @@
         "desktop_size": 90,
         "mobile_size": 32,
         "image_width": 128,
-        "vertical_padding": 28
+        "vertical_padding": 30
       }
     }
   },
