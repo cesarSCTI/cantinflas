@@ -33,6 +33,51 @@
   {% endstyle %}
 {% endif %}
 
+{% if section.settings.xd_contact_layout %}
+  {%- assign cs = '#shopify-section-' | append: section.id | append: ' .cantinflas-contact-design .cantinflas-contact-layout__details' -%}
+  {% style %}
+    /* ===== Datos de contacto: iconos y acomodo ===== */
+    {{ cs }} .rte { text-align: {{ section.settings.xd_lines_align }}; }
+    {% if section.settings.xd_lines_align == 'left' %}
+      {{ cs }} .rte { width: fit-content; max-width: 100%; margin-inline: auto; }
+    {% endif %}
+    {{ cs }} .rte > * + * { margin-top: {{ section.settings.xd_line_gap }}px !important; }
+    {{ cs }} .rte a:is([href^="tel:"], [href^="mailto:"]) {
+      display: inline-flex;
+      align-items: center;
+      gap: {{ section.settings.xd_icon_gap }}px;
+    }
+    {{ cs }} .rte a:is([href^="tel:"], [href^="mailto:"])::before {
+      content: '' !important;
+      flex: none;
+      display: inline-block;
+      width: {{ section.settings.xd_icon_size }}px !important;
+      height: {{ section.settings.xd_icon_size }}px;
+      background-color: var(--cc-accent);
+      -webkit-mask: var(--cc-icon) center / contain no-repeat;
+              mask: var(--cc-icon) center / contain no-repeat;
+    }
+    {{ cs }} .rte a[href^="tel:"] {
+      --cc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z'/%3E%3C/svg%3E");
+    }
+    {{ cs }} .rte a[href^="mailto:"] {
+      --cc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M2 5h20v14H2z M2 5L12 12L22 5V7.4L12 14.4L2 7.4z'/%3E%3C/svg%3E");
+    }
+
+    /* ===== Redes sociales de la tarjeta ===== */
+    {{ cs }} .cantinflas-contact-design__social { margin-top: {{ section.settings.xd_social_space }}px; }
+    {{ cs }} .cantinflas-contact-design__social .social-links { gap: {{ section.settings.xd_social_gap }}px; }
+    {{ cs }} .cantinflas-contact-design__social .social-link {
+      width: {{ section.settings.xd_social_size_mobile }}px !important;
+    }
+    @media (min-width: 900px) {
+      {{ cs }} .cantinflas-contact-design__social .social-link {
+        width: {{ section.settings.xd_social_size_desktop }}px !important;
+      }
+    }
+  {% endstyle %}
+{% endif %}
+
 {% assign background_rgb = section.settings.background_color | color_to_rgb %}
 {% assign text_rgb = section.settings['color-body-text'] | color_to_rgb %}
 
@@ -407,6 +452,15 @@
     {"type": "color", "id": "xd_contact_accent", "label": "Color de iconos de contacto y redes", "default": "#f2b846", "visible_if": "{{ section.settings.xd_contact_layout }}"},
     {"type": "checkbox", "id": "xd_contact_social", "label": "Mostrar redes en la tarjeta", "default": false, "visible_if": "{{ section.settings.xd_contact_layout }}"},
     {"type": "text", "id": "xd_contact_social_label", "label": "Etiqueta de redes", "default": "Redes Sociales", "visible_if": "{{ section.settings.xd_contact_layout }}"},
+    {"type": "header", "content": "Iconos de la tarjeta de contacto"},
+    {"type": "select", "id": "xd_lines_align", "label": "Alineación de teléfono y correo", "default": "left", "visible_if": "{{ section.settings.xd_contact_layout }}", "options": [{"value": "left", "label": "Izquierda (bloque centrado en la tarjeta)"}, {"value": "center", "label": "Centro"}]},
+    {"type": "range", "id": "xd_icon_size", "label": "Tamaño de los iconos de teléfono y correo", "min": 12, "max": 48, "step": 1, "unit": "px", "default": 26, "visible_if": "{{ section.settings.xd_contact_layout }}"},
+    {"type": "range", "id": "xd_icon_gap", "label": "Espacio entre icono y texto", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 28, "visible_if": "{{ section.settings.xd_contact_layout }}"},
+    {"type": "range", "id": "xd_line_gap", "label": "Espacio entre teléfono y correo", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 36, "visible_if": "{{ section.settings.xd_contact_layout }}"},
+    {"type": "range", "id": "xd_social_space", "label": "Espacio antes de redes sociales", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 40, "visible_if": "{{ section.settings.xd_contact_layout }}"},
+    {"type": "range", "id": "xd_social_size_desktop", "label": "Tamaño de los círculos de redes · Escritorio", "min": 24, "max": 80, "step": 1, "unit": "px", "default": 34, "visible_if": "{{ section.settings.xd_contact_layout }}"},
+    {"type": "range", "id": "xd_social_size_mobile", "label": "Tamaño de los círculos de redes · Móvil", "min": 24, "max": 64, "step": 1, "unit": "px", "default": 36, "visible_if": "{{ section.settings.xd_contact_layout }}"},
+    {"type": "range", "id": "xd_social_gap", "label": "Separación entre redes", "min": 0, "max": 48, "step": 1, "unit": "px", "default": 22, "visible_if": "{{ section.settings.xd_contact_layout }}"},
     {"type": "checkbox", "id": "xd_text_controls", "label": "Usar ajustes de texto del rediseño", "default": false},
     {"type": "color", "id": "xd_heading_color", "label": "Color · Título"},
     {"type": "select", "id": "xd_heading_align", "label": "Alineación · Título", "default": "inherit", "options": [{"value": "inherit", "label": "Tema"}, {"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
