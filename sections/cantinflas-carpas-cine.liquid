@@ -1,0 +1,470 @@
+{%- liquid
+  assign s = '#shopify-section-' | append: section.id
+  assign stage_count = section.blocks.size
+  if stage_count < 1
+    assign stage_count = 1
+  endif
+
+  assign title_top = false
+  assign d_off = 0
+  if section.settings.title_desktop_position == 'top'
+    assign title_top = true
+    assign d_off = 1
+  endif
+  assign film_row_d = 1 | plus: d_off
+
+  assign start_ms = section.settings.anim_initial_delay
+  if section.settings.anim_image
+    assign start_ms = start_ms | plus: section.settings.anim_image_duration
+  endif
+-%}
+
+{% style %}
+  /* ================= Base ================= */
+  {{ s }} .cfs {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: {{ section.settings.background }};
+    padding: {{ section.settings.padding_top_mobile }}px {{ section.settings.padding_x_mobile }}px {{ section.settings.padding_bottom_mobile }}px;
+    {% if section.settings.body_font != blank %}font-family: {{ section.settings.body_font }};{% endif %}
+  }
+  {{ s }} .cfs__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: {{ section.settings.film_width_mobile }}% minmax(0, 1fr);
+    grid-template-rows: auto repeat({{ stage_count }}, 1fr);
+    column-gap: {{ section.settings.column_gap_mobile }}px;
+    row-gap: 0;
+    align-items: center;
+    max-width: {{ section.settings.content_max_width }}px;
+    margin: 0 auto;
+  }
+
+  /* ================= Título ================= */
+  {{ s }} .cfs__title {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: 0 0 {{ section.settings.title_gap_mobile }}px;
+    font-family: {{ section.settings.heading_font | default: 'inherit' }};
+    font-size: {{ section.settings.title_size_mobile }}px;
+    font-weight: {{ section.settings.title_weight }};
+    line-height: 1.02;
+    color: {{ section.settings.title_color }};
+    text-align: {{ section.settings.title_align_mobile }};
+  }
+
+  /* ================= Tira de película ================= */
+  {{ s }} .cfs__film {
+    grid-column: 1;
+    grid-row: 2 / span {{ stage_count }};
+    align-self: center;
+    width: 100%;
+  }
+  {{ s }} .cfs__film :is(img, svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: rotate({{ section.settings.film_rotation }}deg);
+  }
+  {{ s }} .cfs__film svg { aspect-ratio: 1 / 2; background: rgba(0, 0, 0, .08); }
+
+  /* ================= Etapas (Carpas, Teatro, Cine) ================= */
+  {{ s }} .cfs__stage {
+    grid-column: 2;
+    grid-row: var(--row-m);
+    width: 100%;
+    color: {{ section.settings.text_color }};
+    --slide: var(--slide-m);
+  }
+  {{ s }} .cfs__stage--left   { text-align: left;   justify-self: start; }
+  {{ s }} .cfs__stage--center { text-align: center; justify-self: center; }
+  {{ s }} .cfs__stage--right  { text-align: right;  justify-self: end; }
+  {{ s }} .cfs__stage h3 {
+    margin: 0;
+    font-family: {{ section.settings.heading_font | default: 'inherit' }};
+    font-size: {{ section.settings.heading_size_mobile }}px;
+    font-weight: {{ section.settings.heading_weight }};
+    line-height: 1.05;
+    color: {{ section.settings.heading_color }};
+  }
+  {{ s }} .cfs__kicker {
+    margin: {{ section.settings.gap_heading_kicker }}px 0 0;
+    font-size: {{ section.settings.kicker_size_mobile }}px;
+    font-weight: {{ section.settings.kicker_weight }};
+    font-style: {% if section.settings.kicker_italic %}italic{% else %}normal{% endif %};
+    line-height: 1.25;
+    color: {{ section.settings.kicker_color }};
+  }
+  {{ s }} .cfs__text {
+    margin: {{ section.settings.gap_kicker_text }}px 0 0;
+    font-size: {{ section.settings.text_size_mobile }}px;
+    line-height: {{ section.settings.text_line_height | divided_by: 100.0 }};
+    color: {{ section.settings.text_color }};
+  }
+  {{ s }} .cfs__text :is(p, li) { margin: 0; font-size: inherit; line-height: inherit; color: inherit; }
+  {{ s }} .cfs__text > * + * { margin-top: .8em; }
+
+  /* ================= Botón / enlace ================= */
+  {{ s }} .cfs__action { margin-top: {{ section.settings.gap_text_button }}px; }
+  {{ s }} .cfs__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    font-size: {{ section.settings.button_size_mobile }}px;
+    font-weight: {{ section.settings.button_weight }};
+    text-transform: none;
+    letter-spacing: normal;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+  {{ s }} .cfs__btn--button {
+    padding: {{ section.settings.button_padding_y }}px {{ section.settings.button_padding_x }}px;
+    border: 0;
+    border-radius: {{ section.settings.button_radius }}px;
+    background: {{ section.settings.button_bg }};
+    color: {{ section.settings.button_text }};
+    text-decoration: none;
+  }
+  {{ s }} .cfs__btn--button:hover,
+  {{ s }} .cfs__btn--button:focus-visible {
+    background: {{ section.settings.button_bg_hover }};
+    color: {{ section.settings.button_text_hover }};
+  }
+  {{ s }} .cfs__btn--link {
+    padding: 0;
+    background: none;
+    color: {{ section.settings.link_color }};
+    text-decoration: {% if section.settings.link_underline %}underline{% else %}none{% endif %};
+    text-underline-offset: .25em;
+  }
+  {{ s }} .cfs__btn--link:hover,
+  {{ s }} .cfs__btn--link:focus-visible {
+    color: {{ section.settings.link_color_hover }};
+  }
+
+  /* ================= Ilustración de fondo ================= */
+  {{ s }} .cfs__deco {
+    position: absolute;
+    z-index: 0;
+    right: {{ section.settings.deco_right_mobile }}px;
+    bottom: {{ section.settings.deco_bottom_mobile }}px;
+    width: {{ section.settings.deco_width_mobile }}px;
+    pointer-events: none;
+    {% unless section.settings.deco_show_mobile %}display: none;{% endunless %}
+  }
+  {{ s }} .cfs__deco img { display: block; width: 100%; height: auto; }
+
+  /* ================= Escritorio ================= */
+  @media (min-width: 900px) {
+    {{ s }} .cfs {
+      padding: {{ section.settings.padding_top_desktop }}px {{ section.settings.padding_x_desktop }}px {{ section.settings.padding_bottom_desktop }}px;
+    }
+    {{ s }} .cfs__grid {
+      grid-template-columns: minmax(0, 1fr) {{ section.settings.film_width_desktop }}px minmax(0, 1fr);
+      grid-template-rows: {% if title_top %}auto {% endif %}repeat({{ stage_count }}, 1fr);
+      column-gap: {{ section.settings.column_gap_desktop }}px;
+    }
+    {{ s }} .cfs__title {
+      font-size: {{ section.settings.title_size_desktop }}px;
+      text-align: {{ section.settings.title_align_desktop }};
+      {% if title_top %}
+        grid-column: 1 / -1;
+        grid-row: 1;
+        margin: 0 0 {{ section.settings.title_gap_desktop }}px;
+      {% else %}
+        grid-column: 3;
+        grid-row: 1;
+        margin: 0;
+      {% endif %}
+    }
+    {{ s }} .cfs__film {
+      grid-column: 2;
+      grid-row: {{ film_row_d }} / span {{ stage_count }};
+    }
+    {{ s }} .cfs__stage {
+      grid-row: var(--row-d);
+      max-width: {{ section.settings.text_max_width }}px;
+      --slide: var(--slide-d);
+    }
+    {{ s }} .cfs__stage--side-left  { grid-column: 1; }
+    {{ s }} .cfs__stage--side-right { grid-column: 3; }
+    {{ s }} .cfs__stage h3 { font-size: {{ section.settings.heading_size_desktop }}px; }
+    {{ s }} .cfs__kicker   { font-size: {{ section.settings.kicker_size_desktop }}px; }
+    {{ s }} .cfs__text     { font-size: {{ section.settings.text_size_desktop }}px; }
+    {{ s }} .cfs__btn      { font-size: {{ section.settings.button_size_desktop }}px; }
+    {{ s }} .cfs__deco {
+      display: block;
+      right: {{ section.settings.deco_right_desktop }}px;
+      bottom: {{ section.settings.deco_bottom_desktop }}px;
+      width: {{ section.settings.deco_width_desktop }}px;
+    }
+  }
+
+  /* ================= Animación ================= */
+  {% if section.settings.anim_enable %}
+    {% if section.settings.anim_image %}
+      {{ s }} .cfs[data-animate] .cfs__film {
+        transition: opacity {{ section.settings.anim_image_duration }}ms ease, transform {{ section.settings.anim_image_duration }}ms cubic-bezier(.2, .7, .2, 1);
+      }
+      {{ s }} .cfs[data-animate]:not(.is-visible) .cfs__film {
+        opacity: 0;
+        transform: translateY(24px) scale(.97);
+      }
+    {% endif %}
+    {{ s }} .cfs[data-animate] .cfs__stage {
+      transition:
+        opacity {{ section.settings.anim_text_duration }}ms ease var(--delay),
+        transform {{ section.settings.anim_text_duration }}ms cubic-bezier(.2, .7, .2, 1) var(--delay);
+    }
+    {{ s }} .cfs[data-animate]:not(.is-visible) .cfs__stage {
+      opacity: 0;
+      {% case section.settings.anim_type %}
+        {% when 'fade_up' %}transform: translateY(32px);
+        {% when 'slide' %}transform: translateX(var(--slide));
+        {% else %}transform: none;
+      {% endcase %}
+    }
+    @media (prefers-reduced-motion: reduce) {
+      {{ s }} .cfs[data-animate] :is(.cfs__film, .cfs__stage) {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  {% endif %}
+{% endstyle %}
+
+{% if section.settings.anim_enable %}
+  <noscript>
+    <style>
+      {{ s }} .cfs[data-animate] :is(.cfs__film, .cfs__stage) { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+{% endif %}
+
+<cantinflas-filmstrip class="cfs"{% if section.settings.anim_enable %} data-animate{% endif %}>
+  <div class="cfs__grid">
+    {% if section.settings.title != blank %}
+      <h2 class="cfs__title">{{ section.settings.title | escape | newline_to_br }}</h2>
+    {% endif %}
+
+    <div class="cfs__film">
+      {% if section.settings.film_image != blank %}
+        {{ section.settings.film_image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '360, 540, 720, 960, 1200, 1400', sizes: '(min-width: 900px) 40vw, 55vw' }}
+      {% else %}
+        {{ 'image' | placeholder_svg_tag }}
+      {% endif %}
+    </div>
+
+    {% for block in section.blocks %}
+      {%- liquid
+        assign delay = forloop.index0 | times: section.settings.anim_stagger | plus: start_ms
+        assign row_d = forloop.index | plus: d_off
+        assign row_m = forloop.index | plus: 1
+        if block.settings.side == 'left'
+          assign slide_d = '-40px'
+        else
+          assign slide_d = '40px'
+        endif
+      -%}
+      <div
+        class="cfs__stage cfs__stage--{{ block.settings.align }} cfs__stage--side-{{ block.settings.side }}"
+        style="--row-d: {{ row_d }}; --row-m: {{ row_m }}; --delay: {{ delay }}ms; --slide-d: {{ slide_d }}; --slide-m: 40px;"
+        {{ block.shopify_attributes }}
+      >
+        {% if block.settings.heading != blank %}<h3>{{ block.settings.heading | escape }}</h3>{% endif %}
+        {% if block.settings.kicker != blank %}<p class="cfs__kicker">{{ block.settings.kicker | escape }}</p>{% endif %}
+        {% if block.settings.text != blank %}<div class="cfs__text rte">{{ block.settings.text }}</div>{% endif %}
+        {% if block.settings.button_label != blank and block.settings.button_link != blank %}
+          <div class="cfs__action">
+            <a class="cfs__btn cfs__btn--{{ section.settings.button_style }}" href="{{ block.settings.button_link }}">{{ block.settings.button_label | escape }}</a>
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+
+  {% if section.settings.deco_image != blank %}
+    <div class="cfs__deco" aria-hidden="true">
+      {{ section.settings.deco_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '200, 400, 600, 800', sizes: '(min-width: 900px) 260px, 140px', alt: '' }}
+    </div>
+  {% endif %}
+</cantinflas-filmstrip>
+
+{% if section.settings.anim_enable %}
+  <script>
+    if (!customElements.get('cantinflas-filmstrip')) {
+      customElements.define('cantinflas-filmstrip', class extends HTMLElement {
+        connectedCallback() {
+          if (!this.hasAttribute('data-animate')) return;
+          const show = () => this.classList.add('is-visible');
+          if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            show();
+            return;
+          }
+          this.observer = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              show();
+              this.observer.disconnect();
+            }
+          }, { rootMargin: '0px 0px -15% 0px', threshold: 0 });
+          this.observer.observe(this);
+        }
+        disconnectedCallback() {
+          if (this.observer) this.observer.disconnect();
+        }
+      });
+    }
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "De las carpas al cine",
+  "tag": "section",
+  "max_blocks": 6,
+  "settings": [
+    {"type": "header", "content": "Título"},
+    {"type": "textarea", "id": "title", "label": "Título", "default": "De las carpas\nal cine", "info": "Usa Enter para hacer salto de línea."},
+    {"type": "color", "id": "title_color", "label": "Color", "default": "#2b3d8f"},
+    {"type": "select", "id": "title_desktop_position", "label": "Posición en escritorio", "default": "right", "options": [{"value": "right", "label": "Columna derecha (arriba)"}, {"value": "top", "label": "Arriba, ancho completo"}]},
+    {"type": "select", "id": "title_align_desktop", "label": "Alineación · Escritorio", "default": "center", "options": [{"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
+    {"type": "select", "id": "title_align_mobile", "label": "Alineación · Móvil", "default": "center", "options": [{"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
+    {"type": "range", "id": "title_size_desktop", "label": "Tamaño · Escritorio", "min": 24, "max": 160, "step": 2, "unit": "px", "default": 60},
+    {"type": "range", "id": "title_size_mobile", "label": "Tamaño · Móvil", "min": 20, "max": 80, "step": 1, "unit": "px", "default": 40},
+    {"type": "select", "id": "title_weight", "label": "Grosor", "default": "700", "options": [{"value": "400", "label": "400 · Regular"}, {"value": "500", "label": "500 · Medium"}, {"value": "600", "label": "600 · Semibold"}, {"value": "700", "label": "700 · Bold"}, {"value": "800", "label": "800 · Extra bold"}, {"value": "900", "label": "900 · Black"}]},
+    {"type": "range", "id": "title_gap_desktop", "label": "Espacio debajo del título · Escritorio", "info": "Solo con el título arriba a ancho completo.", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 40},
+    {"type": "range", "id": "title_gap_mobile", "label": "Espacio debajo del título · Móvil", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 32},
+
+    {"type": "header", "content": "Tipografías"},
+    {"type": "text", "id": "heading_font", "label": "Familia de títulos", "default": "\"baga\", sans-serif", "info": "Título azul y títulos de cada etapa. Vacío = la del tema."},
+    {"type": "text", "id": "body_font", "label": "Familia de textos y botones", "info": "Ejemplo: \"Montserrat\", sans-serif. Vacío = la del tema."},
+
+    {"type": "header", "content": "Tira de película"},
+    {"type": "image_picker", "id": "film_image", "label": "Imagen de la tira", "info": "Recomendado: PNG con fondo transparente."},
+    {"type": "range", "id": "film_width_desktop", "label": "Ancho · Escritorio", "min": 200, "max": 800, "step": 10, "unit": "px", "default": 400},
+    {"type": "range", "id": "film_width_mobile", "label": "Ancho · Móvil", "min": 30, "max": 70, "step": 1, "unit": "%", "default": 52},
+    {"type": "range", "id": "film_rotation", "label": "Rotación", "info": "Déjalo en 0 si la imagen ya viene inclinada.", "min": -20, "max": 20, "step": 1, "unit": "°", "default": 0},
+
+    {"type": "header", "content": "Etapas: textos"},
+    {"type": "color", "id": "heading_color", "label": "Color del título", "default": "#252525"},
+    {"type": "range", "id": "heading_size_desktop", "label": "Título · Tamaño escritorio", "min": 16, "max": 120, "step": 2, "unit": "px", "default": 56},
+    {"type": "range", "id": "heading_size_mobile", "label": "Título · Tamaño móvil", "min": 14, "max": 64, "step": 1, "unit": "px", "default": 32},
+    {"type": "select", "id": "heading_weight", "label": "Título · Grosor", "default": "700", "options": [{"value": "400", "label": "400 · Regular"}, {"value": "500", "label": "500 · Medium"}, {"value": "600", "label": "600 · Semibold"}, {"value": "700", "label": "700 · Bold"}, {"value": "800", "label": "800 · Extra bold"}, {"value": "900", "label": "900 · Black"}]},
+    {"type": "color", "id": "kicker_color", "label": "Color del subtítulo", "default": "#c22921"},
+    {"type": "range", "id": "kicker_size_desktop", "label": "Subtítulo · Tamaño escritorio", "min": 10, "max": 40, "step": 1, "unit": "px", "default": 20},
+    {"type": "range", "id": "kicker_size_mobile", "label": "Subtítulo · Tamaño móvil", "min": 10, "max": 32, "step": 1, "unit": "px", "default": 15},
+    {"type": "select", "id": "kicker_weight", "label": "Subtítulo · Grosor", "default": "700", "options": [{"value": "400", "label": "400 · Regular"}, {"value": "500", "label": "500 · Medium"}, {"value": "600", "label": "600 · Semibold"}, {"value": "700", "label": "700 · Bold"}, {"value": "800", "label": "800 · Extra bold"}]},
+    {"type": "checkbox", "id": "kicker_italic", "label": "Subtítulo en cursiva", "default": true},
+    {"type": "color", "id": "text_color", "label": "Color del texto", "default": "#252525"},
+    {"type": "range", "id": "text_size_desktop", "label": "Texto · Tamaño escritorio", "min": 10, "max": 32, "step": 1, "unit": "px", "default": 18},
+    {"type": "range", "id": "text_size_mobile", "label": "Texto · Tamaño móvil", "min": 10, "max": 24, "step": 1, "unit": "px", "default": 14},
+    {"type": "range", "id": "text_line_height", "label": "Texto · Interlineado", "min": 100, "max": 200, "step": 5, "unit": "%", "default": 145},
+    {"type": "range", "id": "text_max_width", "label": "Ancho máximo de los textos · Escritorio", "min": 200, "max": 700, "step": 10, "unit": "px", "default": 420},
+    {"type": "range", "id": "gap_heading_kicker", "label": "Espacio entre título y subtítulo", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 10},
+    {"type": "range", "id": "gap_kicker_text", "label": "Espacio entre subtítulo y texto", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 16},
+
+    {"type": "header", "content": "Botones y enlaces", "info": "Cada etapa puede llevar un botón o enlace opcional."},
+    {"type": "select", "id": "button_style", "label": "Estilo", "default": "button", "options": [{"value": "button", "label": "Botón"}, {"value": "link", "label": "Enlace de texto"}]},
+    {"type": "color", "id": "button_bg", "label": "Botón · Fondo", "default": "#c22921"},
+    {"type": "color", "id": "button_text", "label": "Botón · Texto", "default": "#ffffff"},
+    {"type": "color", "id": "button_bg_hover", "label": "Botón · Fondo hover", "default": "#2b3d8f"},
+    {"type": "color", "id": "button_text_hover", "label": "Botón · Texto hover", "default": "#ffffff"},
+    {"type": "color", "id": "link_color", "label": "Enlace · Color", "default": "#2b3d8f"},
+    {"type": "color", "id": "link_color_hover", "label": "Enlace · Color hover", "default": "#c22921"},
+    {"type": "checkbox", "id": "link_underline", "label": "Subrayar enlaces", "default": true},
+    {"type": "range", "id": "button_size_desktop", "label": "Tamaño de texto · Escritorio", "min": 10, "max": 32, "step": 1, "unit": "px", "default": 16},
+    {"type": "range", "id": "button_size_mobile", "label": "Tamaño de texto · Móvil", "min": 10, "max": 28, "step": 1, "unit": "px", "default": 14},
+    {"type": "select", "id": "button_weight", "label": "Grosor", "default": "700", "options": [{"value": "400", "label": "400 · Regular"}, {"value": "500", "label": "500 · Medium"}, {"value": "600", "label": "600 · Semibold"}, {"value": "700", "label": "700 · Bold"}]},
+    {"type": "range", "id": "button_radius", "label": "Radio del borde", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 40},
+    {"type": "range", "id": "button_padding_y", "label": "Padding vertical", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 12},
+    {"type": "range", "id": "button_padding_x", "label": "Padding horizontal", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 28},
+    {"type": "range", "id": "gap_text_button", "label": "Espacio entre texto y botón", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 20},
+
+    {"type": "header", "content": "Ilustración de fondo"},
+    {"type": "image_picker", "id": "deco_image", "label": "Ilustración", "info": "Va abajo a la derecha, detrás de los textos. Recomendado: PNG transparente."},
+    {"type": "range", "id": "deco_width_desktop", "label": "Ancho · Escritorio", "min": 60, "max": 600, "step": 10, "unit": "px", "default": 260},
+    {"type": "range", "id": "deco_right_desktop", "label": "Distancia a la derecha · Escritorio", "min": 0, "max": 300, "step": 4, "unit": "px", "default": 60},
+    {"type": "range", "id": "deco_bottom_desktop", "label": "Distancia abajo · Escritorio", "min": 0, "max": 300, "step": 4, "unit": "px", "default": 0},
+    {"type": "checkbox", "id": "deco_show_mobile", "label": "Mostrar en móvil", "default": false},
+    {"type": "range", "id": "deco_width_mobile", "label": "Ancho · Móvil", "min": 40, "max": 300, "step": 10, "unit": "px", "default": 120},
+    {"type": "range", "id": "deco_right_mobile", "label": "Distancia a la derecha · Móvil", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 12},
+    {"type": "range", "id": "deco_bottom_mobile", "label": "Distancia abajo · Móvil", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 0},
+
+    {"type": "header", "content": "Animación"},
+    {"type": "checkbox", "id": "anim_enable", "label": "Animar al aparecer en pantalla", "default": true},
+    {"type": "checkbox", "id": "anim_image", "label": "Animar primero la tira de película", "default": true},
+    {"type": "select", "id": "anim_type", "label": "Entrada de los textos", "default": "fade_up", "options": [{"value": "fade_up", "label": "Aparecer subiendo"}, {"value": "slide", "label": "Deslizar desde el costado"}, {"value": "fade", "label": "Solo aparecer"}]},
+    {"type": "range", "id": "anim_image_duration", "label": "Duración de la tira", "min": 200, "max": 2000, "step": 100, "unit": "ms", "default": 800},
+    {"type": "range", "id": "anim_text_duration", "label": "Duración de cada texto", "min": 200, "max": 2000, "step": 100, "unit": "ms", "default": 700},
+    {"type": "range", "id": "anim_initial_delay", "label": "Pausa antes del primer texto", "min": 0, "max": 2000, "step": 100, "unit": "ms", "default": 100},
+    {"type": "range", "id": "anim_stagger", "label": "Retraso entre textos", "min": 0, "max": 1500, "step": 50, "unit": "ms", "default": 350},
+
+    {"type": "header", "content": "Fondo y espacios"},
+    {"type": "color", "id": "background", "label": "Color de fondo", "default": "#f2b846"},
+    {"type": "range", "id": "content_max_width", "label": "Ancho máximo del contenido", "min": 800, "max": 1800, "step": 20, "unit": "px", "default": 1280},
+    {"type": "range", "id": "column_gap_desktop", "label": "Espacio entre columnas · Escritorio", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48},
+    {"type": "range", "id": "column_gap_mobile", "label": "Espacio entre columnas · Móvil", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 16},
+    {"type": "range", "id": "padding_top_desktop", "label": "Padding superior · Escritorio", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 80},
+    {"type": "range", "id": "padding_bottom_desktop", "label": "Padding inferior · Escritorio", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 80},
+    {"type": "range", "id": "padding_x_desktop", "label": "Padding lateral · Escritorio", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 48},
+    {"type": "range", "id": "padding_top_mobile", "label": "Padding superior · Móvil", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 48},
+    {"type": "range", "id": "padding_bottom_mobile", "label": "Padding inferior · Móvil", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 48},
+    {"type": "range", "id": "padding_x_mobile", "label": "Padding lateral · Móvil", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 20}
+  ],
+  "blocks": [
+    {
+      "type": "stage",
+      "name": "Etapa",
+      "settings": [
+        {"type": "text", "id": "heading", "label": "Título", "default": "Carpas"},
+        {"type": "text", "id": "kicker", "label": "Subtítulo", "default": "Donde todo comenzó"},
+        {"type": "richtext", "id": "text", "label": "Texto", "default": "<p>Entre escenarios itinerantes, personajes y público, Mario Moreno comenzó a encontrar su propia forma de hacer comedia</p>"},
+        {"type": "select", "id": "side", "label": "Lado en escritorio", "default": "left", "options": [{"value": "left", "label": "Izquierda de la tira"}, {"value": "right", "label": "Derecha de la tira"}], "info": "En móvil todas las etapas van a la derecha de la tira."},
+        {"type": "select", "id": "align", "label": "Alineación del texto", "default": "right", "options": [{"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
+        {"type": "text", "id": "button_label", "label": "Texto del botón (opcional)"},
+        {"type": "url", "id": "button_link", "label": "Enlace del botón"}
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "De las carpas al cine",
+      "blocks": [
+        {
+          "type": "stage",
+          "settings": {
+            "heading": "Carpas",
+            "kicker": "Donde todo comenzó",
+            "text": "<p>Entre escenarios itinerantes, personajes y público, Mario Moreno comenzó a encontrar su propia forma de hacer comedia</p>",
+            "side": "left",
+            "align": "right"
+          }
+        },
+        {
+          "type": "stage",
+          "settings": {
+            "heading": "Teatro",
+            "kicker": "El personaje tomó forma.",
+            "text": "<p>La experiencia sobre el escenario ayudó a construir la personalidad, los gestos y el lenguaje que harían reconocible a Cantinflas.</p>",
+            "side": "right",
+            "align": "left"
+          }
+        },
+        {
+          "type": "stage",
+          "settings": {
+            "heading": "Cine",
+            "kicker": "Cantinflas llegó a la pantalla",
+            "text": "<p>El personaje que nació frente al público encontró un nuevo escenario y llegó a millones de espectadores.</p>",
+            "side": "left",
+            "align": "right"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
