@@ -2,6 +2,79 @@
   assign desktop_count = section.settings.desktop_count | default: 0
   assign mobile_count = section.settings.mobile_count | default: 0
 %}
+{%- if section.settings.show_navigation -%}
+  {%- assign s = '#shopify-section-' | append: section.id -%}
+  {%- assign nav_icon_color = section.settings.navigation_color | default: section.settings.heading_color -%}
+  {% style %}
+    /* ===== Flechas de navegación ===== */
+    {{ s }} cantinflas-gallery-track { display: block; position: relative; }
+
+    {{ s }} .cantinflas-gallery__controls:not([hidden]) {
+      display: flex;
+      gap: {{ section.settings.nav_gap }}px;
+      pointer-events: none;
+    }
+    {{ s }} .cantinflas-gallery__controls--below:not([hidden]) {
+      position: static;
+      justify-content: center;
+      margin-top: {{ section.settings.nav_space }}px;
+      transform: none;
+    }
+    {{ s }} .cantinflas-gallery__controls--sides:not([hidden]) {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      inset-inline: {{ section.settings.nav_side_offset }}px;
+      justify-content: space-between;
+      transform: translateY(-50%);
+    }
+
+    {{ s }} .cantinflas-gallery__controls button {
+      display: grid;
+      place-items: center;
+      width: {{ section.settings.nav_size }}px;
+      height: {{ section.settings.nav_size }}px;
+      padding: 0;
+      border: {{ section.settings.nav_border_width }}px solid {{ section.settings.nav_border_color | default: nav_icon_color }};
+      border-radius: {{ section.settings.nav_radius }}%;
+      background: {{ section.settings.navigation_background | default: 'transparent' }};
+      color: {{ nav_icon_color }};
+      cursor: pointer;
+      pointer-events: auto;
+      {% if section.settings.nav_shadow %}box-shadow: 0 .35rem 1rem rgb(0 0 0 / .18);{% else %}box-shadow: none;{% endif %}
+      transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    {{ s }} .cantinflas-gallery__controls svg {
+      display: block;
+      width: {{ section.settings.nav_icon_size }}px;
+      height: {{ section.settings.nav_icon_size }}px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: {{ section.settings.nav_stroke }};
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    {{ s }} .cantinflas-gallery__controls svg.is-filled { fill: currentColor; stroke: none; }
+    {{ s }} .cantinflas-gallery__controls .is-next svg { transform: scaleX(-1); }
+
+    {{ s }} .cantinflas-gallery__controls button:hover,
+    {{ s }} .cantinflas-gallery__controls button:focus-visible {
+      {% if section.settings.nav_hover_background != blank %}background: {{ section.settings.nav_hover_background }};{% endif %}
+      {% if section.settings.nav_hover_color != blank %}color: {{ section.settings.nav_hover_color }}; border-color: {{ section.settings.nav_hover_color }};{% endif %}
+      transform: scale(1.06);
+    }
+
+    @media (max-width: 749px) {
+      {{ s }} .cantinflas-gallery__controls button {
+        width: {{ section.settings.nav_size_mobile }}px;
+        height: {{ section.settings.nav_size_mobile }}px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      {{ s }} .cantinflas-gallery__controls button:hover { transform: none; }
+    }
+  {% endstyle %}
+{%- endif -%}
 <section class="cantinflas-gallery cantinflas-gallery--{{ section.settings.layout }}{% if section.settings.xd_centered %} cantinflas-gallery--centered{% elsif desktop_count > 0 %} cantinflas-gallery--fixed-desktop{% endif %}{% if mobile_count > 0 and section.settings.xd_centered == false %} cantinflas-gallery--fixed-mobile{% endif %}" style="
   --cg-bg: {{ section.settings.background }};
   --cg-title: {{ section.settings.heading_color }};
@@ -28,8 +101,14 @@
       </div>
     {% endif %}
   </header>
-  <cantinflas-gallery-track{% if section.settings.xd_centered %} data-centered="{{ section.settings.xd_initial_slide }}"{% endif %}{% if section.settings.infinite_loop %} data-gallery-loop{% endif %}>
-    {% if section.settings.infinite_loop and section.settings.autoplay %}
+  {%- liquid
+    assign rotation_ms = 0
+    if section.settings.infinite_loop and section.settings.autoplay
+      assign rotation_ms = section.settings.autoplay_delay | times: 1000 | round
+    endif
+  -%}
+  <cantinflas-gallery-track{% if section.settings.xd_centered %} data-centered="{{ section.settings.xd_initial_slide }}"{% endif %}{% if section.settings.infinite_loop %} data-gallery-loop{% endif %}{% if rotation_ms > 0 %} data-gallery-autoplay="{{ rotation_ms }}"{% endif %}>
+    {% if rotation_ms > 0 and section.settings.show_rotation_button %}
       <button type="button" class="cantinflas-gallery__rotation" data-gallery-rotation hidden>Pausar rotación</button>
     {% endif %}
     <div class="cantinflas-gallery__track" data-gallery-track tabindex="0" role="region"
@@ -71,9 +150,16 @@
       </ul>
     </div>
     {% if section.settings.show_navigation %}
-      <div class="cantinflas-gallery__controls" data-gallery-controls hidden>
-        <button type="button" aria-label="Anterior" data-gallery-prev>‹</button>
-        <button type="button" aria-label="Siguiente" data-gallery-next>›</button>
+      {%- capture nav_icon -%}
+        {%- case section.settings.nav_icon -%}
+          {%- when 'arrow' -%}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>
+          {%- when 'triangle' -%}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="is-filled"><path d="M16 4v16L5 12z"/></svg>
+          {%- else -%}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4l-8 8 8 8"/></svg>
+        {%- endcase -%}
+      {%- endcapture -%}
+      <div class="cantinflas-gallery__controls cantinflas-gallery__controls--{{ section.settings.nav_position }}" data-gallery-controls hidden>
+        <button type="button" aria-label="Anterior" data-gallery-prev>{{ nav_icon }}</button>
+        <button type="button" aria-label="Siguiente" data-gallery-next class="is-next">{{ nav_icon }}</button>
       </div>
     {% endif %}
   </cantinflas-gallery-track>
@@ -390,20 +476,31 @@
       }
 
       connectRotation(track, move, motion, signal) {
+        const delay = Number(this.dataset.galleryAutoplay);
+        if (!delay) return;
+        /* El botón "Pausar rotación" es opcional */
         const control = this.querySelector('[data-gallery-rotation]');
-        if (!control) return;
         let playing = true;
         let hovered = false;
         let visible = false;
+        let videoPlaying = false;
+        let resumeAt = 0;
         const update = () => {
+          if (!control) return;
           control.hidden = motion.matches;
           control.textContent = playing ? 'Pausar rotación' : 'Reanudar rotación';
         };
+        /* Con botón: la pausa se queda hasta que la persona reanude.
+           Sin botón: la pausa es temporal y la rotación sigue sola después. */
         const pause = () => {
-          playing = false;
-          update();
+          if (control) {
+            playing = false;
+            update();
+          } else {
+            resumeAt = Date.now() + delay * 2;
+          }
         };
-        control.addEventListener('click', () => {
+        control?.addEventListener('click', () => {
           playing = !playing;
           update();
         }, { signal });
@@ -413,14 +510,16 @@
         this.addEventListener('pointerenter', (event) => { hovered = event.pointerType === 'mouse'; }, { signal });
         this.addEventListener('pointerleave', () => { hovered = false; }, { signal });
         track.addEventListener('pointerdown', pause, { signal });
-        track.addEventListener('play', pause, { signal, capture: true });
+        track.addEventListener('play', () => { videoPlaying = true; pause(); }, { signal, capture: true });
+        track.addEventListener('pause', () => { videoPlaying = false; }, { signal, capture: true });
+        track.addEventListener('ended', () => { videoPlaying = false; }, { signal, capture: true });
         this.addEventListener('shopify:block:select', pause, { signal });
         motion.addEventListener('change', update, { signal });
         const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
         observer.observe(track);
         const timer = setInterval(() => {
-          if (playing && visible && !hovered && !document.hidden && !motion.matches) move(1);
-        }, 4500);
+          if (playing && Date.now() >= resumeAt && !videoPlaying && visible && !hovered && !document.hidden && !motion.matches) move(1);
+        }, delay);
         signal.addEventListener('abort', () => {
           observer.disconnect();
           clearInterval(timer);
@@ -624,19 +723,40 @@
       "type": "checkbox",
       "id": "autoplay",
       "label": "Rotación automática",
-      "info": "Avanza cada 4,5 segundos cuando el bucle infinito está activado.",
+      "info": "Solo funciona con el bucle infinito activado.",
       "default": false
     },
+    {"type": "range", "id": "autoplay_delay", "label": "Tiempo en cada imagen", "min": 2, "max": 10, "step": 0.5, "unit": "s", "default": 4.5, "visible_if": "{{ section.settings.autoplay }}"},
+    {"type": "checkbox", "id": "show_rotation_button", "label": "Mostrar botón \"Pausar rotación\"", "info": "Apagado: la rotación se pausa sola al pasar el mouse, tocar la galería o reproducir un vídeo.", "default": false, "visible_if": "{{ section.settings.autoplay }}"},
+
+    {"type": "header", "content": "Flechas de navegación"},
+    {"type": "select", "id": "nav_icon", "label": "Icono", "default": "chevron", "options": [{"value": "chevron", "label": "Chevron ‹ ›"}, {"value": "arrow", "label": "Flecha ← →"}, {"value": "triangle", "label": "Triángulo ◀ ▶"}]},
+    {"type": "select", "id": "nav_position", "label": "Posición", "default": "below", "options": [{"value": "below", "label": "Debajo, centradas"}, {"value": "sides", "label": "A los lados, sobre las imágenes"}]},
     {
       "type": "color",
       "id": "navigation_color",
-      "label": "Color de las flechas"
+      "label": "Color del icono",
+      "info": "Vacío = color del título."
     },
     {
       "type": "color",
       "id": "navigation_background",
-      "label": "Fondo de las flechas"
-    }
+      "label": "Fondo del botón",
+      "info": "Vacío = transparente."
+    },
+    {"type": "color", "id": "nav_border_color", "label": "Color del borde", "info": "Vacío = color del icono."},
+    {"type": "color", "id": "nav_hover_color", "label": "Color del icono · Hover"},
+    {"type": "color", "id": "nav_hover_background", "label": "Fondo del botón · Hover"},
+    {"type": "range", "id": "nav_size", "label": "Tamaño del botón · Escritorio", "min": 28, "max": 96, "step": 2, "unit": "px", "default": 48},
+    {"type": "range", "id": "nav_size_mobile", "label": "Tamaño del botón · Móvil", "min": 28, "max": 72, "step": 2, "unit": "px", "default": 44},
+    {"type": "range", "id": "nav_icon_size", "label": "Tamaño del icono", "min": 8, "max": 48, "step": 1, "unit": "px", "default": 20},
+    {"type": "range", "id": "nav_stroke", "label": "Grosor del icono", "min": 1, "max": 4, "step": 0.5, "default": 2},
+    {"type": "range", "id": "nav_border_width", "label": "Grosor del borde", "info": "0 = sin borde.", "min": 0, "max": 6, "step": 1, "unit": "px", "default": 0},
+    {"type": "range", "id": "nav_radius", "label": "Redondeo", "info": "50 = círculo, 0 = cuadrado.", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 50},
+    {"type": "checkbox", "id": "nav_shadow", "label": "Sombra", "default": false},
+    {"type": "range", "id": "nav_gap", "label": "Separación entre flechas", "info": "Solo cuando van debajo.", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 12},
+    {"type": "range", "id": "nav_space", "label": "Espacio arriba de las flechas", "info": "Solo cuando van debajo.", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 8},
+    {"type": "range", "id": "nav_side_offset", "label": "Distancia a la orilla", "info": "Solo cuando van a los lados.", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 16}
   ],
   "blocks": [
     {
