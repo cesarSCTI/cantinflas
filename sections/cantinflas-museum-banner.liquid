@@ -2,6 +2,39 @@
   assign button_url = section.settings.button_link | default: section.settings.museum_page.url
   assign artwork_alt = section.settings.image_alt | default: section.settings.image.alt
 %}
+{% style %}
+  /* ---- Botón: hover ---- */
+  #shopify-section-{{ section.id }} .cantinflas-museum-banner__button {
+    transition: background-color .2s ease, color .2s ease;
+  }
+  #shopify-section-{{ section.id }} a.cantinflas-museum-banner__button:hover,
+  #shopify-section-{{ section.id }} a.cantinflas-museum-banner__button:focus-visible {
+    {% if section.settings.button_hover_color != blank %}background: {{ section.settings.button_hover_color }};{% endif %}
+    {% if section.settings.button_hover_text_color != blank %}color: {{ section.settings.button_hover_text_color }};{% endif %}
+  }
+
+  /* ---- Espacios de la tarjeta ---- */
+  {% if section.settings.custom_card_spacing %}
+    #shopify-section-{{ section.id }} .cantinflas-museum-banner__card {
+      padding: {{ section.settings.card_padding_y_mobile }}px {{ section.settings.card_padding_x_mobile }}px;
+    }
+    #shopify-section-{{ section.id }} .cantinflas-museum-banner__card h2 {
+      margin-bottom: {{ section.settings.gap_heading_text }}px;
+    }
+    #shopify-section-{{ section.id }} .cantinflas-museum-banner__copy > :first-child { margin-top: 0; }
+    #shopify-section-{{ section.id }} .cantinflas-museum-banner__copy > :last-child { margin-bottom: 0; }
+    #shopify-section-{{ section.id }} .cantinflas-museum-banner__button {
+      margin-top: {{ section.settings.gap_text_button }}px;
+      padding: {{ section.settings.button_padding_y }}px {{ section.settings.button_padding_x }}px;
+      min-height: 0;
+    }
+    @media (min-width: 750px) {
+      #shopify-section-{{ section.id }} .cantinflas-museum-banner__card {
+        padding: {{ section.settings.card_padding_y_desktop }}px {{ section.settings.card_padding_x_desktop }}px;
+      }
+    }
+  {% endif %}
+{% endstyle %}
 <div class="cantinflas-museum-banner" style="
   --museum-bg: {{ section.settings.background }};
   --museum-card: {{ section.settings.card_color }};
@@ -216,6 +249,16 @@
       "default": "#2b3d8f"
     },
     {
+      "type": "color",
+      "id": "button_hover_color",
+      "label": "Fondo del botón · Hover"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text_color",
+      "label": "Color del texto del botón · Hover"
+    },
+    {
       "type": "select",
       "id": "card_position",
       "label": "Posición de la tarjeta",
@@ -274,7 +317,26 @@
       "step": 4,
       "default": 176,
       "unit": "px"
-    }
+    },
+    {
+      "type": "header",
+      "content": "Espacios de la tarjeta"
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_card_spacing",
+      "label": "Personalizar espacios de la tarjeta",
+      "info": "Apagado = se usan los espacios automáticos actuales.",
+      "default": false
+    },
+    {"type": "range", "id": "card_padding_y_desktop", "label": "Padding arriba y abajo · Escritorio", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 56, "visible_if": "{{ section.settings.custom_card_spacing }}"},
+    {"type": "range", "id": "card_padding_x_desktop", "label": "Padding a los lados · Escritorio", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 96, "visible_if": "{{ section.settings.custom_card_spacing }}"},
+    {"type": "range", "id": "card_padding_y_mobile", "label": "Padding arriba y abajo · Móvil", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 28, "visible_if": "{{ section.settings.custom_card_spacing }}"},
+    {"type": "range", "id": "card_padding_x_mobile", "label": "Padding a los lados · Móvil", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 40, "visible_if": "{{ section.settings.custom_card_spacing }}"},
+    {"type": "range", "id": "gap_heading_text", "label": "Espacio entre título y descripción", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 20, "visible_if": "{{ section.settings.custom_card_spacing }}"},
+    {"type": "range", "id": "gap_text_button", "label": "Espacio entre descripción y botón", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 24, "visible_if": "{{ section.settings.custom_card_spacing }}"},
+    {"type": "range", "id": "button_padding_y", "label": "Padding vertical del botón", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 12, "visible_if": "{{ section.settings.custom_card_spacing }}"},
+    {"type": "range", "id": "button_padding_x", "label": "Padding horizontal del botón", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 32, "visible_if": "{{ section.settings.custom_card_spacing }}"}
   ],
   "presets": [
     {
