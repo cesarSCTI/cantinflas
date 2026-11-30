@@ -504,7 +504,7 @@
         "card_style": "plain",
         "show_image": true,
         "image_ratio": "16 / 9",
-        "show_date": true,
+        "show_date": false,
         "date_format": "pipes",
         "show_author": false,
         "show_excerpt": false,
@@ -591,6 +591,35 @@
         "pad_bottom_mobile": 36,
         "pad_x_mobile": 20
       }
+    },
+    "1796080481421447b1": {
+      "type": "apps",
+      "blocks": {
+        "instafeed_app_block_adeEnJ": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "",
+            "title_color": "",
+            "title_size_v2": 0,
+            "alignment": "center",
+            "instafeed_margin_top": 0,
+            "instafeed_margin_bottom": 30,
+            "instafeed_margin_sides": 0,
+            "show_instagram_link": false,
+            "link_alignment": "left",
+            "link_color": "#000000",
+            "background_color": "#F8F5F1",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_adeEnJ"
+      ],
+      "settings": {
+        "include_margins": true
+      }
     }
   },
   "order": [
@@ -601,6 +630,7 @@
     "reels",
     "news",
     "cantinflas_blog_slider_WJKqJH",
-    "social"
+    "social",
+    "1796080481421447b1"
   ]
 }
