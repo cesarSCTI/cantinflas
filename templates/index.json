@@ -94,6 +94,9 @@
     },
     "tequilapromo": {
       "type": "cantinflas-product-promo",
+      "custom_css": [
+        ".cantinflas-promo__kicker {font-family: baga,sans-serif !important;}"
+      ],
       "settings": {
         "buy_text": "",
         "discover_text": "",
