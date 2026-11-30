@@ -291,8 +291,8 @@
           "type": "image",
           "settings": {
             "desktop_image": "shopify://shop_images/1-coccion.png",
-            "heading": "1- Cocción (50/50)",
-            "text": "Share information about your brand with your customers. Describe a product, make annuncements, or welcome customers to your store.",
+            "heading": "1- COCCIÓN (50/50)",
+            "text": "50% en hornos de mampostería (~48 h): cocción lenta que desarrolla notas profundas de agave cocido. 50% en autoclave (~16 h): cocción controlada para consistencia y precisión en el punto de cocción.",
             "button_select": "primary",
             "button_label": "",
             "button_link": "/",
@@ -303,8 +303,8 @@
           "type": "image",
           "settings": {
             "desktop_image": "shopify://shop_images/2-molienda_extraccion.png",
-            "heading": "2- Molienda / Extracción",
-            "text": "Share information about your brand with your customers. Describe a product, make annuncements, or welcome customers to your store.",
+            "heading": "2- MOLIENDA / EXTRACCIÓN",
+            "text": "La fibra cocida se prensa en molinos tradicionales, extrayendo mieles ricas en azúcares que darán origen a mostos limpios y balanceados.",
             "button_select": "primary",
             "button_label": "",
             "button_link": "/",
@@ -317,7 +317,7 @@
             "desktop_image": "shopify://shop_images/3-fermentacion.png",
             "mobile_image": "shopify://shop_images/3-fermentacion.png",
             "heading": "3- FERMENTACIÓN",
-            "text": "",
+            "text": "Llevada a cabo en tanques de acero inoxidable con levaduras seleccionadas que realzan el bouquet sensorial y la identidad del agave.",
             "button_select": "primary",
             "button_label": "",
             "button_link": "/",
@@ -329,7 +329,7 @@
           "settings": {
             "desktop_image": "shopify://shop_images/4-detilacion.png",
             "heading": "4- DESTILACIÓN",
-            "text": "",
+            "text": "Doble destilación en alambiques de acero inoxidable con interiores de cobre, permitiendo el contacto necesario para afinar y depurar el perfil aromático.",
             "button_select": "primary",
             "button_label": "",
             "button_link": "/",
@@ -341,7 +341,7 @@
           "settings": {
             "desktop_image": "shopify://shop_images/5-control_de_calidad.png",
             "heading": "5- CONTROL DE CALIDAD",
-            "text": "",
+            "text": "Se afina a 40% Alc. Vol. en presentación de 700 ml, con control de calidad certificado que garantiza la pureza y autenticidad de cada botella.",
             "button_select": "primary",
             "button_label": "",
             "button_link": "/",
@@ -353,7 +353,7 @@
           "settings": {
             "desktop_image": "shopify://shop_images/6-resultado.png",
             "heading": "6- RESULTADO",
-            "text": "",
+            "text": "Un tequila blanco de gran cuerpo, suavidad excepcional y carácter definido.",
             "button_select": "primary",
             "button_label": "",
             "button_link": "/",
