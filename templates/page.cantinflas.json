@@ -59,7 +59,7 @@
           "settings": {
             "film_kicker": "",
             "heading": "",
-            "text": "<p>Mario Moreno nació en la Ciudad de México en 1911. Desde joven fue una persona inquieta y versátil: practicó boxeo, trabajó como bailarín y cantante y pasó por distintos oficios antes de encontrar su camino en el espectáculo.<br/>Su entrada al mundo artístico ocurrió en las carpas, escenarios populares e itinerantes donde comenzó a trabajar como bailarín y poco a poco fue incorporándose a distintos números. Ahí descubrió su facilidad para conectar con el público y para hacer de la improvisación una parte esencial de su trabajo.<br/>Con el tiempo, Mario Moreno fue construyendo una carrera como comediante y actor, mientras aquel personaje que comenzaba a tomar forma frente al público se convertiría en Cantinflas.<br/><br/><strong>Así comenzó una trayectoria que lo llevaría de los escenarios populares a convertirse en una de las figuras más reconocidas del espectáculo mexicano.</strong></p>",
+            "text": "<p>Mario Moreno nació en la Ciudad de México en 1911. Desde joven fue una persona inquieta y versátil: practicó boxeo, trabajó como bailarín y cantante y pasó por distintos oficios antes de encontrar su camino en el espectáculo.</p><p><br/>Su entrada al mundo artístico ocurrió en las carpas, escenarios populares e itinerantes donde comenzó a trabajar como bailarín y poco a poco fue incorporándose a distintos números. Ahí descubrió su facilidad para conectar con el público y para hacer de la improvisación una parte esencial de su trabajo.</p><p><br/>Con el tiempo, Mario Moreno fue construyendo una carrera como comediante y actor, mientras aquel personaje que comenzaba a tomar forma frente al público se convertiría en Cantinflas.<br/><br/><strong>Así comenzó una trayectoria que lo llevaría de los escenarios populares a convertirse en una de las figuras más reconocidas del espectáculo mexicano.</strong></p>",
             "image": "shopify://shop_images/Cantinflas-el_hombre_detras_del_personaje.png",
             "label": "",
             "link": "",
@@ -70,8 +70,8 @@
             "title_align": "left",
             "text_align": "left",
             "button_align": "left",
-            "title_color": "",
-            "copy_color": "",
+            "title_color": "#C22921",
+            "copy_color": "#000000",
             "card_color": "",
             "button_color": "",
             "hide_media": false,
@@ -85,7 +85,7 @@
         "portrait"
       ],
       "custom_css": [
-        "p strong {color: #2b3d8f; font-size: 16px;}",
+        "p strong {color: #2b3d8f; font-size: 18px;}",
         " /*.cantinflas-editorial__item {align-items: flex-start;}.cantinflas-editorial__copy {display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch;}*/"
       ],
       "settings": {
@@ -120,11 +120,11 @@
         "collage_button_text_2": "#ffffff",
         "collage_motion": false,
         "column_order": "text_first",
-        "xd_heading_color": "",
+        "xd_heading_color": "#C22921",
         "xd_link_color": "",
         "xd_link_hover_color": "",
         "xd_purchase_text": "",
-        "xd_custom_type": false,
+        "xd_custom_type": true,
         "xd_heading_weight": "700",
         "xd_intro_size_desktop": 18,
         "xd_intro_size_mobile": 16,
@@ -138,7 +138,7 @@
         "xd_link_size_desktop": 16,
         "xd_link_size_mobile": 15,
         "xd_link_weight": "600",
-        "xd_custom_spacing": false,
+        "xd_custom_spacing": true,
         "xd_padding_top_desktop": 80,
         "xd_padding_bottom_desktop": 80,
         "xd_padding_x_desktop": 0,
