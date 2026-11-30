@@ -1306,13 +1306,8 @@
         "piece1": {
           "type": "image",
           "settings": {
-            "xd_process_photo": true,
-            "xd_step_text": "",
-            "xd_step_color": "",
             "desktop_image": "shopify://shop_images/img-peliculas-legado.png",
             "heading": "EN LAS PELÍCULAS QUE TODAVÍA SE RECUERDAN",
-            "size_heading": 100,
-            "size_heading_mobile": 100,
             "text": "",
             "button_select": "primary",
             "button_label": "",
@@ -1323,13 +1318,8 @@
         "piece2": {
           "type": "image",
           "settings": {
-            "xd_process_photo": true,
-            "xd_step_text": "",
-            "xd_step_color": "",
             "desktop_image": "shopify://shop_images/img-frases-cantinflas.png",
             "heading": "EN LAS FRASES QUE SEGUIMOS REPITIENDO",
-            "size_heading": 100,
-            "size_heading_mobile": 100,
             "text": "",
             "button_select": "primary",
             "button_label": "",
@@ -1340,13 +1330,8 @@
         "image_g8rUxJ": {
           "type": "image",
           "settings": {
-            "xd_process_photo": false,
-            "xd_step_text": "",
-            "xd_step_color": "",
             "desktop_image": "shopify://shop_images/img-cantinflear-legado.png",
             "heading": "EN UNA PALABRA QUE PASÓ A FORMAR PARTE DEL IDIOMA",
-            "size_heading": 100,
-            "size_heading_mobile": 100,
             "text": "",
             "button_select": "primary",
             "button_label": "",
@@ -1361,23 +1346,24 @@
         "image_g8rUxJ"
       ],
       "custom_css": [
-        "h2.hero__title {font-family: \"Montserrat\" !important; font-size: 40px !important;}"
+        "h2.hero__title {font-family: \"Montserrat\" !important;}"
       ],
       "settings": {
-        "xd_process_design": false,
-        "xd_process_heading": "",
-        "xd_process_heading_color": "#36845d",
-        "xd_process_heading_align": "left",
-        "xd_process_heading_size": 80,
-        "xd_process_heading_mobile": 30,
-        "xd_process_body_size": 19,
-        "xd_process_radius": 20,
-        "xd_process_gradient": "",
         "layout": "image_first",
         "full-width-enabled": false,
         "image_ratio": "adapt",
         "desktop_text_horizontal_position": "left",
         "mobile_text_horizontal_position": "left",
+        "title_size_desktop": 48,
+        "title_size_mobile": 28,
+        "title_font": "",
+        "title_weight": "700",
+        "title_line_height": 110,
+        "title_color": "#F4EDE1",
+        "text_size_desktop": 18,
+        "text_size_mobile": 16,
+        "text_line_height": 145,
+        "text_color": "#F4EDE1",
         "color-body-text": "#f4ede1",
         "background_color": "#c22921",
         "margin-top": 0,
