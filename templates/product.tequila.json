@@ -284,6 +284,38 @@
         "padding_bottom": 90
       }
     },
+    "rich_text_KabLek": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_bqfciX": {
+          "type": "heading",
+          "settings": {
+            "heading": "Método de Producción",
+            "disable_on_mobile": false,
+            "size_heading": 210,
+            "size_heading_mobile": 130
+          }
+        }
+      },
+      "block_order": [
+        "heading_bqfciX"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_width": "regular",
+        "desktop_text_horizontal_position": "left",
+        "color-body-text": "#36845D",
+        "background_color": "transparent",
+        "margin-top": 52,
+        "margin-bottom": 0,
+        "xd_heading_color": "#36845D",
+        "xd_heading_align": "inherit",
+        "xd_body_color": "",
+        "xd_body_align": "inherit",
+        "xd_button_color": "",
+        "xd_button_align": "inherit"
+      }
+    },
     "process": {
       "type": "image-with-scrolling-text",
       "blocks": {
@@ -376,19 +408,19 @@
         "desktop_text_horizontal_position": "left",
         "mobile_text_horizontal_position": "left",
         "title_size_desktop": 48,
-        "title_size_mobile": 32,
+        "title_size_mobile": 24,
         "title_font": "\"baga\", sans-serif",
         "title_weight": "700",
         "title_line_height": 110,
         "title_color": "",
         "text_size_desktop": 18,
-        "text_size_mobile": 16,
+        "text_size_mobile": 14,
         "text_line_height": 145,
         "text_color": "",
         "color-body-text": "#252525",
         "background_color": "#ffffff",
-        "margin-top": 28,
-        "margin-bottom": 84
+        "margin-top": 0,
+        "margin-bottom": 56
       }
     },
     "tasting": {
@@ -476,7 +508,7 @@
             "back_image_fit": "contain",
             "back_background": "#252525",
             "back_text_color": "#ffffff",
-            "details": "<p>m m m m</p>",
+            "details": "",
             "link": "",
             "link_label": ""
           }
@@ -576,6 +608,7 @@
     "main",
     "tribute",
     "essence",
+    "rich_text_KabLek",
     "process",
     "tasting",
     "cocktails",
