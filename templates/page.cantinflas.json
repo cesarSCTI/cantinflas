@@ -1154,7 +1154,8 @@
     "legacycontext": {
       "type": "cantinflas-editorial",
       "custom_css": [
-        "span {color: #c22921;}"
+        "span {color: #c22921; font-family: \"baga\", sans-serif !important;}",
+        "h2 {font-family: \"baga\", sans-serif !important;}"
       ],
       "settings": {
         "heading_in_copy": false,
@@ -1163,7 +1164,7 @@
         "film_kicker_color": "#c22921",
         "card_purchase_buttons": true,
         "card_purchase_bg": "#c22921",
-        "heading": "Cantinflas había dejado de ser solamente un personaje mexicano",
+        "heading": "<span>Cantinflas</span> había dejado de ser solamente un personaje mexicano",
         "intro": "<p>Su humor, su imagen y su manera de interpretar trascendieron fronteras, llevando una parte de la cultura popular mexicana a millones de espectadores y demostrando hasta dónde puede llegar un personaje cuando conecta con públicos de todo el mundo.</p>",
         "layout": "alternating",
         "background": "#f4ede1",
@@ -1211,14 +1212,14 @@
         "xd_link_size_desktop": 16,
         "xd_link_size_mobile": 15,
         "xd_link_weight": "600",
-        "xd_custom_spacing": false,
-        "xd_padding_top_desktop": 80,
+        "xd_custom_spacing": true,
+        "xd_padding_top_desktop": 112,
         "xd_padding_bottom_desktop": 80,
-        "xd_padding_x_desktop": 0,
+        "xd_padding_x_desktop": 60,
         "xd_padding_top_mobile": 48,
         "xd_padding_bottom_mobile": 48,
         "xd_padding_x_mobile": 0,
-        "xd_gap_heading_intro": 16,
+        "xd_gap_heading_intro": 30,
         "xd_gap_intro_content": 24,
         "xd_gap_items_desktop": 64,
         "xd_gap_items_mobile": 32
