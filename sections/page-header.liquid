@@ -1,46 +1,3 @@
-{% liquid
-  assign xd_overlay = false
-  assign xd_cover = false
-  assign xd_reserve = false
-  assign xd_template = template.name | append: '.' | append: template.suffix
-  assign xd_hero_templates = 'index.,page.museo,page.mundo,page.contact' | split: ','
-  if xd_hero_templates contains xd_template
-    assign xd_cover = true
-  endif
-  if section.settings.xd_text_controls
-    if section.settings.xd_overlay == 'all'
-      assign xd_overlay = true
-    elsif section.settings.xd_overlay == 'hero' and xd_cover
-      assign xd_overlay = true
-    endif
-    if xd_overlay and xd_cover == false
-      assign xd_reserve = true
-    endif
-  endif
-%}
-{% if xd_overlay %}
-  {% style %}
-    #shopify-section-{{ section.id }} {
-      --xd-header-overlay-text: {{ section.settings.xd_overlay_text }};
-      --xd-header-surface-bg: {{ section.settings.xd_surface_bg | default: '#252525' }};
-      --xd-header-overlay-bg: {% if xd_reserve %}{{ section.settings.xd_surface_bg | default: '#252525' }}{% else %}{{ section.settings.xd_overlay_bg }}{% endif %};
-    }
-  {% endstyle %}
-{% endif %}
-
-{% if section.settings.xd_text_controls %}
-  {% style %}
-    #shopify-section-{{ section.id }} .wt-page-nav-mega__decorated {
-      {% if section.settings.xd_nav_color != blank and xd_overlay == false %}color: {{ section.settings.xd_nav_color }};{% endif %}
-      {% unless section.settings.xd_nav_align == 'inherit' %}text-align: {{ section.settings.xd_nav_align }};{% endunless %}
-    }
-    #shopify-section-{{ section.id }} .wt-header__panel__link, #shopify-section-{{ section.id }} .wt-localization-trigger {
-      {% if section.settings.xd_icons_color != blank and xd_overlay == false %}color: {{ section.settings.xd_icons_color }};{% endif %}
-      {% unless section.settings.xd_icons_align == 'inherit' %}text-align: {{ section.settings.xd_icons_align }};{% endunless %}
-    }
-  {% endstyle %}
-{% endif %}
-
 <script src="{{ 'search-drawer.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'page-header.js' | asset_url }}" defer="defer"></script>
 
@@ -99,34 +56,31 @@
   role="banner"
   id="header"
   data-hide-over-selector=".collection__grid"
-  {% if xd_overlay %}data-xd-fixed-header{% endif %}
-  {% if request.page_type == 'index' %}data-home-header{% endif %}
-  {% if xd_reserve %}data-overlay-reserve{% endif %}
   class="
-    wt-header{% if section.settings.xd_text_controls %} cantinflas-xd-header{% endif %}{% if xd_overlay %} cantinflas-xd-header--overlay{% unless section.settings.xd_overlay_logo %} cantinflas-xd-header--hero-brand{% endunless %}{% endif %}
+    wt-header
     {% if settings.always_mobile_navigation or section.settings.layout == 'option_3' or section.settings.layout == 'option_4' %}mobile-nav{% endif %}
     {% if section.settings.layout == 'option_1' %} wt-header--v1 wt-header--search{% endif %}
     {% if section.settings.layout == 'option_2' %} wt-header--v2{% endif %}
     {% if section.settings.layout == 'option_3' or section.settings.layout == 'option_4' %} wt-header--v3 wt-header--fashion{% endif %}
-    {% if section.settings.layout == 'option_4' or section.settings.layout == 'option_5'  %} {% unless section.settings.xd_text_controls %}wt-header--transparent{% endunless %} {% endif %}
+    {% if section.settings.layout == 'option_4' or section.settings.layout == 'option_5'  %} wt-header--transparent {% endif %}
     {% if section.settings.transparent_logo != blank %} wt-header--transparent-logo {% endif %}
     {% if section.settings.layout == 'option_5' %}  wt-header--v3 wt-header--fashion wt-header--v5{% endif %}
     {% if section.settings.show_shadow %} wt-header--shadow{% endif %}
     {% if section.settings.show_line_separator %} wt-header--separator{% endif %}
-    {% if section.settings.sticky_header and xd_overlay == false %} wt-header--sticky{% endif %}
-    {% if section.settings.sticky_header_always and xd_overlay == false %} wt-header--sticky-always{% endif %}
+    {% if section.settings.sticky_header %} wt-header--sticky{% endif %}
+    {% if section.settings.sticky_header_always %} wt-header--sticky-always{% endif %}
     {% if section.settings.header_always_blurred %} wt-header--always-blurred{% endif %}
   "
   {% if section.settings.layout == 'option_3' or section.settings.layout == 'option_4' %}
     data-always-mobile-menu="true"
   {% endif %}
   {% if section.settings.layout == 'option_4' or section.settings.layout == 'option_5' %}
-    {% unless section.settings.xd_text_controls %}data-transparent="true"{% endunless %}
+    data-transparent="true"
   {% endif %}
-  {% if section.settings.sticky_header and xd_overlay == false %}
+  {% if section.settings.sticky_header %}
     data-sticky="true"
   {% endif %}
-  {% if section.settings.sticky_header_always and xd_overlay == false %}
+  {% if section.settings.sticky_header_always %}
     data-sticky-always="true"
   {% endif %}
 >
@@ -481,7 +435,7 @@
         href="{{ routes.root_url }}"
         class="wt-header__logo__link"
         style="
-          {% if section.settings.logo or section.settings.transparent_logo %}
+          {% if section.settings.logo %}
           --logo-width: {{ section.settings.mobile_screen_logo_width }}px;
           --logo-width-desk: {{ section.settings.large_screen_logo_width }}px;
           {% else %}
@@ -490,16 +444,7 @@
           {% endif %}
         "
       >
-        {%- if xd_overlay -%}
-          {% assign overlay_logo = section.settings.transparent_logo | default: section.settings.logo %}
-          {% if overlay_logo != blank %}
-            {% assign overlay_logo_width = section.settings.large_screen_logo_width | times: 2 %}
-            {% assign overlay_logo_alt = overlay_logo.alt | default: shop.name %}
-            {{ overlay_logo | image_url: width: overlay_logo_width | image_tag: class: 'cantinflas-header-overlay-logo', alt: overlay_logo_alt }}
-          {% else %}
-            {{ shop.name | escape }}
-          {% endif %}
-        {% elsif section.settings.logo != blank or section.settings.transparent_logo != blank %}
+        {%- if section.settings.logo != blank or section.settings.transparent_logo != blank -%}
           {% if section.settings.logo != blank %}
             {%- assign large_image_size = section.settings.large_screen_logo_width -%}
             {%- assign large_image_size_double = large_image_size | times: 2 -%}
@@ -706,16 +651,6 @@
   "tag": "header",
   "class": "page-header",
   "settings": [
-  {"type": "select", "id": "xd_overlay", "label": "Superponer encabezado", "default": "all", "options": [{"value": "hero", "label": "Inicio, Museo, Mundo y Contacto"}, {"value": "all", "label": "Todas las páginas"}, {"value": "off", "label": "Dentro del flujo"}]},
-    {"type": "color", "id": "xd_overlay_bg", "label": "Fondo en modo superpuesto", "default": "transparent"},
-  {"type": "color", "id": "xd_surface_bg", "label": "Fondo en páginas sin portada", "default": "#252525"},
-    {"type": "color", "id": "xd_overlay_text", "label": "Texto e iconos superpuestos", "default": "#ffffff"},
-    {"type": "checkbox", "id": "xd_overlay_logo", "label": "Mostrar logo en el encabezado superpuesto", "default": true},
-    {"type": "checkbox", "id": "xd_text_controls", "label": "Usar ajustes de texto del rediseño", "default": false},
-    {"type": "color", "id": "xd_nav_color", "label": "Color · Navegación"},
-    {"type": "select", "id": "xd_nav_align", "label": "Alineación · Navegación", "default": "inherit", "options": [{"value": "inherit", "label": "Tema"}, {"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
-    {"type": "color", "id": "xd_icons_color", "label": "Color · Iconos"},
-    {"type": "select", "id": "xd_icons_align", "label": "Alineación · Iconos", "default": "inherit", "options": [{"value": "inherit", "label": "Tema"}, {"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
     {
       "type": "select",
       "id": "layout",
