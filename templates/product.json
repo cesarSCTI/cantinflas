@@ -15,6 +15,7 @@
         "title": {
           "type": "title",
           "settings": {
+            "xd_display_title": "",
             "brand": "",
             "enable_vendor_link": false,
             "size_text": 180,
@@ -30,10 +31,18 @@
             "size_text_mobile": 140
           }
         },
+        "description_text": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "content": "{{ product.description }}",
+            "page": ""
+          }
+        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
-            "picker_type": "dropdown",
+            "picker_type": "button",
             "color_swatch_names": "",
             "variant_picture_swatch_names": "",
             "thumb_size": 60,
@@ -66,6 +75,7 @@
             "content": "",
             "desktop_text_horizontal_position": "center",
             "badge_type": "payment_icons",
+            "desktop_image": "shopify://shop_images/Group_4.png",
             "color-body-text": "rgba(0,0,0,0)",
             "background_color": "rgba(0,0,0,0)"
           }
@@ -73,29 +83,25 @@
         "1c9b0bb2-fe62-4649-9439-76836162d773": {
           "type": "collapsible_tab",
           "settings": {
+            "xd_shop_shipping": false,
+            "xd_product_specs": true,
             "heading": "Especificaciones",
             "content": "",
             "metafield_variables": "",
             "page": "",
-            "icon": "agave",
-            "xd_product_specs": true
+            "icon": "agave"
           }
         },
         "5fed6e0f-fb7e-4874-8ba9-3321623fc828": {
           "type": "collapsible_tab",
           "settings": {
+            "xd_shop_shipping": true,
+            "xd_product_specs": false,
             "heading": "Políticas de Envío",
             "content": "<p>Consulta las opciones y costos de envío al finalizar la compra.</p>",
-            "xd_shop_shipping": true,
             "metafield_variables": "",
             "page": "",
             "icon": "boxpackage"
-          }
-        },
-        "description_text": {
-          "type": "text",
-          "settings": {
-            "content": "{{ product.description }}"
           }
         }
       },
@@ -111,11 +117,20 @@
       ],
       "custom_css": [
         ".wt-product__name {text-transform: none; line-height: 1.06;}",
-        ".price .price-item {color: inherit;}",
         ".product-form__submit {border-radius: 999px;}",
         "shopify-accelerated-checkout {--shopify-accelerated-checkout-button-border-radius: 999px; --shopify-accelerated-checkout-button-block-size: 48px;}"
       ],
       "settings": {
+        "xd_tequila_design": false,
+        "xd_text_controls": true,
+        "xd_heading_color": "#252525",
+        "xd_heading_align": "inherit",
+        "xd_price_color": "#2b3d8f",
+        "xd_price_align": "inherit",
+        "xd_body_color": "#252525",
+        "xd_body_align": "inherit",
+        "xd_accordion_color": "",
+        "xd_accordion_align": "inherit",
         "enable_sticky_buy_button": true,
         "full-width-enabled": false,
         "desktop-media-size": "normal",
@@ -132,24 +147,30 @@
         "text_color": "rgba(0,0,0,0)",
         "background_color": "rgba(0,0,0,0)",
         "margin-top": 60,
-        "margin-bottom": 40,
-        "xd_text_controls": true,
-        "xd_heading_color": "#252525",
-        "xd_price_color": "#2b3d8f",
-        "xd_body_color": "#252525"
+        "margin-bottom": 40
       }
     },
     "recommendations": {
       "type": "product-recommendations",
       "name": "t:sections.product-recommendations.presets.name",
       "settings": {
+        "xd_catalog_cards": true,
+        "xd_price_color": "#2b3d8f",
+        "xd_quick_buy": true,
+        "xd_buy_label": "Comprar",
+        "xd_buy_color": "#c22921",
+        "xd_text_controls": true,
+        "xd_heading_color": "#c22921",
+        "xd_heading_align": "center",
+        "xd_cards_color": "#252525",
+        "xd_cards_align": "center",
         "heading": "También te puede interesar",
         "disable_on_mobile": false,
         "products_to_show": 4,
         "number_of_column_desktop": 4,
         "make_products_full_width": false,
         "show_secondary_image_on_hover": false,
-        "number_of_column_mobile": 2.0,
+        "number_of_column_mobile": 2,
         "text_alignment": "center",
         "image_ratio": "portrait",
         "show_vendor": false,
@@ -158,17 +179,7 @@
         "color-body-text": "rgba(0,0,0,0)",
         "background_color": "rgba(0,0,0,0)",
         "margin-top": 0,
-        "margin-bottom": 60,
-        "xd_text_controls": true,
-        "xd_heading_align": "center",
-        "xd_heading_color": "#c22921",
-        "xd_cards_align": "center",
-        "xd_catalog_cards": true,
-        "xd_quick_buy": true,
-        "xd_buy_label": "Comprar",
-        "xd_price_color": "#2b3d8f",
-        "xd_buy_color": "#c22921",
-        "xd_cards_color": "#252525"
+        "margin-bottom": 60
       }
     }
   },
