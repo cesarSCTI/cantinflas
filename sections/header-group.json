@@ -91,7 +91,7 @@
         "mobile_screen_logo_width": 90,
         "menu": "menu",
         "teaser_menu": "menu",
-        "mobile_footer_menu": "",
+        "mobile_footer_menu": "footer",
         "transparent_logo": "shopify://shop_images/logo-Cantinflas-Oficial-blanco.png",
         "transparent_header_color": "#ffffff",
         "show_country_selector": false,
