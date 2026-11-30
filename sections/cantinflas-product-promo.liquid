@@ -55,6 +55,16 @@
     {% endfor %}
   }
 
+  /* Espacio entre la introducción y el producto/video */
+  #shopify-section-{{ section.id }} .cantinflas-promo__intro {
+    margin-bottom: {{ section.settings.intro_gap_mobile }}px !important;
+  }
+  @media (min-width: 900px) {
+    #shopify-section-{{ section.id }} .cantinflas-promo__intro {
+      margin-bottom: {{ section.settings.intro_gap_desktop }}px !important;
+    }
+  }
+
   /* Botones: se anulan los estilos globales de "button" del tema (main.css) */
   #shopify-section-{{ section.id }} .cantinflas-promo__actions .cantinflas-promo__buy,
   #shopify-section-{{ section.id }} .cantinflas-promo__actions .cantinflas-promo__discover {
@@ -66,6 +76,8 @@
     letter-spacing: {% if section.settings.button_uppercase %}0.1em{% else %}normal{% endif %} !important;
     border: 0 !important;
     border-radius: 999px !important;
+    padding: {{ section.settings.button_padding_y }}px {{ section.settings.button_padding_x }}px !important;
+    min-height: 0 !important;
     opacity: 1 !important;
     box-shadow: none !important;
   }
@@ -234,6 +246,26 @@
       "default": "<p>Una botella inspirada en una leyenda mexicana.<br>Diseñada para celebrar su historia y conservar un pedacito de su legado.</p>"
     },
     {
+      "type": "range",
+      "id": "intro_gap_desktop",
+      "label": "Espacio entre introducción y producto · Escritorio",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "intro_gap_mobile",
+      "label": "Espacio entre introducción y producto · Móvil",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
       "type": "product",
       "id": "product",
       "label": "Producto"
@@ -340,6 +372,26 @@
         {"value": "700", "label": "700 · Bold"},
         {"value": "800", "label": "800 · Extra bold"}
       ]
+    },
+    {
+      "type": "range",
+      "id": "button_padding_y",
+      "label": "Padding vertical de botones",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_padding_x",
+      "label": "Padding horizontal de botones",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
     },
     {
       "type": "checkbox",
