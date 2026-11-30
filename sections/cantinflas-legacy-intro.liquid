@@ -1,3 +1,33 @@
+{% if section.settings.closing_text != blank %}
+  {%- assign s = '#shopify-section-' | append: section.id | append: ' .cantinflas-legacy-intro__closing' -%}
+  {% style %}
+    /* ===== Texto de cierre · Móvil ===== */
+    {{ s }} {
+      width: min(91%, {{ section.settings.closing_max_width }}px);
+      margin: {{ section.settings.closing_gap_mobile }}px auto 0;
+      color: {{ section.settings.closing_color }};
+      {% if section.settings.closing_font != blank %}font-family: {{ section.settings.closing_font }};{% endif %}
+      font-size: {{ section.settings.closing_size_mobile }}px;
+      font-weight: {{ section.settings.closing_weight }};
+      font-style: {% if section.settings.closing_italic %}italic{% else %}normal{% endif %};
+      line-height: {{ section.settings.closing_line_height | divided_by: 100.0 }};
+      letter-spacing: {{ section.settings.closing_letter_spacing | divided_by: 100.0 }}em;
+      text-align: {{ section.settings.closing_align_mobile }};
+      overflow-wrap: anywhere;
+    }
+    {{ s }} :is(strong, em, a) { color: inherit; }
+
+    /* ===== Texto de cierre · Escritorio ===== */
+    @media (min-width: 750px) {
+      {{ s }} {
+        margin-top: {{ section.settings.closing_gap_desktop }}px;
+        font-size: {{ section.settings.closing_size_desktop }}px;
+        text-align: {{ section.settings.closing_align_desktop }};
+      }
+    }
+  {% endstyle %}
+{% endif %}
+
 <div class="cantinflas-legacy-intro{% if section.settings.stack_order == 'text_first' %} cantinflas-legacy-intro--text-first{% endif %}" style="
   --cl-background: {{ section.settings.gradient | default: section.settings.background }};
   --cl-heading: {{ section.settings.heading_color }};
@@ -28,6 +58,9 @@
       <div class="cantinflas-legacy-intro__copy rte">{{ section.settings.text }}</div>
     {% endif %}
   </div>
+  {% if section.settings.closing_text != blank %}
+    <p class="cantinflas-legacy-intro__closing">{{ section.settings.closing_text }}</p>
+  {% endif %}
 </div>
 
 {% stylesheet %}
@@ -310,7 +343,23 @@
       "step": 2,
       "default": 28,
       "unit": "px"
-    }
+    },
+
+    {"type": "header", "content": "Texto de cierre"},
+    {"type": "inline_richtext", "id": "closing_text", "label": "Texto", "default": "Su legado también vive en la cultura actual.", "info": "Puedes usar negritas, cursivas y enlaces. Déjalo vacío para ocultarlo."},
+    {"type": "color", "id": "closing_color", "label": "Color", "default": "#ffffff"},
+    {"type": "text", "id": "closing_font", "label": "Familia tipográfica", "default": "\"baga\", sans-serif", "info": "Vacío = la del tema."},
+    {"type": "range", "id": "closing_size_desktop", "label": "Tamaño · Escritorio", "min": 12, "max": 80, "step": 1, "unit": "px", "default": 32},
+    {"type": "range", "id": "closing_size_mobile", "label": "Tamaño · Móvil", "min": 12, "max": 48, "step": 1, "unit": "px", "default": 20},
+    {"type": "select", "id": "closing_weight", "label": "Grosor", "default": "700", "options": [{"value": "300", "label": "300 · Light"}, {"value": "400", "label": "400 · Regular"}, {"value": "500", "label": "500 · Medium"}, {"value": "600", "label": "600 · Semibold"}, {"value": "700", "label": "700 · Bold"}, {"value": "800", "label": "800 · Extra bold"}, {"value": "900", "label": "900 · Black"}]},
+    {"type": "checkbox", "id": "closing_italic", "label": "Cursiva", "default": false},
+    {"type": "range", "id": "closing_line_height", "label": "Interlineado", "min": 90, "max": 200, "step": 5, "unit": "%", "default": 120},
+    {"type": "range", "id": "closing_letter_spacing", "label": "Espaciado entre letras", "info": "En centésimas de em. 0 = normal.", "min": -10, "max": 30, "step": 1, "default": 0},
+    {"type": "select", "id": "closing_align_desktop", "label": "Alineación · Escritorio", "default": "center", "options": [{"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
+    {"type": "select", "id": "closing_align_mobile", "label": "Alineación · Móvil", "default": "center", "options": [{"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
+    {"type": "range", "id": "closing_gap_desktop", "label": "Espacio arriba del texto · Escritorio", "min": 0, "max": 240, "step": 4, "unit": "px", "default": 96},
+    {"type": "range", "id": "closing_gap_mobile", "label": "Espacio arriba del texto · Móvil", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 32},
+    {"type": "range", "id": "closing_max_width", "label": "Ancho máximo del texto", "min": 300, "max": 1880, "step": 20, "unit": "px", "default": 1740}
   ],
   "presets": [
     {
