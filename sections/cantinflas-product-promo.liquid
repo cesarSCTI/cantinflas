@@ -8,6 +8,26 @@
   assign product_title = section.settings.product_title | default: promo_product.title
   assign details_url = section.settings.discover_link | default: promo_product.url
   assign product_form_id = 'CantinflasPromo-' | append: section.id
+
+  comment
+    Color de texto de cada botón: usa el específico si está elegido (y no es transparente);
+    si no, usa "Texto de botones".
+  endcomment
+  assign buy_text_color = section.settings.button_text
+  if section.settings.buy_text != blank
+    assign buy_text_rgb = section.settings.buy_text | color_to_rgb
+    if buy_text_rgb != 'rgba(0, 0, 0, 0.0)'
+      assign buy_text_color = section.settings.buy_text
+    endif
+  endif
+
+  assign discover_text_color = section.settings.button_text
+  if section.settings.discover_text != blank
+    assign discover_text_rgb = section.settings.discover_text | color_to_rgb
+    if discover_text_rgb != 'rgba(0, 0, 0, 0.0)'
+      assign discover_text_color = section.settings.discover_text
+    endif
+  endif
 -%}
 {% if section.settings.video != blank %}
   <script src="{{ 'video-controls.js' | asset_url }}" defer></script>
@@ -18,8 +38,8 @@
     --promo-background: {{ section.settings.background }};
     --promo-buy: {{ section.settings.buy_color }};
     --promo-discover: {{ section.settings.discover_color }};
-    --promo-buy-text: {{ section.settings.buy_text | default: section.settings.button_text }};
-    --promo-discover-text: {{ section.settings.discover_text | default: section.settings.button_text }};
+    --promo-buy-text: {{ buy_text_color }};
+    --promo-discover-text: {{ discover_text_color }};
     --promo-accent: {{ section.settings.accent_color }};
     --promo-actions-align: {{ section.settings.button_align }};
     {% assign roles = 'title,kicker,intro,product_title,tagline,description' | split: ',' %}
@@ -33,6 +53,33 @@
       --promo-{{ role }}-desktop: {{ section.settings[desktop] }}px;
       --promo-{{ role }}-mobile: {{ section.settings[mobile] }}px;
     {% endfor %}
+  }
+
+  /* Botones: se anulan los estilos globales de "button" del tema (main.css) */
+  #shopify-section-{{ section.id }} .cantinflas-promo__actions .cantinflas-promo__buy,
+  #shopify-section-{{ section.id }} .cantinflas-promo__actions .cantinflas-promo__discover {
+    font-family: inherit !important;
+    font-size: {{ section.settings.button_font_size }}px !important;
+    font-weight: {{ section.settings.button_font_weight }} !important;
+    font-style: normal !important;
+    text-transform: {% if section.settings.button_uppercase %}uppercase{% else %}none{% endif %} !important;
+    letter-spacing: {% if section.settings.button_uppercase %}0.1em{% else %}normal{% endif %} !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+  }
+  #shopify-section-{{ section.id }} .cantinflas-promo__actions .cantinflas-promo__buy {
+    background: {{ section.settings.buy_color }} !important;
+    color: {{ buy_text_color }} !important;
+  }
+  #shopify-section-{{ section.id }} .cantinflas-promo__actions .cantinflas-promo__discover {
+    background: {{ section.settings.discover_color }} !important;
+    color: {{ discover_text_color }} !important;
+  }
+  #shopify-section-{{ section.id }} .cantinflas-promo__actions .cantinflas-promo__buy:not(:disabled):hover,
+  #shopify-section-{{ section.id }} .cantinflas-promo__actions .cantinflas-promo__discover:hover {
+    filter: brightness(0.92);
   }
 {% endstyle %}
 <section class="cantinflas-promo">
@@ -270,6 +317,35 @@
       "id": "button_text",
       "label": "Texto de botones",
       "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "label": "Tamaño de texto de botones",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "button_font_weight",
+      "label": "Grosor de texto de botones",
+      "default": "700",
+      "options": [
+        {"value": "400", "label": "400 · Regular"},
+        {"value": "500", "label": "500 · Medium"},
+        {"value": "600", "label": "600 · Semibold"},
+        {"value": "700", "label": "700 · Bold"},
+        {"value": "800", "label": "800 · Extra bold"}
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "button_uppercase",
+      "label": "Botones en mayúsculas",
+      "default": false
     },
     {
       "type": "select",
