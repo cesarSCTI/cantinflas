@@ -4,7 +4,72 @@
   unless footer_settings.xd_use_design_logo
     assign footer_logo = footer_logo | default: footer_settings['big-logo']
   endunless
+
+  assign contact_icon_color = footer_settings.xd_contact_icon_color | default: footer_settings.xd_footer_accent
+  assign fs = '#shopify-section-' | append: footer_section.id | append: ' .cantinflas-footer__column--text'
 -%}
+{% style %}
+  /* ===== Bloque de contacto ===== */
+  {{ fs }} h2 {
+    font-size: {{ footer_settings.xd_contact_title_size_mobile }}px;
+    font-weight: {{ footer_settings.xd_contact_title_weight }};
+  }
+  {{ fs }} .cantinflas-footer__contact {
+    font-size: {{ footer_settings.xd_contact_text_size_mobile }}px;
+  }
+  {{ fs }} .cantinflas-footer__contact :is(p, li) {
+    margin: 0;
+    font-size: inherit;
+  }
+  {{ fs }} .cantinflas-footer__contact > * + * {
+    margin-top: {{ footer_settings.xd_contact_line_gap }}px;
+  }
+  {{ fs }} .cantinflas-footer__contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: {{ footer_settings.xd_contact_icon_gap }}px;
+    color: inherit;
+    text-decoration: {% if footer_settings.xd_contact_underline %}underline{% else %}none{% endif %};
+    text-underline-offset: .2em;
+    transition: color .2s ease;
+  }
+  {% if footer_settings.xd_contact_hover_color != blank %}
+    {{ fs }} .cantinflas-footer__contact a:hover { color: {{ footer_settings.xd_contact_hover_color }}; }
+  {% endif %}
+
+  /* Iconos: teléfono para enlaces tel: y sobre para enlaces mailto: */
+  {{ fs }} .cantinflas-footer__contact a:is([href^="tel:"], [href^="mailto:"])::before {
+    content: '';
+    flex: none;
+    display: inline-block;
+    width: {{ footer_settings.xd_contact_icon_size }}px;
+    height: {{ footer_settings.xd_contact_icon_size }}px;
+    margin: 0;
+    font-size: 0;
+    background-color: {{ contact_icon_color }};
+    -webkit-mask: var(--cf-icon) center / contain no-repeat;
+            mask: var(--cf-icon) center / contain no-repeat;
+  }
+  {{ fs }} .cantinflas-footer__contact a[href^="tel:"] {
+    --cf-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z'/%3E%3C/svg%3E");
+  }
+  {{ fs }} .cantinflas-footer__contact a[href^="mailto:"] {
+    --cf-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z'/%3E%3C/svg%3E");
+  }
+
+  {{ fs }} .cantinflas-footer__social {
+    margin-top: {{ footer_settings.xd_contact_social_gap }}px;
+  }
+
+  @media (min-width: 750px) {
+    {{ fs }} h2 {
+      font-size: {{ footer_settings.xd_contact_title_size_desktop }}px;
+    }
+    {{ fs }} .cantinflas-footer__contact {
+      font-size: {{ footer_settings.xd_contact_text_size_desktop }}px;
+    }
+  }
+{% endstyle %}
 <footer class="cantinflas-footer" style="
   --footer-bg: {{ footer_settings.xd_footer_bg }};
   --footer-text: {{ footer_settings.xd_body_color | default: '#f4ede1' }};
