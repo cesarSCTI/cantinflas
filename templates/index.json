@@ -761,7 +761,10 @@
         "desktop_size": 90,
         "mobile_size": 32,
         "image_width": 128,
-        "vertical_padding": 30
+        "padding_top_desktop": 80,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 50,
+        "padding_bottom_mobile": 28
       }
     }
   },
