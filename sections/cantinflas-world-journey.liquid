@@ -1,3 +1,26 @@
+{% if section.settings.custom_type %}
+  {%- assign s = '#shopify-section-' | append: section.id | append: ' .cantinflas-journey' -%}
+  {% style %}
+    /* ===== Tamaños de tipografía · Móvil ===== */
+    {{ s }} .cantinflas-journey__intro h2        { font-size: {{ section.settings.heading_size_mobile }}px; }
+    {{ s }} .cantinflas-journey__lead            { font-size: {{ section.settings.lead_size_mobile }}px; }
+    {{ s }} .cantinflas-journey__intro-columns   { font-size: {{ section.settings.intro_size_mobile }}px; }
+    {{ s }} .cantinflas-journey__caption h3      { font-size: {{ section.settings.stage_title_size_mobile }}px; }
+    {{ s }} .cantinflas-journey__caption         { font-size: {{ section.settings.stage_text_size_mobile }}px; }
+    {{ s }} .cantinflas-journey__watermark       { font-size: {{ section.settings.watermark_size_mobile }}px; }
+
+    /* ===== Tamaños de tipografía · Escritorio ===== */
+    @media (min-width: 750px) {
+      {{ s }} .cantinflas-journey__intro h2      { font-size: {{ section.settings.heading_size_desktop }}px; }
+      {{ s }} .cantinflas-journey__lead          { font-size: {{ section.settings.lead_size_desktop }}px; }
+      {{ s }} .cantinflas-journey__intro-columns { font-size: {{ section.settings.intro_size_desktop }}px; }
+      {{ s }} .cantinflas-journey__caption h3    { font-size: {{ section.settings.stage_title_size_desktop }}px; }
+      {{ s }} .cantinflas-journey__caption       { font-size: {{ section.settings.stage_text_size_desktop }}px; }
+      {{ s }} .cantinflas-journey__watermark     { font-size: {{ section.settings.watermark_size_desktop }}px; }
+    }
+  {% endstyle %}
+{% endif %}
+
 <cantinflas-world-journey class="cantinflas-journey" {% if section.settings.reveal_images %}data-reveal{% endif %}
   style="
     --cj-bg: {{ section.settings.background }};
@@ -285,7 +308,21 @@
       "id": "reveal_images",
       "label": "Animar las imágenes al hacer scroll",
       "default": true
-    }
+    },
+    {"type": "header", "content": "Tamaños de tipografía"},
+    {"type": "checkbox", "id": "custom_type", "label": "Personalizar tamaños", "info": "Apagado = los tamaños se ajustan solos según el ancho de pantalla.", "default": false},
+    {"type": "range", "id": "heading_size_desktop", "label": "Título · Escritorio", "min": 20, "max": 160, "step": 2, "unit": "px", "default": 64, "visible_if": "{{ section.settings.custom_type }}"},
+    {"type": "range", "id": "heading_size_mobile", "label": "Título · Móvil", "min": 16, "max": 80, "step": 1, "unit": "px", "default": 30, "visible_if": "{{ section.settings.custom_type }}"},
+    {"type": "range", "id": "lead_size_desktop", "label": "Texto destacado · Escritorio", "min": 10, "max": 48, "step": 1, "unit": "px", "default": 22, "visible_if": "{{ section.settings.custom_type }}"},
+    {"type": "range", "id": "lead_size_mobile", "label": "Texto destacado · Móvil", "min": 10, "max": 32, "step": 1, "unit": "px", "default": 15, "visible_if": "{{ section.settings.custom_type }}"},
+    {"type": "range", "id": "intro_size_desktop", "label": "Introducción (columnas) · Escritorio", "min": 10, "max": 40, "step": 1, "unit": "px", "default": 19, "visible_if": "{{ section.settings.custom_type }}"},
+    {"type": "range", "id": "intro_size_mobile", "label": "Introducción (columnas) · Móvil", "min": 10, "max": 28, "step": 1, "unit": "px", "default": 14, "visible_if": "{{ section.settings.custom_type }}"},
+    {"type": "range", "id": "stage_title_size_desktop", "label": "Nombre de la etapa · Escritorio", "min": 20, "max": 200, "step": 2, "unit": "px", "default": 88, "visible_if": "{{ section.settings.custom_type }}"},
+    {"type": "range", "id": "stage_title_size_mobile", "label": "Nombre de la etapa · Móvil", "min": 16, "max": 80, "step": 1, "unit": "px", "default": 32, "visible_if": "{{ section.settings.custom_type }}"},
+    {"type": "range", "id": "stage_text_size_desktop", "label": "Descripción de la etapa · Escritorio", "min": 10, "max": 40, "step": 1, "unit": "px", "default": 20, "visible_if": "{{ section.settings.custom_type }}"},
+    {"type": "range", "id": "stage_text_size_mobile", "label": "Descripción de la etapa · Móvil", "min": 10, "max": 28, "step": 1, "unit": "px", "default": 14, "visible_if": "{{ section.settings.custom_type }}"},
+    {"type": "range", "id": "watermark_size_desktop", "label": "Texto grande de fondo · Escritorio", "min": 40, "max": 360, "step": 4, "unit": "px", "default": 164, "visible_if": "{{ section.settings.custom_type }}"},
+    {"type": "range", "id": "watermark_size_mobile", "label": "Texto grande de fondo · Móvil", "min": 20, "max": 160, "step": 2, "unit": "px", "default": 48, "visible_if": "{{ section.settings.custom_type }}"}
   ],
   "blocks": [
     {
