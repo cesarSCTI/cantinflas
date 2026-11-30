@@ -119,7 +119,7 @@
         "buy_color": "#c22921",
         "discover_color": "#36845d",
         "button_text": "#ffffff",
-        "button_font_size": 18,
+        "button_font_size": 16,
         "button_font_weight": "600",
         "button_uppercase": false,
         "button_align": "center",
