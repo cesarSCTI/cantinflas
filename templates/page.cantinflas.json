@@ -13,7 +13,8 @@
       "type": "cantinflas-video-hero",
       "custom_css": [
         "h1 {font-family: baga, san serif !important;}",
-        ".cantinflas-video-hero__copy p {font-family: baga, sans-serif !important; font-weight: 600 !important;}"
+        ".cantinflas-video-hero__copy p {font-family: baga, sans-serif !important; font-weight: 600 !important;}",
+        "@media screen and (max-width: 769px) {.cantinflas-video-hero__copy p {font-size: 17px !important; }}"
       ],
       "settings": {
         "heading": "Cantinflas",
