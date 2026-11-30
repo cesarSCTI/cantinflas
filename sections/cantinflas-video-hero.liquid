@@ -10,28 +10,28 @@
 {% style %}
   {%- comment -%} Tamaño de la imagen: solo cuando NO hay vídeo {%- endcomment -%}
   {% if has_video == false and section.settings.custom_image_size %}
+    /* La caja de la imagen toma el ancho elegido y su alto sigue a la imagen */
     {{ s }} .cantinflas-video-hero__media {
-      display: flex;
-      {% case section.settings.image_v_align %}
-        {% when 'top' %}align-items: flex-start;
-        {% when 'center' %}align-items: center;
-        {% else %}align-items: flex-end;
-      {% endcase %}
-      {% case section.settings.image_h_align %}
-        {% when 'left' %}justify-content: flex-start;
-        {% when 'right' %}justify-content: flex-end;
-        {% else %}justify-content: center;
-      {% endcase %}
+      top: auto !important;
+      right: auto !important;
+      left: {{ section.settings.image_left_mobile }}px !important;
+      bottom: {{ section.settings.image_bottom_mobile }}px !important;
+      width: {{ section.settings.image_width_mobile }}px !important;
+      max-width: calc(100% - {{ section.settings.image_left_mobile }}px);
+      height: auto !important;
     }
     {{ s }} .cantinflas-video-hero__media > img {
-      width: min(100%, {{ section.settings.image_width_mobile }}px) !important;
+      display: block;
+      width: 100% !important;
       height: auto !important;
-      max-height: 100%;
       object-fit: contain !important;
     }
     @media (min-width: 750px) {
-      {{ s }} .cantinflas-video-hero__media > img {
-        width: min(100%, {{ section.settings.image_width_desktop }}px) !important;
+      {{ s }} .cantinflas-video-hero__media {
+        left: {{ section.settings.image_left_desktop }}px !important;
+        bottom: {{ section.settings.image_bottom_desktop }}px !important;
+        width: {{ section.settings.image_width_desktop }}px !important;
+        max-width: calc(100% - {{ section.settings.image_left_desktop }}px);
       }
     }
   {% endif %}
@@ -243,8 +243,10 @@
     {"type": "checkbox", "id": "custom_image_size", "label": "Ajustar tamaño de la imagen", "info": "Solo funciona cuando no hay vídeo.", "default": false},
     {"type": "range", "id": "image_width_desktop", "label": "Ancho de la imagen · Escritorio", "min": 100, "max": 1900, "step": 20, "unit": "px", "default": 620, "visible_if": "{{ section.settings.custom_image_size }}"},
     {"type": "range", "id": "image_width_mobile", "label": "Ancho de la imagen · Móvil", "min": 60, "max": 800, "step": 10, "unit": "px", "default": 300, "visible_if": "{{ section.settings.custom_image_size }}"},
-    {"type": "select", "id": "image_h_align", "label": "Posición horizontal de la imagen", "default": "center", "visible_if": "{{ section.settings.custom_image_size }}", "options": [{"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
-    {"type": "select", "id": "image_v_align", "label": "Posición vertical de la imagen", "default": "bottom", "visible_if": "{{ section.settings.custom_image_size }}", "options": [{"value": "top", "label": "Arriba"}, {"value": "center", "label": "Centro"}, {"value": "bottom", "label": "Abajo"}]},
+    {"type": "range", "id": "image_left_desktop", "label": "Distancia desde la izquierda · Escritorio", "min": 0, "max": 1000, "step": 10, "unit": "px", "default": 190, "visible_if": "{{ section.settings.custom_image_size }}"},
+    {"type": "range", "id": "image_left_mobile", "label": "Distancia desde la izquierda · Móvil", "min": 0, "max": 400, "step": 5, "unit": "px", "default": 20, "visible_if": "{{ section.settings.custom_image_size }}"},
+    {"type": "range", "id": "image_bottom_desktop", "label": "Posición vertical · Escritorio", "info": "0 = pegada abajo. Negativo = sobresale hacia la siguiente sección.", "min": -300, "max": 300, "step": 10, "unit": "px", "default": -170, "visible_if": "{{ section.settings.custom_image_size }}"},
+    {"type": "range", "id": "image_bottom_mobile", "label": "Posición vertical · Móvil", "min": -200, "max": 200, "step": 5, "unit": "px", "default": -60, "visible_if": "{{ section.settings.custom_image_size }}"},
     {
       "type": "text",
       "id": "cover_asset",
