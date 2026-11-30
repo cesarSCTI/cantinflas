@@ -17,6 +17,14 @@
   if section.settings.anim_image
     assign start_ms = start_ms | plus: section.settings.anim_image_duration
   endif
+
+  comment
+    Fondo en móvil: usa la imagen de móvil; si no hay, la de escritorio (salvo que se oculte).
+  endcomment
+  assign bg_mobile = section.settings.bg_image_mobile
+  if bg_mobile == blank and section.settings.bg_hide_mobile == false
+    assign bg_mobile = section.settings.bg_image
+  endif
 -%}
 
 {% style %}
@@ -25,7 +33,13 @@
     position: relative;
     display: block;
     overflow: hidden;
-    background: {{ section.settings.background }};
+    background-color: {{ section.settings.background }};
+    {% if bg_mobile != blank %}
+      background-image: url('{{ bg_mobile | image_url: width: 1200 }}');
+      background-repeat: no-repeat;
+      background-size: {{ section.settings.bg_size_mobile }};
+      background-position: {{ section.settings.bg_position_mobile }};
+    {% endif %}
     padding: {{ section.settings.padding_top_mobile }}px {{ section.settings.padding_x_mobile }}px {{ section.settings.padding_bottom_mobile }}px;
     {% if section.settings.body_font != blank %}font-family: {{ section.settings.body_font }};{% endif %}
   }
@@ -47,7 +61,7 @@
     grid-column: 1 / -1;
     grid-row: 1;
     margin: 0 0 {{ section.settings.title_gap_mobile }}px;
-    font-family: {{ section.settings.heading_font | default: 'inherit' }};
+    {% if section.settings.heading_font != blank %}font-family: {{ section.settings.heading_font }} !important;{% endif %}
     font-size: {{ section.settings.title_size_mobile }}px;
     font-weight: {{ section.settings.title_weight }};
     line-height: 1.02;
@@ -83,7 +97,7 @@
   {{ s }} .cfs__stage--right  { text-align: right;  justify-self: end; }
   {{ s }} .cfs__stage h3 {
     margin: 0;
-    font-family: {{ section.settings.heading_font | default: 'inherit' }};
+    {% if section.settings.heading_font != blank %}font-family: {{ section.settings.heading_font }} !important;{% endif %}
     font-size: {{ section.settings.heading_size_mobile }}px;
     font-weight: {{ section.settings.heading_weight }};
     line-height: 1.05;
@@ -144,22 +158,18 @@
     color: {{ section.settings.link_color_hover }};
   }
 
-  /* ================= Ilustración de fondo ================= */
-  {{ s }} .cfs__deco {
-    position: absolute;
-    z-index: 0;
-    right: {{ section.settings.deco_right_mobile }}px;
-    bottom: {{ section.settings.deco_bottom_mobile }}px;
-    width: {{ section.settings.deco_width_mobile }}px;
-    pointer-events: none;
-    {% unless section.settings.deco_show_mobile %}display: none;{% endunless %}
-  }
-  {{ s }} .cfs__deco img { display: block; width: 100%; height: auto; }
-
   /* ================= Escritorio ================= */
   @media (min-width: 900px) {
     {{ s }} .cfs {
       padding: {{ section.settings.padding_top_desktop }}px {{ section.settings.padding_x_desktop }}px {{ section.settings.padding_bottom_desktop }}px;
+      {% if section.settings.bg_image != blank %}
+        background-image: url('{{ section.settings.bg_image | image_url: width: 2400 }}');
+        background-repeat: no-repeat;
+        background-size: {{ section.settings.bg_size_desktop }};
+        background-position: {{ section.settings.bg_position_desktop }};
+      {% else %}
+        background-image: none;
+      {% endif %}
     }
     {{ s }} .cfs__grid {
       grid-template-columns: minmax(0, 1fr) {{ section.settings.film_width_desktop }}px minmax(0, 1fr);
@@ -194,12 +204,6 @@
     {{ s }} .cfs__kicker   { font-size: {{ section.settings.kicker_size_desktop }}px; }
     {{ s }} .cfs__text     { font-size: {{ section.settings.text_size_desktop }}px; }
     {{ s }} .cfs__btn      { font-size: {{ section.settings.button_size_desktop }}px; }
-    {{ s }} .cfs__deco {
-      display: block;
-      right: {{ section.settings.deco_right_desktop }}px;
-      bottom: {{ section.settings.deco_bottom_desktop }}px;
-      width: {{ section.settings.deco_width_desktop }}px;
-    }
   }
 
   /* ================= Animación ================= */
@@ -286,11 +290,6 @@
     {% endfor %}
   </div>
 
-  {% if section.settings.deco_image != blank %}
-    <div class="cfs__deco" aria-hidden="true">
-      {{ section.settings.deco_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '200, 400, 600, 800', sizes: '(min-width: 900px) 260px, 140px', alt: '' }}
-    </div>
-  {% endif %}
 </cantinflas-filmstrip>
 
 {% if section.settings.anim_enable %}
@@ -383,15 +382,14 @@
     {"type": "range", "id": "button_padding_x", "label": "Padding horizontal", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 28},
     {"type": "range", "id": "gap_text_button", "label": "Espacio entre texto y botón", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 20},
 
-    {"type": "header", "content": "Ilustración de fondo"},
-    {"type": "image_picker", "id": "deco_image", "label": "Ilustración", "info": "Va abajo a la derecha, detrás de los textos. Recomendado: PNG transparente."},
-    {"type": "range", "id": "deco_width_desktop", "label": "Ancho · Escritorio", "min": 60, "max": 600, "step": 10, "unit": "px", "default": 260},
-    {"type": "range", "id": "deco_right_desktop", "label": "Distancia a la derecha · Escritorio", "min": 0, "max": 300, "step": 4, "unit": "px", "default": 60},
-    {"type": "range", "id": "deco_bottom_desktop", "label": "Distancia abajo · Escritorio", "min": 0, "max": 300, "step": 4, "unit": "px", "default": 0},
-    {"type": "checkbox", "id": "deco_show_mobile", "label": "Mostrar en móvil", "default": false},
-    {"type": "range", "id": "deco_width_mobile", "label": "Ancho · Móvil", "min": 40, "max": 300, "step": 10, "unit": "px", "default": 120},
-    {"type": "range", "id": "deco_right_mobile", "label": "Distancia a la derecha · Móvil", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 12},
-    {"type": "range", "id": "deco_bottom_mobile", "label": "Distancia abajo · Móvil", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 0},
+    {"type": "header", "content": "Imagen de fondo", "info": "La imagen completa del fondo (con la ilustración incluida). El color de fondo se ve donde la imagen no cubre."},
+    {"type": "image_picker", "id": "bg_image", "label": "Imagen de fondo · Escritorio"},
+    {"type": "select", "id": "bg_size_desktop", "label": "Ajuste · Escritorio", "default": "cover", "options": [{"value": "cover", "label": "Cubrir toda la sección"}, {"value": "contain", "label": "Mostrar completa"}, {"value": "100% auto", "label": "Ancho completo"}, {"value": "auto 100%", "label": "Alto completo"}]},
+    {"type": "select", "id": "bg_position_desktop", "label": "Posición · Escritorio", "default": "right bottom", "options": [{"value": "center center", "label": "Centro"}, {"value": "center top", "label": "Arriba"}, {"value": "center bottom", "label": "Abajo"}, {"value": "left center", "label": "Izquierda"}, {"value": "right center", "label": "Derecha"}, {"value": "right bottom", "label": "Abajo a la derecha"}, {"value": "left bottom", "label": "Abajo a la izquierda"}]},
+    {"type": "image_picker", "id": "bg_image_mobile", "label": "Imagen de fondo · Móvil (opcional)", "info": "Si la dejas vacía, se usa la de escritorio."},
+    {"type": "checkbox", "id": "bg_hide_mobile", "label": "Ocultar imagen de fondo en móvil", "info": "Solo aplica si no eliges imagen de móvil.", "default": false},
+    {"type": "select", "id": "bg_size_mobile", "label": "Ajuste · Móvil", "default": "cover", "options": [{"value": "cover", "label": "Cubrir toda la sección"}, {"value": "contain", "label": "Mostrar completa"}, {"value": "100% auto", "label": "Ancho completo"}, {"value": "auto 100%", "label": "Alto completo"}]},
+    {"type": "select", "id": "bg_position_mobile", "label": "Posición · Móvil", "default": "right bottom", "options": [{"value": "center center", "label": "Centro"}, {"value": "center top", "label": "Arriba"}, {"value": "center bottom", "label": "Abajo"}, {"value": "left center", "label": "Izquierda"}, {"value": "right center", "label": "Derecha"}, {"value": "right bottom", "label": "Abajo a la derecha"}, {"value": "left bottom", "label": "Abajo a la izquierda"}]},
 
     {"type": "header", "content": "Animación"},
     {"type": "checkbox", "id": "anim_enable", "label": "Animar al aparecer en pantalla", "default": true},
