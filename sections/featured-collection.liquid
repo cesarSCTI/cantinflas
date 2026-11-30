@@ -12,8 +12,91 @@
       {% if section.settings.xd_cards_color != blank %}color: {{ section.settings.xd_cards_color }};{% endif %}
       {% unless section.settings.xd_cards_align == 'inherit' %}text-align: {{ section.settings.xd_cards_align }};{% endunless %}
     }
+
+    /* ---- Encabezado: tamaño de título y padding lateral ---- */
+    #shopify-section-{{ section.id }} .cantinflas-featured-head {
+      padding-left: {{ section.settings.xd_head_padding_x_mobile }}px;
+      padding-right: {{ section.settings.xd_head_padding_x_mobile }}px;
+    }
+    #shopify-section-{{ section.id }} .cantinflas-featured-head .headline__title {
+      font-size: {{ section.settings.xd_title_size_mobile }}px;
+    }
+
+    /* ---- Botón del enlace de catálogo ---- */
+    #shopify-section-{{ section.id }} .cantinflas-featured-btn {
+      {% if section.settings.xd_btn_bg != blank %}background-color: {{ section.settings.xd_btn_bg }}; border-color: {{ section.settings.xd_btn_bg }};{% endif %}
+      {% if section.settings.xd_btn_text != blank %}color: {{ section.settings.xd_btn_text }};{% endif %}
+      font-size: {{ section.settings.xd_btn_font_size }}px;
+      font-weight: {{ section.settings.xd_btn_font_weight }};
+      border-radius: {{ section.settings.xd_btn_radius }}px;
+      padding: {{ section.settings.xd_btn_padding_y }}px {{ section.settings.xd_btn_padding_x }}px;
+      transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+    }
+    #shopify-section-{{ section.id }} .cantinflas-featured-btn:hover,
+    #shopify-section-{{ section.id }} .cantinflas-featured-btn:focus-visible {
+      {% if section.settings.xd_btn_bg_hover != blank %}background-color: {{ section.settings.xd_btn_bg_hover }}; border-color: {{ section.settings.xd_btn_bg_hover }};{% endif %}
+      {% if section.settings.xd_btn_text_hover != blank %}color: {{ section.settings.xd_btn_text_hover }};{% endif %}
+    }
+
+    @media (min-width: 900px) {
+      #shopify-section-{{ section.id }} .cantinflas-featured-head {
+        padding-left: {{ section.settings.xd_head_padding_x_desktop }}px;
+        padding-right: {{ section.settings.xd_head_padding_x_desktop }}px;
+      }
+      #shopify-section-{{ section.id }} .cantinflas-featured-head .headline__title {
+        font-size: {{ section.settings.xd_title_size_desktop }}px;
+      }
+    }
   {% endstyle %}
 {% endif %}
+
+{% comment %} Acomodo del encabezado: siempre activo {% endcomment %}
+{% style %}
+  /* Móvil: título → subtítulo → botón */
+  #shopify-section-{{ section.id }} .cantinflas-featured-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "intro" "action";
+    row-gap: {{ section.settings.xd_head_gap }}px;
+    margin-bottom: {{ section.settings.xd_head_margin_bottom }}px;
+  }
+  #shopify-section-{{ section.id }} .cantinflas-featured-head > .headline { grid-area: title; margin: 0; }
+  #shopify-section-{{ section.id }} .cantinflas-featured-head .headline__title { margin: 0; }
+  #shopify-section-{{ section.id }} .cantinflas-featured-head > .cantinflas-featured-intro { grid-area: intro; margin: 0; }
+  #shopify-section-{{ section.id }} .cantinflas-featured-head > .cantinflas-featured-action {
+    grid-area: action;
+    margin: 0;
+    display: flex;
+    {% case section.settings.xd_btn_align_mobile %}
+      {% when 'center' %}justify-content: center;
+      {% when 'right' %}justify-content: flex-end;
+      {% else %}justify-content: flex-start;
+    {% endcase %}
+  }
+  #shopify-section-{{ section.id }} .cantinflas-featured-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    {% if section.settings.xd_btn_align_mobile == 'full' %}width: 100%;{% endif %}
+  }
+
+  /* Escritorio: título y botón en la misma fila, botón centrado verticalmente al título */
+  @media (min-width: 900px) {
+    #shopify-section-{{ section.id }} .cantinflas-featured-head {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "title action" "intro intro";
+      column-gap: 32px;
+      align-items: center;
+    }
+    #shopify-section-{{ section.id }} .cantinflas-featured-head > .cantinflas-featured-action {
+      justify-content: flex-end;
+    }
+    #shopify-section-{{ section.id }} .cantinflas-featured-btn {
+      width: auto;
+    }
+  }
+{% endstyle %}
 
 {% liquid
   assign products_source = section.settings.collection.products
@@ -76,18 +159,22 @@
     data-section-id="{{ section.id }}"
     class="wt-featured-collection wt-slider{% if section.settings.enable_quick_add_button %} cantinflas-catalog-buy{% endif %}{% if section.settings.disable_on_mobile %} wt-featured-collection--disable-on-mobile{% endif %}"
   >
-    {% if section.settings.title != blank %}
-      <div class="headline {% if settings.animations %} scroll-trigger animate--slide-in {% endif %} {% if settings.disabled_animations_on_mobile %} disabled-on-mobile {% endif %} {% if section.settings.heading_disable_on_mobile == true %} hero__title--mobile{% endif %}  {% if section.settings.disable_on_mobile %}disable-on-mobile{% endif %}">
-        {% render 'simple-block', prefix: 'headline', title: section.settings.title %}
-      </div>
-    {% endif %}
+    {% if section.settings.title != blank or section.settings.xd_intro != blank or section.settings.xd_link_label != blank %}
+      <div class="cantinflas-featured-head">
+        {% if section.settings.title != blank %}
+          <div class="headline {% if settings.animations %} scroll-trigger animate--slide-in {% endif %} {% if settings.disabled_animations_on_mobile %} disabled-on-mobile {% endif %} {% if section.settings.heading_disable_on_mobile == true %} hero__title--mobile{% endif %}  {% if section.settings.disable_on_mobile %}disable-on-mobile{% endif %}">
+            {% render 'simple-block', prefix: 'headline', title: section.settings.title %}
+          </div>
+        {% endif %}
 
-    {% if section.settings.xd_intro != blank %}<div class="cantinflas-featured-intro rte">{{ section.settings.xd_intro }}</div>{% endif %}
+        {% if section.settings.xd_intro != blank %}<div class="cantinflas-featured-intro rte">{{ section.settings.xd_intro }}</div>{% endif %}
 
-    {% if section.settings.xd_link_label != blank %}
-      {% assign browse_url = section.settings.xd_link | default: routes.all_products_collection_url %}
-      <div class="cantinflas-featured-action">
-        <a href="{{ browse_url }}" class="hero__button--secondary">{{ section.settings.xd_link_label | escape }}</a>
+        {% if section.settings.xd_link_label != blank %}
+          {% assign browse_url = section.settings.xd_link | default: routes.all_products_collection_url %}
+          <div class="cantinflas-featured-action">
+            <a href="{{ browse_url }}" class="hero__button--secondary cantinflas-featured-btn">{{ section.settings.xd_link_label | escape }}</a>
+          </div>
+        {% endif %}
       </div>
     {% endif %}
 
@@ -278,6 +365,24 @@
     {"type": "select", "id": "xd_body_align", "label": "Alineación · Texto", "default": "inherit", "options": [{"value": "inherit", "label": "Tema"}, {"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
     {"type": "color", "id": "xd_cards_color", "label": "Color · Tarjetas"},
     {"type": "select", "id": "xd_cards_align", "label": "Alineación · Tarjetas", "default": "inherit", "options": [{"value": "inherit", "label": "Tema"}, {"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
+    {"type": "header", "content": "Encabezado (título, subtítulo y botón)", "info": "Tamaños y padding se aplican solo con 'Usar ajustes de texto del rediseño' activado."},
+    {"type": "range", "id": "xd_title_size_desktop", "label": "Tamaño del título · Escritorio", "min": 24, "max": 120, "step": 2, "unit": "px", "default": 64},
+    {"type": "range", "id": "xd_title_size_mobile", "label": "Tamaño del título · Móvil", "min": 16, "max": 72, "step": 2, "unit": "px", "default": 36},
+    {"type": "range", "id": "xd_head_padding_x_desktop", "label": "Padding lateral (izq./der.) · Escritorio", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 0},
+    {"type": "range", "id": "xd_head_padding_x_mobile", "label": "Padding lateral (izq./der.) · Móvil", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 0},
+    {"type": "range", "id": "xd_head_gap", "label": "Espacio entre título, subtítulo y botón", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 16},
+    {"type": "range", "id": "xd_head_margin_bottom", "label": "Espacio antes de los productos", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 32},
+    {"type": "header", "content": "Botón del enlace de catálogo"},
+    {"type": "color", "id": "xd_btn_bg", "label": "Color de fondo"},
+    {"type": "color", "id": "xd_btn_text", "label": "Color de texto"},
+    {"type": "color", "id": "xd_btn_bg_hover", "label": "Color de fondo · Hover"},
+    {"type": "color", "id": "xd_btn_text_hover", "label": "Color de texto · Hover"},
+    {"type": "range", "id": "xd_btn_font_size", "label": "Tamaño de texto", "min": 10, "max": 32, "step": 1, "unit": "px", "default": 16},
+    {"type": "select", "id": "xd_btn_font_weight", "label": "Grosor de texto (font weight)", "default": "500", "options": [{"value": "300", "label": "300 · Light"}, {"value": "400", "label": "400 · Regular"}, {"value": "500", "label": "500 · Medium"}, {"value": "600", "label": "600 · Semibold"}, {"value": "700", "label": "700 · Bold"}, {"value": "800", "label": "800 · Extra bold"}]},
+    {"type": "range", "id": "xd_btn_radius", "label": "Radio del borde", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 40},
+    {"type": "range", "id": "xd_btn_padding_y", "label": "Padding vertical", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 12},
+    {"type": "range", "id": "xd_btn_padding_x", "label": "Padding horizontal", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 28},
+    {"type": "select", "id": "xd_btn_align_mobile", "label": "Alineación del botón · Móvil", "default": "left", "options": [{"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}, {"value": "full", "label": "Ancho completo"}]},
     {"type": "richtext", "id": "xd_intro", "label": "Subtítulo editorial"},
     {"type": "textarea", "id": "xd_sample_titles", "label": "Títulos de muestra, uno por línea"},
     {
