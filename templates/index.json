@@ -64,7 +64,7 @@
         "button_select": "primary",
         "number_of_column_desktop": 4,
         "spacing_desktop": "16",
-        "make_products_full_width": true,
+        "make_products_full_width": false,
         "number_of_column_mobile": 2.1,
         "spacing_mobile": "16",
         "text_alignment": "left",
