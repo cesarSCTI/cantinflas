@@ -11,6 +11,11 @@
   "sections": {
     "hero": {
       "type": "cantinflas-video-hero",
+      "custom_css": [
+        "h1 {font-family: baga, san serif !important;}",
+        ".cantinflas-video-hero__copy p {font-family: baga, sans-serif !important; font-weight: 600 !important;}",
+        "@media screen and (max-width: 769px) {.cantinflas-video-hero__copy p {font-size: 17px !important; }}"
+      ],
       "settings": {
         "heading": "Mundo Cantinflas",
         "subheading": "Un universo de humor, recuerdos y momentos inolvidables.",
@@ -27,7 +32,7 @@
         "heading_align": "left",
         "subheading_align": "left",
         "heading_color": "#F2B846",
-        "subheading_color": "",
+        "subheading_color": "#FFFFFF",
         "heading_size": 108,
         "heading_mobile": 42
       }
@@ -51,20 +56,20 @@
         "vertical_alignment": "start",
         "stack_order": "heading_first",
         "heading_width": 54,
-        "heading_size": 52,
+        "heading_size": 68,
         "heading_mobile": 36,
-        "text_size": 16,
+        "text_size": 18,
         "text_mobile": 16,
         "content_width": 1740,
         "column_gap": 48,
-        "padding_top_desktop": 72,
-        "padding_bottom_desktop": 72,
+        "padding_top_desktop": 100,
+        "padding_bottom_desktop": 32,
         "padding_top_mobile": 28,
         "padding_bottom_mobile": 28,
-        "closing_text": "Su legado también vive en la cultura actual.",
+        "closing_text": "",
         "closing_color": "#ffffff",
-        "closing_font": "\"baga\", sans-serif",
-        "closing_size_desktop": 32,
+        "closing_font": "",
+        "closing_size_desktop": 33,
         "closing_size_mobile": 20,
         "closing_weight": "700",
         "closing_italic": false,
@@ -494,9 +499,9 @@
     }
   },
   "order": [
+    "main",
     "hero",
     "cantinflas_legacy_intro_WgFUcz",
-    "main",
     "memories",
     "reels",
     "news",
