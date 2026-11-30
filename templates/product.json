@@ -118,7 +118,8 @@
       "custom_css": [
         ".wt-product__name {text-transform: none; line-height: 1.06;}",
         ".product-form__submit {border-radius: 999px;}",
-        "shopify-accelerated-checkout {--shopify-accelerated-checkout-button-border-radius: 999px; --shopify-accelerated-checkout-button-block-size: 48px;}"
+        "shopify-accelerated-checkout {--shopify-accelerated-checkout-button-border-radius: 999px; --shopify-accelerated-checkout-button-block-size: 48px;}",
+        ".wt-product__add-to-cart_form .shopify-payment-button__button--unbranded {background: #36845D !important; border-color: #36845D !important;}"
       ],
       "settings": {
         "xd_tequila_design": false,
