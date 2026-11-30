@@ -492,7 +492,7 @@
         "photo8"
       ],
       "custom_css": [
-        ".cantinflas-editorial__collage-button {font-weight: 600; letter-spacing: 1px !important;}"
+        ".cantinflas-editorial__collage-button {font-weight: 700;}"
       ],
       "settings": {
         "heading_in_copy": false,
@@ -510,18 +510,18 @@
         "heading_align": "center",
         "intro_align": "center",
         "intro_color": "",
-        "heading_size": 108,
-        "heading_mobile": 32,
+        "heading_size": 68,
+        "heading_mobile": 34,
         "hotspot_full_width": false,
         "hotspot_overlay_copy": false,
         "hotspot_anatomy_image": false,
         "show_focus": false,
         "collage_label_1": "Ir a Galería",
-        "collage_link_1": "shopify://pages/cantinflas",
+        "collage_link_1": "shopify://pages/mundo-cantinflas",
         "collage_button_bg_1": "#36845d",
         "collage_button_text_1": "#ffffff",
         "collage_label_2": "Conoce sus Películas",
-        "collage_link_2": "",
+        "collage_link_2": "shopify://pages/mundo-cantinflas",
         "collage_button_bg_2": "#252525",
         "collage_button_text_2": "#ffffff",
         "collage_motion": true,
