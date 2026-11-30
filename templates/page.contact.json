@@ -98,6 +98,14 @@
         "xd_contact_accent": "#f2b846",
         "xd_contact_social": true,
         "xd_contact_social_label": "Redes Sociales",
+        "xd_lines_align": "left",
+        "xd_icon_size": 20,
+        "xd_icon_gap": 16,
+        "xd_line_gap": 16,
+        "xd_social_space": 30,
+        "xd_social_size_desktop": 30,
+        "xd_social_size_mobile": 26,
+        "xd_social_gap": 22,
         "xd_text_controls": true,
         "xd_heading_color": "#252525",
         "xd_heading_align": "center",
@@ -111,7 +119,7 @@
         "contact_details": "<p><a href=\"tel:+52338956344\">Tel. +52 33 895 6344</a></p><p><a href=\"mailto:tienda@cantinflas.com\">tienda@cantinflas.com</a></p>",
         "color-body-text": "rgba(0,0,0,0)",
         "background_color": "#ffffff",
-        "margin-top": 0,
+        "margin-top": 20,
         "margin-bottom": 100
       }
     }
