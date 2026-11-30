@@ -75,7 +75,7 @@
         "column_W3ihtQ"
       ],
       "custom_css": [
-        ".wt-header__nav-teaser__list {text-transform: uppercase !important; font-size: 13px !important;}"
+        ".wt-header__nav-teaser__list {text-transform: uppercase !important;}"
       ],
       "settings": {
         "layout": "option_4",
