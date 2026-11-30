@@ -95,7 +95,7 @@
     "tequilapromo": {
       "type": "cantinflas-product-promo",
       "custom_css": [
-        ".cantinflas-promo__kicker {font-family: baga,sans-serif !important;}"
+        ".cantinflas-promo__kicker {font-family: baga, sans-serif !important;}"
       ],
       "settings": {
         "buy_text": "",
@@ -113,7 +113,7 @@
         "variant_label": "Presentación",
         "buy_label": "Comprar ahora",
         "discover_label": "Descubrir",
-        "discover_link": "",
+        "discover_link": "shopify://products/tequila-cantinflas-blanco-100-agave",
         "background": "#ffffff",
         "buy_color": "#c22921",
         "discover_color": "#36845d",
@@ -125,11 +125,11 @@
         "title_mobile": 44,
         "kicker_color": "#36845d",
         "kicker_align": "center",
-        "kicker_size": 22,
+        "kicker_size": 24,
         "kicker_mobile": 16,
         "intro_color": "#252525",
         "intro_align": "center",
-        "intro_size": 16,
+        "intro_size": 18,
         "intro_mobile": 14,
         "product_title_color": "#252525",
         "product_title_align": "center",
@@ -137,7 +137,7 @@
         "product_title_mobile": 22,
         "tagline_color": "#c22921",
         "tagline_align": "center",
-        "tagline_size": 16,
+        "tagline_size": 18,
         "tagline_mobile": 16,
         "description_color": "#252525",
         "description_align": "center",
