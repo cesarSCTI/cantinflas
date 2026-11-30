@@ -1434,11 +1434,11 @@
       ],
       "settings": {
         "font_family": "headline",
-        "font_weight": 500,
+        "font_weight": 700,
         "text_size": 50,
         "mobile_text_size": 18,
         "letter_spacing": 0,
-        "text_color": "#fff3df",
+        "text_color": "#F4EDE1",
         "separator": "·",
         "separator_color": "",
         "spacing": 6,
