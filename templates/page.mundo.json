@@ -380,8 +380,8 @@
         "video_pKUmhd"
       ],
       "custom_css": [
-        "h2 {font-size: 50px;}",
-        "p {font-size: 16px !important;}"
+        "h2 {font-size: 68px;}",
+        "p {font-size: 18px !important;}"
       ],
       "name": "t:sections.benefits-video.name",
       "settings": {
@@ -393,8 +393,8 @@
         "text_style": "body",
         "color-body-text": "#252525",
         "background_color": "#ffffff",
-        "margin-top": 48,
-        "margin-bottom": 40
+        "margin-top": 60,
+        "margin-bottom": 60
       }
     },
     "news": {
