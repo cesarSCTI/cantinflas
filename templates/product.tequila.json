@@ -589,7 +589,9 @@
         "body_color": "#ffffff",
         "body_align": "right",
         "body_size": 28,
-        "use_xd_art": true,
+        "bottle": "shopify://shop_images/Group_2446.png",
+        "signature": "shopify://shop_images/Group_2436.png",
+        "use_xd_art": false,
         "background": "#c22921",
         "button_label": "Comprar ahora",
         "button_link": "",
@@ -599,8 +601,8 @@
         "legal": "<p>EVITE EL EXCESO / PRODUCTO DE MÉXICO</p><p>S.S.A. 163300202A2536 www.alcoholinfórmate.org.mx</p>",
         "legal_color": "#ffffff",
         "legal_align": "right",
-        "padding_top": 68,
-        "padding_bottom": 90
+        "padding_top": 29,
+        "padding_bottom": 0
       }
     }
   },
