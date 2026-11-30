@@ -163,6 +163,9 @@
         "e23830b4-3ca6-452f-a7d1-cb245a3e9282",
         "feature_tags_44iTGm"
       ],
+      "custom_css": [
+        ".wt-product__add-to-cart_form .shopify-payment-button__button--unbranded {background: #36845D !important; border-color: #36845D !important;}"
+      ],
       "settings": {
         "xd_tequila_design": true,
         "xd_text_controls": true,
@@ -283,13 +286,8 @@
         "coccion": {
           "type": "image",
           "settings": {
-            "xd_process_photo": true,
-            "xd_step_text": "<p>50% en hornos de mampostería (~48 h): cocción lenta que desarrolla notas profundas de agave cocido.<br/>50% en autoclave (~16 h): cocción controlada para consistencia y precisión en el punto de cocción.</p>",
-            "xd_step_color": "",
             "desktop_image": "shopify://shop_images/1-coccion.png",
             "heading": "1- Cocción (50/50)",
-            "size_heading": 100,
-            "size_heading_mobile": 100,
             "text": "Share information about your brand with your customers. Describe a product, make annuncements, or welcome customers to your store.",
             "button_select": "primary",
             "button_label": "",
@@ -300,13 +298,8 @@
         "molienda": {
           "type": "image",
           "settings": {
-            "xd_process_photo": true,
-            "xd_step_text": "<p>La fibra cocida se prensa en molinos tradicionales, extrayendo mieles ricas en azúcares que darán origen a mostos limpios y balanceados</p>",
-            "xd_step_color": "",
             "desktop_image": "shopify://shop_images/2-molienda_extraccion.png",
             "heading": "2- Molienda / Extracción",
-            "size_heading": 100,
-            "size_heading_mobile": 100,
             "text": "Share information about your brand with your customers. Describe a product, make annuncements, or welcome customers to your store.",
             "button_select": "primary",
             "button_label": "",
@@ -317,14 +310,9 @@
         "image_LyDNak": {
           "type": "image",
           "settings": {
-            "xd_process_photo": false,
-            "xd_step_text": "<p>Llevada a cabo en tanques de acero inoxidable con levaduras seleccionadas que realzan el bouquet sensorial y la identidad del agave.</p>",
-            "xd_step_color": "",
             "desktop_image": "shopify://shop_images/3-fermentacion.png",
             "mobile_image": "shopify://shop_images/3-fermentacion.png",
             "heading": "3- FERMENTACIÓN",
-            "size_heading": 100,
-            "size_heading_mobile": 100,
             "text": "",
             "button_select": "primary",
             "button_label": "",
@@ -335,13 +323,8 @@
         "image_ge6XR6": {
           "type": "image",
           "settings": {
-            "xd_process_photo": false,
-            "xd_step_text": "<p>Doble destilación en alambiques de acero inoxidable con interiores de cobre, permitiendo el contacto necesario para afinar y depurar el perfil aromático.</p>",
-            "xd_step_color": "",
             "desktop_image": "shopify://shop_images/4-detilacion.png",
             "heading": "4- DESTILACIÓN",
-            "size_heading": 100,
-            "size_heading_mobile": 100,
             "text": "",
             "button_select": "primary",
             "button_label": "",
@@ -352,13 +335,8 @@
         "image_MXCa6q": {
           "type": "image",
           "settings": {
-            "xd_process_photo": false,
-            "xd_step_text": "<p>Se afina a 40% Alc. Vol. en presentación de 700 ml, con control de calidad certificado que garantiza la pureza y autenticidad de cada botella.</p>",
-            "xd_step_color": "",
             "desktop_image": "shopify://shop_images/5-control_de_calidad.png",
             "heading": "5- CONTROL DE CALIDAD",
-            "size_heading": 100,
-            "size_heading_mobile": 100,
             "text": "",
             "button_select": "primary",
             "button_label": "",
@@ -369,13 +347,8 @@
         "image_KhxYiJ": {
           "type": "image",
           "settings": {
-            "xd_process_photo": false,
-            "xd_step_text": "<p>Un tequila blanco de gran cuerpo, suavidadexcepcional y carácter definido.</p>",
-            "xd_step_color": "",
             "desktop_image": "shopify://shop_images/6-resultado.png",
             "heading": "6- RESULTADO",
-            "size_heading": 100,
-            "size_heading_mobile": 100,
             "text": "",
             "button_select": "primary",
             "button_label": "",
@@ -393,20 +366,21 @@
         "image_KhxYiJ"
       ],
       "settings": {
-        "xd_process_design": true,
-        "xd_process_heading": "Método de Producción",
-        "xd_process_heading_color": "#36845d",
-        "xd_process_heading_align": "left",
-        "xd_process_heading_size": 80,
-        "xd_process_heading_mobile": 36,
-        "xd_process_body_size": 22,
-        "xd_process_radius": 16,
-        "xd_process_gradient": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(244, 237, 225, 1) 100%)",
         "layout": "image_first",
         "full-width-enabled": false,
         "image_ratio": "adapt",
         "desktop_text_horizontal_position": "left",
         "mobile_text_horizontal_position": "left",
+        "title_size_desktop": 48,
+        "title_size_mobile": 32,
+        "title_font": "\"baga\", sans-serif",
+        "title_weight": "700",
+        "title_line_height": 110,
+        "title_color": "",
+        "text_size_desktop": 18,
+        "text_size_mobile": 16,
+        "text_line_height": 145,
+        "text_color": "",
         "color-body-text": "#252525",
         "background_color": "#ffffff",
         "margin-top": 28,
@@ -462,7 +436,7 @@
         "sabor"
       ],
       "custom_css": [
-        "h3{font-family:baga !important;}"
+        "h3 {font-family: baga !important;}"
       ],
       "settings": {
         "heading": "Un perfil que se disfruta\nen cada sorbo",
