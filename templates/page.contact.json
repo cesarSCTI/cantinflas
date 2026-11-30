@@ -15,6 +15,11 @@
         "heading": "Escríbenos\nChato!!",
         "subheading": "",
         "cover": "shopify://shop_images/Contact-Cantinflas.png",
+        "custom_image_size": true,
+        "image_width_desktop": 1100,
+        "image_width_mobile": 300,
+        "image_h_align": "center",
+        "image_v_align": "bottom",
         "cover_asset": "",
         "cover_width": 1000,
         "cover_height": 1200,
@@ -29,7 +34,14 @@
         "heading_color": "#f2b846",
         "subheading_color": "",
         "heading_size": 120,
-        "heading_mobile": 40
+        "heading_mobile": 40,
+        "custom_padding": true,
+        "pad_top_desktop": 80,
+        "pad_bottom_desktop": 80,
+        "pad_top_mobile": 40,
+        "pad_bottom_mobile": 40,
+        "min_height_desktop": 0,
+        "min_height_mobile": 0
       }
     },
     "main": {
