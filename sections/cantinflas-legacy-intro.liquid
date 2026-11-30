@@ -6,7 +6,7 @@
       width: min(91%, {{ section.settings.closing_max_width }}px);
       margin: {{ section.settings.closing_gap_mobile }}px auto 0;
       color: {{ section.settings.closing_color }};
-      {% if section.settings.closing_font != blank %}font-family: {{ section.settings.closing_font }};{% endif %}
+      {% if section.settings.closing_font != blank %}font-family: {{ section.settings.closing_font }} !important;{% endif %}
       font-size: {{ section.settings.closing_size_mobile }}px;
       font-weight: {{ section.settings.closing_weight }};
       font-style: {% if section.settings.closing_italic %}italic{% else %}normal{% endif %};
@@ -15,7 +15,7 @@
       text-align: {{ section.settings.closing_align_mobile }};
       overflow-wrap: anywhere;
     }
-    {{ s }} :is(strong, em, a) { color: inherit; }
+    {{ s }} :is(strong, em, a, span) { color: inherit; font-family: inherit !important; }
 
     /* ===== Texto de cierre · Escritorio ===== */
     @media (min-width: 750px) {
