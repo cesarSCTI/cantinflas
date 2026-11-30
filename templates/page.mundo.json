@@ -327,8 +327,8 @@
         "nav_position": "below",
         "navigation_color": "#c22921",
         "navigation_background": "#ffffff",
-        "nav_border_color": "#C22921",
-        "nav_hover_color": "#F2B846",
+        "nav_border_color": "#c22921",
+        "nav_hover_color": "#f2b846",
         "nav_hover_background": "",
         "nav_size": 50,
         "nav_size_mobile": 36,
@@ -408,6 +408,19 @@
         "video_button": false,
         "text_alignment": "center",
         "text_style": "body",
+        "custom_type": false,
+        "title_size_desktop": 56,
+        "title_size_mobile": 32,
+        "title_font": "",
+        "intro_size_desktop": 18,
+        "intro_size_mobile": 15,
+        "video_text_size_desktop": 18,
+        "video_text_size_mobile": 15,
+        "custom_spacing": false,
+        "gap_title_intro": 16,
+        "gap_text_videos_desktop": 40,
+        "gap_text_videos_mobile": 24,
+        "gap_video_caption": 12,
         "color-body-text": "#252525",
         "background_color": "#ffffff",
         "margin-top": 60,
@@ -455,58 +468,6 @@
     },
     "social": {
       "type": "cantinflas-social-preview",
-      "blocks": {
-        "post1": {
-          "type": "post",
-          "settings": {
-            "asset": "",
-            "alt": "Escena de una película de Cantinflas"
-          }
-        },
-        "post2": {
-          "type": "post",
-          "settings": {
-            "asset": "",
-            "alt": "Publicación ¿Por qué Cantinflas hablaba así?"
-          }
-        },
-        "post3": {
-          "type": "post",
-          "settings": {
-            "asset": "",
-            "alt": "Publicación ¿De qué trata El Barrendero?"
-          }
-        },
-        "post4": {
-          "type": "post",
-          "settings": {
-            "asset": "",
-            "alt": "Escena de una publicación de Cantinflas"
-          }
-        },
-        "post5": {
-          "type": "post",
-          "settings": {
-            "asset": "",
-            "alt": "Publicación ¿De qué película es esta frase?"
-          }
-        },
-        "post6": {
-          "type": "post",
-          "settings": {
-            "asset": "",
-            "alt": "Publicación sobre el Museo Cantinflas en la Ciudad de México"
-          }
-        }
-      },
-      "block_order": [
-        "post1",
-        "post2",
-        "post3",
-        "post4",
-        "post5",
-        "post6"
-      ],
       "settings": {
         "xd_text_controls": true,
         "xd_heading_color": "#252525",
