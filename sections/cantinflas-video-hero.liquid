@@ -1,5 +1,62 @@
 {{ 'section-video.css' | asset_url | stylesheet_tag }}
 
+{%- liquid
+  assign s = '#shopify-section-' | append: section.id
+  assign has_video = false
+  if section.settings.video != blank or section.settings.mobile_video != blank
+    assign has_video = true
+  endif
+-%}
+{% style %}
+  {%- comment -%} Tamaño de la imagen: solo cuando NO hay vídeo {%- endcomment -%}
+  {% if has_video == false and section.settings.custom_image_size %}
+    {{ s }} .cantinflas-video-hero__media {
+      display: flex;
+      {% case section.settings.image_v_align %}
+        {% when 'top' %}align-items: flex-start;
+        {% when 'center' %}align-items: center;
+        {% else %}align-items: flex-end;
+      {% endcase %}
+      {% case section.settings.image_h_align %}
+        {% when 'left' %}justify-content: flex-start;
+        {% when 'right' %}justify-content: flex-end;
+        {% else %}justify-content: center;
+      {% endcase %}
+    }
+    {{ s }} .cantinflas-video-hero__media > img {
+      width: min(100%, {{ section.settings.image_width_mobile }}px) !important;
+      height: auto !important;
+      max-height: 100%;
+      object-fit: contain !important;
+    }
+    @media (min-width: 750px) {
+      {{ s }} .cantinflas-video-hero__media > img {
+        width: min(100%, {{ section.settings.image_width_desktop }}px) !important;
+      }
+    }
+  {% endif %}
+
+  {%- comment -%} Padding y alto: solo si se activa {%- endcomment -%}
+  {% if section.settings.custom_padding %}
+    {{ s }} .cantinflas-video-hero__copy {
+      padding-top: {{ section.settings.pad_top_mobile }}px !important;
+      padding-bottom: {{ section.settings.pad_bottom_mobile }}px !important;
+    }
+    {% if section.settings.min_height_mobile > 0 %}
+      {{ s }} .cantinflas-video-hero { min-height: {{ section.settings.min_height_mobile }}px !important; }
+    {% endif %}
+    @media (min-width: 750px) {
+      {{ s }} .cantinflas-video-hero__copy {
+        padding-top: {{ section.settings.pad_top_desktop }}px !important;
+        padding-bottom: {{ section.settings.pad_bottom_desktop }}px !important;
+      }
+      {% if section.settings.min_height_desktop > 0 %}
+        {{ s }} .cantinflas-video-hero { min-height: {{ section.settings.min_height_desktop }}px !important; }
+      {% endif %}
+    }
+  {% endif %}
+{% endstyle %}
+
 <section class="cantinflas-video-hero cantinflas-video-hero--{{ section.settings.alignment }}"
   style="--cvh-bg: {{ section.settings.background_gradient | default: section.settings.background }}; --cvh-fg: {{ section.settings.text_color }}; --cvh-title: {{ section.settings.heading_color | default: section.settings.text_color }};
   --cvh-subtitle: {{ section.settings.subheading_color | default: section.settings.text_color }};
@@ -183,6 +240,11 @@
       "id": "cover",
       "label": "Imagen cuando no hay vídeo"
     },
+    {"type": "checkbox", "id": "custom_image_size", "label": "Ajustar tamaño de la imagen", "info": "Solo funciona cuando no hay vídeo.", "default": false},
+    {"type": "range", "id": "image_width_desktop", "label": "Ancho de la imagen · Escritorio", "min": 100, "max": 1900, "step": 20, "unit": "px", "default": 620, "visible_if": "{{ section.settings.custom_image_size }}"},
+    {"type": "range", "id": "image_width_mobile", "label": "Ancho de la imagen · Móvil", "min": 60, "max": 800, "step": 10, "unit": "px", "default": 300, "visible_if": "{{ section.settings.custom_image_size }}"},
+    {"type": "select", "id": "image_h_align", "label": "Posición horizontal de la imagen", "default": "center", "visible_if": "{{ section.settings.custom_image_size }}", "options": [{"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
+    {"type": "select", "id": "image_v_align", "label": "Posición vertical de la imagen", "default": "bottom", "visible_if": "{{ section.settings.custom_image_size }}", "options": [{"value": "top", "label": "Arriba"}, {"value": "center", "label": "Centro"}, {"value": "bottom", "label": "Abajo"}]},
     {
       "type": "text",
       "id": "cover_asset",
@@ -192,7 +254,8 @@
       "type": "number",
       "id": "cover_width",
       "label": "Ancho del archivo",
-      "default": 1920
+      "default": 1920,
+      "info": "Solo indica las medidas reales del archivo del tema. No cambia el tamaño en pantalla."
     },
     {
       "type": "number",
@@ -320,7 +383,15 @@
       "max": 66,
       "step": 2,
       "default": 42
-    }
+    },
+    {"type": "header", "content": "Padding y alto"},
+    {"type": "checkbox", "id": "custom_padding", "label": "Personalizar padding", "info": "Apagado = se queda como está.", "default": false},
+    {"type": "range", "id": "pad_top_desktop", "label": "Padding superior · Escritorio", "min": 0, "max": 240, "step": 4, "unit": "px", "default": 80, "visible_if": "{{ section.settings.custom_padding }}"},
+    {"type": "range", "id": "pad_bottom_desktop", "label": "Padding inferior · Escritorio", "min": 0, "max": 240, "step": 4, "unit": "px", "default": 80, "visible_if": "{{ section.settings.custom_padding }}"},
+    {"type": "range", "id": "pad_top_mobile", "label": "Padding superior · Móvil", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 40, "visible_if": "{{ section.settings.custom_padding }}"},
+    {"type": "range", "id": "pad_bottom_mobile", "label": "Padding inferior · Móvil", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 40, "visible_if": "{{ section.settings.custom_padding }}"},
+    {"type": "range", "id": "min_height_desktop", "label": "Alto mínimo · Escritorio", "info": "0 = automático (como está ahora).", "min": 0, "max": 1200, "step": 20, "unit": "px", "default": 0, "visible_if": "{{ section.settings.custom_padding }}"},
+    {"type": "range", "id": "min_height_mobile", "label": "Alto mínimo · Móvil", "info": "0 = automático (como está ahora).", "min": 0, "max": 900, "step": 10, "unit": "px", "default": 0, "visible_if": "{{ section.settings.custom_padding }}"}
   ],
   "disabled_on": {
     "groups": [

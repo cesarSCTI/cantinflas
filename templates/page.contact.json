@@ -52,7 +52,7 @@
         "intro": {
           "type": "paragraph",
           "settings": {
-            "paragraph": "<p>¿Tienes alguna pregunta sobre nuestros productos o tu pedido?<br>¡Aquí estamos para ayudarte!</p>",
+            "paragraph": "<h3>¿Tienes alguna pregunta sobre nuestros productos o tu pedido?<br/>¡Aquí estamos para ayudarte!</h3>",
             "text_disable_on_mobile": false
           }
         },
