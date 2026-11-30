@@ -5,6 +5,7 @@
   if section.blocks.size > desktop_count and section.blocks.size > mobile_count
     assign loop = true
   endif
+  assign autoplay_ms = section.settings.autoplay_delay | times: 1000 | round
 -%}
 
 <section class="cantinflas-film" style="
@@ -29,6 +30,10 @@
   --cf-pad-bottom: {{ section.settings.padding_bottom }}px;
   --cf-dot: {{ section.settings.navigation_color }};
   --cf-dot-active: {{ section.settings.navigation_active }};
+  --cf-dot-size: {{ section.settings.dot_size }}px;
+  --cf-dot-active-size: {{ section.settings.dot_active_size }}px;
+  --cf-dot-gap: {{ section.settings.dot_gap }}px;
+  --cf-dots-space: {{ section.settings.dots_space }}px;
 ">
   {% if section.settings.heading != blank or section.settings.intro != blank %}
     <header class="cantinflas-film__intro">
@@ -42,7 +47,7 @@
   {% endif %}
 
   {% if section.blocks.size > 0 %}
-    <slideshow-section class="cantinflas-film__carousel" data-slides-group data-skip-center-nav-method="true">
+    <slideshow-section id="FilmCarousel-{{ section.id }}" class="cantinflas-film__carousel" data-slides-group data-skip-center-nav-method="true">
       <div data-swiper
         class="cantinflas-film__track"
         role="region"
@@ -102,7 +107,15 @@
           "slidesPerView": {{ mobile_count | json }},
           "spaceBetween": {{ section.settings.gap | json }},
           "loop": {{ loop | json }},
-          "speed": 260,
+          {% unless loop %}"rewind": true,{% endunless %}
+          "speed": {{ section.settings.speed | json }},
+          {% if section.settings.autoplay and section.blocks.size > 1 %}
+          "autoplay": {
+            "delay": {{ autoplay_ms | json }},
+            "disableOnInteraction": false,
+            "pauseOnMouseEnter": {{ section.settings.autoplay_pause_hover | json }}
+          },
+          {% endif %}
           "pagination": { "el": ".swiper-pagination", "bulletElement": "button" },
           "a11y": {
             "slideLabelMessage": {% raw %}"Cartel {{index}} de {{slidesLength}}"{% endraw %},
@@ -113,6 +126,56 @@
       </script>
     </slideshow-section>
     <script type="module" src="{{ 'slider.js' | asset_url }}"></script>
+    {% if section.settings.autoplay and section.blocks.size > 1 %}
+      <script>
+        (() => {
+          const root = document.getElementById('FilmCarousel-{{ section.id }}');
+          if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          const delay = {{ autoplay_ms }};
+          const speed = {{ section.settings.speed }};
+          const pauseOnHover = {{ section.settings.autoplay_pause_hover | json }};
+          let tries = 0;
+
+          const start = () => {
+            const el = root.querySelector('[data-swiper]');
+            const swiper = el && el.swiper;
+            if (!swiper) {
+              if (tries++ < 50) setTimeout(start, 200);
+              return;
+            }
+
+            let paused = false;
+            let timer = null;
+            const hasNativeAutoplay = swiper.autoplay && swiper.autoplay.running;
+            const pause = () => { paused = true; if (hasNativeAutoplay) swiper.autoplay.stop(); };
+            const resume = () => { paused = false; if (hasNativeAutoplay) swiper.autoplay.start(); };
+
+            /* Respaldo: si el tema no incluye el módulo de autoplay de Swiper, avanzamos nosotros */
+            if (!hasNativeAutoplay) {
+              timer = setInterval(() => {
+                if (!root.isConnected) { clearInterval(timer); return; }
+                if (paused || document.hidden) return;
+                if (!swiper.params.loop && swiper.isEnd) swiper.slideTo(0, speed);
+                else swiper.slideNext(speed);
+              }, delay);
+              if (pauseOnHover) {
+                root.addEventListener('mouseenter', pause);
+                root.addEventListener('mouseleave', resume);
+              }
+            }
+
+            /* Pausar mientras el usuario navega con teclado o reproduce un vídeo */
+            root.addEventListener('focusin', pause);
+            root.addEventListener('focusout', resume);
+            root.addEventListener('play', pause, true);
+            root.addEventListener('pause', resume, true);
+            root.addEventListener('ended', resume, true);
+          };
+
+          start();
+        })();
+      </script>
+    {% endif %}
     {% if request.design_mode %}
       <script src="{{ 'theme-editor.js' | asset_url }}" defer></script>
     {% endif %}
@@ -209,7 +272,8 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    margin-block-start: 8px;
+    gap: var(--cf-dot-gap);
+    margin-block-start: var(--cf-dots-space);
     transform: none;
   }
 
@@ -219,8 +283,8 @@
   .cantinflas-film .cantinflas-film__dots .swiper-pagination-bullet {
     display: grid;
     place-items: center;
-    width: 24px;
-    height: 24px;
+    width: max(24px, calc(var(--cf-dot-active-size) + 8px));
+    height: max(24px, calc(var(--cf-dot-active-size) + 8px));
     margin: 0;
     padding: 0;
     border: 0;
@@ -232,14 +296,18 @@
 
   .cantinflas-film__dots .swiper-pagination-bullet::after {
     content: '';
-    width: 6px;
-    height: 6px;
+    width: var(--cf-dot-size);
+    height: var(--cf-dot-size);
     border-radius: 50%;
     background: currentColor;
+    transition: width .2s ease, height .2s ease;
   }
 
   .cantinflas-film .cantinflas-film__dots .swiper-pagination-bullet-active { color: var(--cf-dot-active); }
-  .cantinflas-film__dots .swiper-pagination-bullet-active::after { transform: scale(1.35); }
+  .cantinflas-film__dots .swiper-pagination-bullet-active::after {
+    width: var(--cf-dot-active-size);
+    height: var(--cf-dot-active-size);
+  }
   .cantinflas-film :is(.cantinflas-film__track, .swiper-pagination-bullet):focus-visible {
     outline: 2px solid var(--cf-dot-active);
     outline-offset: -2px;
@@ -499,6 +567,14 @@
     },
     {
       "type": "header",
+      "content": "Movimiento"
+    },
+    {"type": "checkbox", "id": "autoplay", "label": "Avanzar automáticamente", "default": false},
+    {"type": "range", "id": "autoplay_delay", "label": "Tiempo en cada cartel", "min": 1, "max": 10, "step": 0.5, "unit": "s", "default": 4, "visible_if": "{{ section.settings.autoplay }}"},
+    {"type": "checkbox", "id": "autoplay_pause_hover", "label": "Pausar al pasar el mouse", "default": true, "visible_if": "{{ section.settings.autoplay }}"},
+    {"type": "range", "id": "speed", "label": "Velocidad del deslizamiento", "info": "Duración del movimiento entre carteles. Menos = más rápido.", "min": 60, "max": 2000, "step": 20, "unit": "ms", "default": 260},
+    {
+      "type": "header",
       "content": "Paginación"
     },
     {
@@ -518,7 +594,11 @@
       "id": "navigation_active",
       "label": "Color del punto activo",
       "default": "#ffffff"
-    }
+    },
+    {"type": "range", "id": "dot_size", "label": "Tamaño de los puntos", "min": 4, "max": 20, "step": 1, "unit": "px", "default": 6},
+    {"type": "range", "id": "dot_active_size", "label": "Tamaño del punto activo", "min": 4, "max": 28, "step": 1, "unit": "px", "default": 8},
+    {"type": "range", "id": "dot_gap", "label": "Separación entre puntos", "min": 0, "max": 24, "step": 1, "unit": "px", "default": 0},
+    {"type": "range", "id": "dots_space", "label": "Espacio entre carteles y puntos", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 8}
   ],
   "blocks": [
     {
