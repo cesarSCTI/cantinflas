@@ -1,19 +1,37 @@
-{% if section.settings.xd_process_design %}
-  {% render 'cantinflas-tequila-process', section: section %}
-{% else %}
 {{ 'swiper.css' | asset_url | stylesheet_tag }}
+
+{%- assign s = '#shopify-section-' | append: section.id -%}
+{% style %}
+  /* ===== Tipografía · Móvil ===== */
+  {{ s }} .image-text .hero__title {
+    font-size: {{ section.settings.title_size_mobile }}px !important;
+    {% if section.settings.title_font != blank %}font-family: {{ section.settings.title_font }} !important;{% endif %}
+    font-weight: {{ section.settings.title_weight }} !important;
+    line-height: {{ section.settings.title_line_height | divided_by: 100.0 }} !important;
+    {% if section.settings.title_color != blank %}color: {{ section.settings.title_color }} !important;{% endif %}
+  }
+  {{ s }} .image-text .hero__text,
+  {{ s }} .image-text .hero__text :is(p, li) {
+    font-size: {{ section.settings.text_size_mobile }}px !important;
+    line-height: {{ section.settings.text_line_height | divided_by: 100.0 }} !important;
+    {% if section.settings.text_color != blank %}color: {{ section.settings.text_color }} !important;{% endif %}
+  }
+
+  /* ===== Tipografía · Escritorio ===== */
+  @media (min-width: 900px) {
+    {{ s }} .image-text .hero__title {
+      font-size: {{ section.settings.title_size_desktop }}px !important;
+    }
+    {{ s }} .image-text .hero__text,
+    {{ s }} .image-text .hero__text :is(p, li) {
+      font-size: {{ section.settings.text_size_desktop }}px !important;
+    }
+  }
+{% endstyle %}
 
 {% assign background_rgb = section.settings.background_color | color_to_rgb %}
 {% assign text_rgb = section.settings['color-body-text'] | color_to_rgb %}
 <style>
-  
-    {%- for block in section.blocks -%}
-    [data-block-id="{{ block.id }}"]
-    {
-          --font-headline-scale-desk: {{ block.settings.size_heading | divided_by: 100.0 }};
-          --font-headline-scale: {{ block.settings.size_heading_mobile | divided_by: 100.0 }};
-    }
-    {%- endfor -%}
 
     [data-section-id="{{ section.id }}"]
     {
@@ -42,14 +60,6 @@
     {% endif %}
 
     }
-
-    {%- for block in section.blocks -%}
-    [data-block-id="{{ block.id }}"]
-    {
-        --font-headline-scale-desk: {{ block.settings.size_heading | divided_by: 100.0 }};
-        --font-headline-scale: {{ block.settings.size_heading_mobile | divided_by: 100.0 }};
-    }
-    {%- endfor -%}
   </style>
 
 {% if section.settings.layout == 'text_first' %}
@@ -230,22 +240,12 @@
       </div>
     </div>
   </image-with-scrolling-text>
-{% endif %}
 
 {% schema %}
 {
   "name": "t:sections.image_with_scrolling_text.name",
   "tag": "section",
   "settings": [
-    {"type":"checkbox","id":"xd_process_design","label":"Diseño Método de Producción","default":false},
-    {"type":"text","id":"xd_process_heading","label":"Título de la sección","default":"Método de Producción"},
-    {"type":"color","id":"xd_process_heading_color","label":"Color del título","default":"#36845d"},
-    {"type":"select","id":"xd_process_heading_align","label":"Alineación del título","options":[{"value":"left","label":"Izquierda"},{"value":"center","label":"Centro"},{"value":"right","label":"Derecha"}],"default":"left"},
-    {"type":"range","id":"xd_process_heading_size","label":"Tamaño del título en escritorio","min":28,"max":120,"step":1,"unit":"px","default":80},
-    {"type":"range","id":"xd_process_heading_mobile","label":"Tamaño del título en móvil","min":20,"max":60,"step":1,"unit":"px","default":36},
-    {"type":"range","id":"xd_process_body_size","label":"Tamaño del texto de los pasos","min":12,"max":35,"step":1,"unit":"px","default":22},
-    {"type":"range","id":"xd_process_radius","label":"Redondeo de las imágenes","min":0,"max":40,"step":1,"unit":"px","default":16},
-    {"type":"color_background","id":"xd_process_gradient","label":"Degradado de Método de Producción"},
     {
       "type": "header",
       "content": "t:sections.image_with_scrolling_text.settings.important-information.content",
@@ -296,7 +296,7 @@
     },
     {
       "type": "header",
-      "content": "t:sections.global.text_alignment",
+      "content": "t:sections.global.text_alignment"
     },
     {
       "type": "select",
@@ -338,6 +338,17 @@
       "default": "center",
       "label": "t:sections.image-banner.settings.mobile_text_vertical_position.label"
     },
+    {"type": "header", "content": "Tipografía", "info": "Aplica a todos los bloques de la sección."},
+    {"type": "range", "id": "title_size_desktop", "label": "Título · Tamaño escritorio", "min": 16, "max": 160, "step": 2, "unit": "px", "default": 48},
+    {"type": "range", "id": "title_size_mobile", "label": "Título · Tamaño móvil", "min": 14, "max": 80, "step": 1, "unit": "px", "default": 32},
+    {"type": "text", "id": "title_font", "label": "Título · Familia tipográfica", "default": "\"baga\", sans-serif", "info": "Vacío = la del tema."},
+    {"type": "select", "id": "title_weight", "label": "Título · Grosor", "default": "700", "options": [{"value": "400", "label": "400 · Regular"}, {"value": "500", "label": "500 · Medium"}, {"value": "600", "label": "600 · Semibold"}, {"value": "700", "label": "700 · Bold"}, {"value": "800", "label": "800 · Extra bold"}, {"value": "900", "label": "900 · Black"}]},
+    {"type": "range", "id": "title_line_height", "label": "Título · Interlineado", "min": 80, "max": 160, "step": 5, "unit": "%", "default": 110},
+    {"type": "color", "id": "title_color", "label": "Título · Color", "info": "Vacío = usa el color de texto de la sección."},
+    {"type": "range", "id": "text_size_desktop", "label": "Texto · Tamaño escritorio", "min": 10, "max": 40, "step": 1, "unit": "px", "default": 18},
+    {"type": "range", "id": "text_size_mobile", "label": "Texto · Tamaño móvil", "min": 10, "max": 28, "step": 1, "unit": "px", "default": 16},
+    {"type": "range", "id": "text_line_height", "label": "Texto · Interlineado", "min": 100, "max": 200, "step": 5, "unit": "%", "default": 145},
+    {"type": "color", "id": "text_color", "label": "Texto · Color", "info": "Vacío = usa el color de texto de la sección."},
     {
       "type": "header",
       "content": "t:sections.global.colors",
@@ -387,9 +398,6 @@
       "name": "t:sections.image_with_scrolling_text.blocks.type.image",
       "limit": 6,
       "settings": [
-        {"type":"checkbox","id":"xd_process_photo","label":"Usar foto de cocción de XD","default":false},
-        {"type":"richtext","id":"xd_step_text","label":"Descripción del paso"},
-        {"type":"color","id":"xd_step_color","label":"Color del paso"},
         {
           "type": "header",
           "content": "t:sections.global.desktop_version"
@@ -410,7 +418,7 @@
         },
         {
           "type": "header",
-          "content": "t:sections.image_with_scrolling_text.blocks.settings.heading_header",
+          "content": "t:sections.image_with_scrolling_text.blocks.settings.heading_header"
         },
         {
           "type": "text",
@@ -419,28 +427,8 @@
           "label": "t:sections.settings.settings.heading.label"
         },
         {
-          "type": "range",
-          "id": "size_heading",
-          "min": 50,
-          "max": 500,
-          "step": 10,
-          "default": 100,
-          "label": "t:sections.settings.settings.size-heading.label",
-          "unit": "%"
-        },
-        {
-          "type": "range",
-          "id": "size_heading_mobile",
-          "min": 80,
-          "max": 300,
-          "step": 10,
-          "default": 100,
-          "label": "t:sections.settings.settings.size-heading-mobile.label",
-          "unit": "%"
-        },
-        {
           "type": "header",
-          "content": "t:sections.image_with_scrolling_text.blocks.settings.text_header",
+          "content": "t:sections.image_with_scrolling_text.blocks.settings.text_header"
         },
         {
           "type": "text",
@@ -450,7 +438,7 @@
         },
         {
           "type": "header",
-          "content": "t:sections.image_with_scrolling_text.blocks.settings.button_header",
+          "content": "t:sections.image_with_scrolling_text.blocks.settings.button_header"
         },
         {
           "type": "select",
@@ -491,7 +479,7 @@
           "default": false
         }
       ]
-    },
+    }
   ],
   "presets": [
     {
