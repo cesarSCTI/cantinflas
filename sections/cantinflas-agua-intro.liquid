@@ -44,23 +44,33 @@
   {% if section.settings.custom_art %}
     {{ s }} .ca-intro__portrait {
       width: {{ section.settings.portrait_width_mobile }}px !important;
-      max-width: 100%;
+      inline-size: {{ section.settings.portrait_width_mobile }}px !important;
     }
     {{ s }} .ca-intro__bottle {
       width: {{ section.settings.bottle_width_mobile }}px !important;
-      max-width: 100%;
+      inline-size: {{ section.settings.bottle_width_mobile }}px !important;
     }
-    {{ s }} :is(.ca-intro__portrait, .ca-intro__bottle) :is(img, picture) {
-      width: 100% !important;
+    {{ s }} :is(.ca-intro__portrait, .ca-intro__bottle) {
+      max-width: none !important;
+      min-width: 0 !important;
+      flex: none !important;
+      justify-self: auto;
       height: auto !important;
+    }
+    /* Todo lo que va dentro (envoltorios del snippet e imagen) ocupa el ancho elegido */
+    {{ s }} :is(.ca-intro__portrait, .ca-intro__bottle) :is(div, picture, img, svg) {
+      width: 100% !important;
+      max-width: none !important;
+      height: auto !important;
+      max-height: none !important;
     }
     /* Se mueve el contenido de la imagen (no el contenedor) para no chocar con la animación de entrada */
     {{ s }} .ca-intro__portrait > * { translate: {{ section.settings.portrait_x_mobile }}px {{ section.settings.portrait_y_mobile }}px; }
     {{ s }} .ca-intro__bottle > * { translate: {{ section.settings.bottle_x_mobile }}px {{ section.settings.bottle_y_mobile }}px; }
 
     @media (min-width: 750px) {
-      {{ s }} .ca-intro__portrait { width: {{ section.settings.portrait_width_desktop }}px !important; }
-      {{ s }} .ca-intro__bottle { width: {{ section.settings.bottle_width_desktop }}px !important; }
+      {{ s }} .ca-intro__portrait { width: {{ section.settings.portrait_width_desktop }}px !important; inline-size: {{ section.settings.portrait_width_desktop }}px !important; }
+      {{ s }} .ca-intro__bottle { width: {{ section.settings.bottle_width_desktop }}px !important; inline-size: {{ section.settings.bottle_width_desktop }}px !important; }
       {{ s }} .ca-intro__portrait > * { translate: {{ section.settings.portrait_x_desktop }}px {{ section.settings.portrait_y_desktop }}px; }
       {{ s }} .ca-intro__bottle > * { translate: {{ section.settings.bottle_x_desktop }}px {{ section.settings.bottle_y_desktop }}px; }
     }
