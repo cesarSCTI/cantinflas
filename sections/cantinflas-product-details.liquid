@@ -132,6 +132,75 @@
     }
   {% endstyle %}
 {% endif %}
+{% if section.settings.custom_images %}
+  {%- liquid
+    assign si = '#shopify-section-' | append: section.id | append: ' .cantinflas-details'
+    case section.settings.image_align
+      when 'left'
+        assign img_margin = 'margin-left: 0 !important; margin-right: auto !important;'
+      when 'right'
+        assign img_margin = 'margin-left: auto !important; margin-right: 0 !important;'
+      else
+        assign img_margin = 'margin-left: auto !important; margin-right: auto !important;'
+    endcase
+  -%}
+  {% style %}
+    /* ===== Imagen lateral (y las imágenes de cada etapa en el proceso) ===== */
+    {{ si }} .cantinflas-details__art,
+    {{ si }} .cantinflas-details__layout > :is(img, svg) {
+      width: {{ section.settings.side_image_width_mobile }}% !important;
+      max-width: none !important;
+      {{ img_margin }}
+      justify-self: auto;
+    }
+    {{ si }} .cantinflas-details__art :is(div, picture, img, svg) {
+      width: 100% !important;
+      max-width: none !important;
+      height: auto !important;
+      max-height: none !important;
+      object-fit: contain !important;
+    }
+    {% if section.settings.side_image_max_height_mobile > 0 %}
+      {{ si }} .cantinflas-details__art :is(img, svg),
+      {{ si }} .cantinflas-details__layout > :is(img, svg) {
+        max-height: {{ section.settings.side_image_max_height_mobile }}px !important;
+        width: auto !important;
+        max-width: 100% !important;
+        {{ img_margin }}
+      }
+    {% endif %}
+
+    /* ===== Imágenes dentro de cada fila / etapa ===== */
+    {{ si }} .cantinflas-details__row > :is(img, svg) {
+      display: block;
+      width: {{ section.settings.row_image_width_mobile }}% !important;
+      max-width: none !important;
+      height: auto !important;
+      margin-top: 10px;
+      {{ img_margin }}
+    }
+
+    @media (min-width: 750px) {
+      {{ si }} .cantinflas-details__art,
+      {{ si }} .cantinflas-details__layout > :is(img, svg) {
+        width: {{ section.settings.side_image_width_desktop }}% !important;
+      }
+      {% if section.settings.side_image_max_height_desktop > 0 %}
+        {{ si }} .cantinflas-details__art :is(img, svg),
+        {{ si }} .cantinflas-details__layout > :is(img, svg) {
+          max-height: {{ section.settings.side_image_max_height_desktop }}px !important;
+          width: auto !important;
+          max-width: 100% !important;
+        }
+      {% else %}
+        {{ si }} .cantinflas-details__art :is(img, svg) { max-height: none !important; width: 100% !important; }
+      {% endif %}
+      {{ si }} .cantinflas-details__row > :is(img, svg) {
+        width: {{ section.settings.row_image_width_desktop }}% !important;
+      }
+    }
+  {% endstyle %}
+{% endif %}
 <section class="cantinflas-details cantinflas-details--{{ section.settings.xd_water_layout }}"
   style="--cd-background: {{ section.settings.background }}; --cd-text: {{ section.settings.text_color }}; --cd-title: {{ section.settings.heading_color | default: section.settings.text_color }}; --cd-intro: {{ section.settings.intro_color | default: section.settings.text_color }}; --cd-head-align: {{ section.settings.heading_align }}; --cd-intro-align: {{ section.settings.intro_align }}; --cd-faq-bg: {{ section.settings.xd_faq_background | default: '#c22921' }};">
   <div class="cantinflas-details__inner">
@@ -255,6 +324,15 @@
       "label": "Imagen lateral"
     },
     {"type": "checkbox", "id": "remove_image_circle", "label": "Quitar el círculo de fondo de la imagen", "default": true},
+    {"type": "header", "content": "Tamaño de las imágenes"},
+    {"type": "checkbox", "id": "custom_images", "label": "Personalizar tamaño de las imágenes", "info": "Aplica a la imagen lateral, a las imágenes de cada etapa del proceso y a las imágenes dentro de las filas. Apagado = se quedan como están.", "default": false},
+    {"type": "range", "id": "side_image_width_desktop", "label": "Imagen lateral · Ancho escritorio", "info": "Porcentaje del espacio de su columna.", "min": 10, "max": 100, "step": 1, "unit": "%", "default": 100, "visible_if": "{{ section.settings.custom_images }}"},
+    {"type": "range", "id": "side_image_width_mobile", "label": "Imagen lateral · Ancho móvil", "min": 10, "max": 100, "step": 1, "unit": "%", "default": 100, "visible_if": "{{ section.settings.custom_images }}"},
+    {"type": "range", "id": "side_image_max_height_desktop", "label": "Imagen lateral · Alto máximo escritorio", "info": "0 = sin límite.", "min": 0, "max": 1200, "step": 20, "unit": "px", "default": 0, "visible_if": "{{ section.settings.custom_images }}"},
+    {"type": "range", "id": "side_image_max_height_mobile", "label": "Imagen lateral · Alto máximo móvil", "info": "0 = sin límite.", "min": 0, "max": 800, "step": 10, "unit": "px", "default": 0, "visible_if": "{{ section.settings.custom_images }}"},
+    {"type": "range", "id": "row_image_width_desktop", "label": "Imágenes dentro de las filas · Ancho escritorio", "min": 10, "max": 100, "step": 1, "unit": "%", "default": 100, "visible_if": "{{ section.settings.custom_images }}"},
+    {"type": "range", "id": "row_image_width_mobile", "label": "Imágenes dentro de las filas · Ancho móvil", "min": 10, "max": 100, "step": 1, "unit": "%", "default": 100, "visible_if": "{{ section.settings.custom_images }}"},
+    {"type": "select", "id": "image_align", "label": "Alineación de las imágenes", "default": "center", "visible_if": "{{ section.settings.custom_images }}", "options": [{"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
     {
       "type": "select",
       "id": "presentation",
