@@ -186,10 +186,12 @@
         assign k_mode = p | append: 'mode'
         assign k_product = p | append: 'product'
         assign k_qty = p | append: 'qty'
-        assign k_discount = p | append: 'discount'
+        assign k_discount = p | append: 'discount_pct'
         assign k_image = p | append: 'image'
         assign k_title = p | append: 'title'
         assign k_badge = p | append: 'badge'
+        assign k_price_manual = p | append: 'price_manual'
+        assign k_compare_manual = p | append: 'compare_manual'
         assign k_badge_bg = p | append: 'badge_bg'
         assign k_badge_color = p | append: 'badge_color'
 
@@ -211,17 +213,9 @@
             assign variant = product.selected_or_first_available_variant
             assign qty = s[k_qty]
             assign uses_current = true
-            assign total = variant.price | times: qty
-            assign pct = s[k_discount]
-            if pct > 0
-              assign factor = 100 | minus: pct
-              assign price = total | times: factor | divided_by: 100
-              assign compare = total
-            else
-              assign price = total
-              if variant.compare_at_price > variant.price
-                assign compare = variant.compare_at_price | times: qty
-              endif
+            assign price = variant.price | times: qty
+            if variant.compare_at_price > variant.price
+              assign compare = variant.compare_at_price | times: qty
             endif
             if title == blank
               assign title = product.title | append: ' x' | append: qty
@@ -242,6 +236,15 @@
           if img == blank
             assign img = pack_product.featured_image
           endif
+        endif
+      -%}
+
+      {%- liquid
+        assign pct = s[k_discount] | default: 0
+        if variant != nil and pct > 0 and pct < 100
+          assign compare = price
+          assign factor = 100 | minus: pct
+          assign price = price | times: factor | divided_by: 100.0 | round
         endif
       -%}
 
@@ -268,9 +271,14 @@
           <span class="cb-title">{{ title | escape }}</span>
           {%- unless s.hide_prices -%}
             <div class="cb-prices">
-              <span class="cb-price">{{ price | money }}</span>
-              {%- if s.show_compare and compare != nil and compare > price -%}
-                <span class="cb-compare">{{ compare | money }}</span>
+              {%- assign price_txt = price | money -%}
+              {%- assign compare_txt = '' -%}
+              {%- if compare != nil and compare > price -%}{%- assign compare_txt = compare | money -%}{%- endif -%}
+              {%- if s[k_price_manual] != blank -%}{%- assign price_txt = s[k_price_manual] | escape -%}{%- endif -%}
+              {%- if s[k_compare_manual] != blank -%}{%- assign compare_txt = s[k_compare_manual] | escape -%}{%- endif -%}
+              <span class="cb-price">{{ price_txt }}</span>
+              {%- if s.show_compare and compare_txt != blank -%}
+                <span class="cb-compare">{{ compare_txt }}</span>
               {%- endif -%}
             </div>
           {%- endunless -%}
