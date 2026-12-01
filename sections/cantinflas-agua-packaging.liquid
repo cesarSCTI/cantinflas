@@ -6,7 +6,53 @@
     assign artwork = 'packaging'
     assign character = 'character'
   endif
+  assign s = '#shopify-section-' | append: section.id | append: ' .ca-pack'
 %}
+
+{% style %}
+  /* ===== Tamaños de tipografía en móvil (0 = automático) ===== */
+  @media (max-width: 749px) {
+    {% if section.settings.heading_size_mobile > 0 %}
+      {{ s }} .ca-agua__heading { font-size: {{ section.settings.heading_size_mobile }}px !important; }
+    {% endif %}
+    {% if section.settings.body_size_mobile > 0 %}
+      {{ s }} .ca-agua__body,
+      {{ s }} .ca-agua__body :is(p, li) { font-size: {{ section.settings.body_size_mobile }}px !important; }
+    {% endif %}
+    {% if section.settings.tooltip_size_mobile > 0 %}
+      {{ s }} .ca-pack__popover,
+      {{ s }} .ca-pack__popover :is(p, li, a) { font-size: {{ section.settings.tooltip_size_mobile }}px !important; }
+    {% endif %}
+  }
+  {% if section.settings.tooltip_size_desktop > 0 %}
+    @media (min-width: 750px) {
+      {{ s }} .ca-pack__popover,
+      {{ s }} .ca-pack__popover :is(p, li, a) { font-size: {{ section.settings.tooltip_size_desktop }}px !important; }
+    }
+  {% endif %}
+
+  /* ===== Pulso de los marcadores ===== */
+  {% if section.settings.pulse_enable %}
+    {{ s }} .ca-pack__marker {
+      --ca-pulse-color: {{ section.settings.pulse_color | color_modify: 'alpha', 0.75 }};
+      --ca-pulse-fade: {{ section.settings.pulse_color | color_modify: 'alpha', 0 }};
+      --ca-pulse-size: {{ section.settings.pulse_size }}px;
+    }
+    {{ s }} .ca-pack__marker summary {
+      border-radius: 50%;
+      animation: cantinflas-agua-pulse {{ section.settings.pulse_duration }}ms ease-out var(--ca-pulse-delay, 0s) infinite;
+    }
+    {{ s }} .ca-pack__marker[open] summary { animation: none; }
+    @keyframes cantinflas-agua-pulse {
+      0%   { box-shadow: 0 0 0 0 var(--ca-pulse-color); }
+      70%  { box-shadow: 0 0 0 var(--ca-pulse-size) var(--ca-pulse-fade); }
+      100% { box-shadow: 0 0 0 0 var(--ca-pulse-fade); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      {{ s }} .ca-pack__marker summary { animation: none !important; }
+    }
+  {% endif %}
+{% endstyle %}
 <div class="ca-agua ca-pack" style="--ca-background: {{ section.settings.background }};
     --ca-heading: {{ section.settings.heading_color }};
     --ca-text: {{ section.settings.body_color }};
@@ -22,7 +68,7 @@
   <div class="ca-pack__picture">
     {% render 'cantinflas-agua-image', image: section.settings.image, artwork: artwork, alt: 'Envase de Agua Cantinflas', sizes: '(min-width: 800px) 50vw, 100vw' %}
     {% for block in section.blocks %}
-      <details class="ca-pack__marker" name="AguaMarker-{{ section.id }}" style="--ca-marker-x: {{ block.settings.x }}%; --ca-marker-y: {{ block.settings.y }}%;" {% if section.settings.first_open and forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
+      <details class="ca-pack__marker" name="AguaMarker-{{ section.id }}" style="--ca-marker-x: {{ block.settings.x }}%; --ca-marker-y: {{ block.settings.y }}%;{% if section.settings.pulse_stagger %} --ca-pulse-delay: {{ forloop.index0 | times: 0.35 }}s;{% endif %}" {% if section.settings.first_open and forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
         <summary aria-label="{{ block.settings.title | escape }}"><span aria-hidden="true"></span></summary>
         <div class="ca-pack__popover">
           {{ block.settings.title | escape }}
@@ -122,7 +168,7 @@
     {
       "type": "range",
       "id": "heading_size",
-      "label": "Tamaño máximo del título",
+      "label": "Tamaño del título · Escritorio",
       "default": 80,
       "min": 24,
       "max": 112,
@@ -132,13 +178,17 @@
     {
       "type": "range",
       "id": "body_size",
-      "label": "Tamaño máximo del texto",
+      "label": "Tamaño del texto · Escritorio",
       "default": 22,
       "min": 12,
       "max": 36,
       "step": 1,
       "unit": "px"
     },
+    {"type": "range", "id": "heading_size_mobile", "label": "Tamaño del título · Móvil", "info": "0 = automático (como está ahora).", "min": 0, "max": 72, "step": 1, "unit": "px", "default": 0},
+    {"type": "range", "id": "body_size_mobile", "label": "Tamaño del texto · Móvil", "info": "0 = automático.", "min": 0, "max": 28, "step": 1, "unit": "px", "default": 0},
+    {"type": "range", "id": "tooltip_size_desktop", "label": "Tamaño del texto del recuadro · Escritorio", "info": "0 = automático.", "min": 0, "max": 28, "step": 1, "unit": "px", "default": 0},
+    {"type": "range", "id": "tooltip_size_mobile", "label": "Tamaño del texto del recuadro · Móvil", "info": "0 = automático.", "min": 0, "max": 24, "step": 1, "unit": "px", "default": 0},
     {
       "type": "checkbox",
       "id": "original",
@@ -189,7 +239,13 @@
       "id": "first_open",
       "label": "Abrir el primer marcador",
       "default": true
-    }
+    },
+    {"type": "header", "content": "Animación de los marcadores"},
+    {"type": "checkbox", "id": "pulse_enable", "label": "Animar marcadores con pulso", "default": true},
+    {"type": "color", "id": "pulse_color", "label": "Color del pulso", "default": "#ffffff", "visible_if": "{{ section.settings.pulse_enable }}"},
+    {"type": "range", "id": "pulse_size", "label": "Tamaño del pulso", "min": 4, "max": 40, "step": 1, "unit": "px", "default": 14, "visible_if": "{{ section.settings.pulse_enable }}"},
+    {"type": "range", "id": "pulse_duration", "label": "Velocidad del pulso (duración)", "min": 600, "max": 4000, "step": 100, "unit": "ms", "default": 2000, "visible_if": "{{ section.settings.pulse_enable }}"},
+    {"type": "checkbox", "id": "pulse_stagger", "label": "Que cada marcador pulse en un momento distinto", "default": true, "visible_if": "{{ section.settings.pulse_enable }}"}
   ],
   "presets": [
     {
