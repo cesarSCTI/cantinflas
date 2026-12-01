@@ -1,5 +1,78 @@
 {{ 'cantinflas-tequila.css' | asset_url | stylesheet_tag }}
 
+{%- assign s = '#shopify-section-' | append: section.id | append: ' .ct-tasting' -%}
+{%- capture title_margins -%}
+  {%- case section.settings.heading_align -%}
+    {%- when 'left' -%}margin-left: 0 !important; margin-right: auto !important;
+    {%- when 'center' -%}margin-left: auto !important; margin-right: auto !important;
+    {%- else -%}margin-left: auto !important; margin-right: 0 !important;
+  {%- endcase -%}
+{%- endcapture -%}
+{% if section.settings.title_width_desktop > 0 or section.settings.title_width_mobile > 0 %}
+  {% style %}
+    /* Ancho máximo del título (0 = automático) */
+    {% if section.settings.title_width_mobile > 0 %}
+      @media (max-width: 749px) {
+        {{ s }} .ct-tequila__heading { max-width: {{ section.settings.title_width_mobile }}px !important; {{ title_margins }} }
+      }
+    {% endif %}
+    {% if section.settings.title_width_desktop > 0 %}
+      @media (min-width: 750px) {
+        {{ s }} .ct-tequila__heading { max-width: {{ section.settings.title_width_desktop }}px !important; {{ title_margins }} }
+      }
+    {% endif %}
+  {% endstyle %}
+{% endif %}
+
+{% if section.settings.custom_sizing %}
+  {% style %}
+    /* ================= Móvil ================= */
+    {{ s }} {
+      padding-top: {{ section.settings.padding_top_mobile }}px !important;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px !important;
+    }
+    {{ s }} .ct-tequila__rail {
+      padding-left: {{ section.settings.pad_x_mobile }}px !important;
+      padding-right: {{ section.settings.pad_x_mobile }}px !important;
+      box-sizing: border-box;
+    }
+    {{ s }} .ct-tequila__heading {
+      font-size: {{ section.settings.heading_mobile }}px !important;
+      margin-bottom: {{ section.settings.gap_heading_grid_mobile }}px !important;
+    }
+    {{ s }} .ct-tasting__grid { gap: {{ section.settings.grid_gap_mobile }}px !important; }
+    {{ s }} .ct-tasting__copy { padding: {{ section.settings.card_padding_mobile }}px !important; }
+    {{ s }} .ct-tasting__copy h3 { font-size: {{ section.settings.card_title_size_mobile }}px !important; }
+    {{ s }} .ct-tasting__copy .ct-tequila__copy,
+    {{ s }} .ct-tasting__copy .ct-tequila__copy :is(p, li) {
+      font-size: {{ section.settings.body_size_mobile }}px !important;
+    }
+
+    /* ================= Escritorio ================= */
+    @media (min-width: 750px) {
+      {{ s }} {
+        padding-top: {{ section.settings.padding_top }}px !important;
+        padding-bottom: {{ section.settings.padding_bottom }}px !important;
+      }
+      {{ s }} .ct-tequila__rail {
+        padding-left: {{ section.settings.pad_x_desktop }}px !important;
+        padding-right: {{ section.settings.pad_x_desktop }}px !important;
+      }
+      {{ s }} .ct-tequila__heading {
+        font-size: {{ section.settings.heading_size }}px !important;
+        margin-bottom: {{ section.settings.gap_heading_grid_desktop }}px !important;
+      }
+      {{ s }} .ct-tasting__grid { gap: {{ section.settings.grid_gap_desktop }}px !important; }
+      {{ s }} .ct-tasting__copy { padding: {{ section.settings.card_padding_desktop }}px !important; }
+      {{ s }} .ct-tasting__copy h3 { font-size: {{ section.settings.card_title_size }}px !important; }
+      {{ s }} .ct-tasting__copy .ct-tequila__copy,
+      {{ s }} .ct-tasting__copy .ct-tequila__copy :is(p, li) {
+        font-size: {{ section.settings.body_size }}px !important;
+      }
+    }
+  {% endstyle %}
+{% endif %}
+
 <div class="ct-tequila ct-tasting" style="
       --ct-bg: {{ section.settings.background }};
       --ct-card-bg: {{ section.settings.card_background }};
@@ -103,6 +176,8 @@
       "unit": "px",
       "default": 36
     },
+    {"type": "range", "id": "title_width_desktop", "label": "Ancho máximo del título · Escritorio", "info": "0 = automático. Úsalo para controlar dónde corta cada línea.", "min": 0, "max": 1600, "step": 20, "unit": "px", "default": 0},
+    {"type": "range", "id": "title_width_mobile", "label": "Ancho máximo del título · Móvil", "info": "0 = automático.", "min": 0, "max": 600, "step": 10, "unit": "px", "default": 0},
     {
       "type": "color",
       "id": "background",
@@ -124,7 +199,7 @@
     {
       "type": "range",
       "id": "card_title_size",
-      "label": "Tamaño de los títulos",
+      "label": "Tamaño de los títulos de tarjeta · Escritorio",
       "min": 14,
       "max": 42,
       "step": 1,
@@ -160,7 +235,7 @@
     {
       "type": "range",
       "id": "body_size",
-      "label": "Tamaño de las notas",
+      "label": "Tamaño de las notas · Escritorio",
       "min": 12,
       "max": 35,
       "step": 1,
@@ -180,7 +255,7 @@
     {
       "type": "range",
       "id": "padding_top",
-      "label": "Espacio superior",
+      "label": "Padding superior · Escritorio",
       "min": 0,
       "max": 100,
       "step": 1,
@@ -190,13 +265,27 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "Espacio inferior",
+      "label": "Padding inferior · Escritorio",
       "min": 0,
       "max": 100,
       "step": 1,
       "unit": "px",
       "default": 90
-    }
+    },
+    {"type": "header", "content": "Tamaños y padding por dispositivo"},
+    {"type": "checkbox", "id": "custom_sizing", "label": "Personalizar tamaños y padding", "info": "Activa los valores de escritorio de arriba y los de móvil de abajo. Apagado = se queda como está.", "default": false},
+    {"type": "range", "id": "card_title_size_mobile", "label": "Tamaño de los títulos de tarjeta · Móvil", "min": 12, "max": 36, "step": 1, "unit": "px", "default": 22, "visible_if": "{{ section.settings.custom_sizing }}"},
+    {"type": "range", "id": "body_size_mobile", "label": "Tamaño de las notas · Móvil", "min": 10, "max": 28, "step": 1, "unit": "px", "default": 16, "visible_if": "{{ section.settings.custom_sizing }}"},
+    {"type": "range", "id": "padding_top_mobile", "label": "Padding superior · Móvil", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 40, "visible_if": "{{ section.settings.custom_sizing }}"},
+    {"type": "range", "id": "padding_bottom_mobile", "label": "Padding inferior · Móvil", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 48, "visible_if": "{{ section.settings.custom_sizing }}"},
+    {"type": "range", "id": "pad_x_desktop", "label": "Padding lateral · Escritorio", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 48, "visible_if": "{{ section.settings.custom_sizing }}"},
+    {"type": "range", "id": "pad_x_mobile", "label": "Padding lateral · Móvil", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 20, "visible_if": "{{ section.settings.custom_sizing }}"},
+    {"type": "range", "id": "gap_heading_grid_desktop", "label": "Espacio entre título y tarjetas · Escritorio", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48, "visible_if": "{{ section.settings.custom_sizing }}"},
+    {"type": "range", "id": "gap_heading_grid_mobile", "label": "Espacio entre título y tarjetas · Móvil", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 28, "visible_if": "{{ section.settings.custom_sizing }}"},
+    {"type": "range", "id": "grid_gap_desktop", "label": "Separación entre tarjetas · Escritorio", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 24, "visible_if": "{{ section.settings.custom_sizing }}"},
+    {"type": "range", "id": "grid_gap_mobile", "label": "Separación entre tarjetas · Móvil", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 16, "visible_if": "{{ section.settings.custom_sizing }}"},
+    {"type": "range", "id": "card_padding_desktop", "label": "Padding interno de la tarjeta · Escritorio", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 24, "visible_if": "{{ section.settings.custom_sizing }}"},
+    {"type": "range", "id": "card_padding_mobile", "label": "Padding interno de la tarjeta · Móvil", "min": 0, "max": 48, "step": 2, "unit": "px", "default": 18, "visible_if": "{{ section.settings.custom_sizing }}"}
   ],
   "max_blocks": 8,
   "blocks": [
