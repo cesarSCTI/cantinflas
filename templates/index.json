@@ -82,7 +82,12 @@
         "disable_on_mobile": false,
         "hide_empty_section": false,
         "collection": "mas-vendidos",
-        "product_list": [],
+        "product_list": [
+          "tequila-cantinflas-blanco-100-agave",
+          "muneco-coleccionable-patrullero",
+          "agua-cantinflas",
+          "muneco-coleccionable-barrendero"
+        ],
         "products_to_show": 4,
         "enable_stack_products": true,
         "show_view_all": true,
