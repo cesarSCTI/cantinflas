@@ -1,0 +1,335 @@
+{%- comment -%}
+  Snippet: cantinflas-bundles
+  Bloque "Paquetes Cantinflas" dentro de Información del producto (main-product).
+  Uso: {% render 'cantinflas-bundles', block: block, product: product %}
+
+  Cada paquete agrega al carrito:
+  - "Un producto de paquete": el producto elegido (ej. "Tripack"), con su precio de Shopify.
+  - "Cantidad de este producto": N piezas de la variante seleccionada en la página.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = block.settings
+  assign root = '#cb-' | append: block.id
+-%}
+
+{% style %}
+  {{ root }} {
+    margin: {{ s.margin_top }}px 0 {{ s.margin_bottom }}px !important;
+    width: 100%;
+  }
+  {{ root }} .cb-heading {
+    margin: 0 0 {{ s.heading_gap }}px !important;
+    padding: 0 !important;
+    font-size: {{ s.heading_size_d }}px !important;
+    line-height: 1.15 !important;
+    color: {{ s.heading_color }} !important;
+    font-weight: {{ s.heading_weight }} !important;
+    text-align: {{ s.heading_align }} !important;
+    {%- if s.heading_font != blank %} font-family: {{ s.heading_font }} !important;{% endif %}
+  }
+  {{ root }} .cb-list {
+    display: flex;
+    flex-direction: column;
+    gap: {{ s.cards_gap_d }}px;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  {{ root }} .cb-card {
+    display: grid;
+    grid-template-columns: {{ s.img_w_d }}px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: {{ s.img_gap_d }}px;
+    row-gap: 12px;
+    margin: 0 !important;
+    padding: {{ s.card_pad_d }}px !important;
+    background: {{ s.card_bg }};
+    border: {{ s.card_border_width }}px solid {{ s.card_border_color }};
+    border-radius: {{ s.card_radius }}px;
+    {%- if s.card_shadow %} box-shadow: 0 4px 18px rgba(0,0,0,.06);{% endif %}
+    box-sizing: border-box;
+  }
+  {{ root }} .cb-card.is-no-image { grid-template-columns: minmax(0, 1fr) auto; }
+  {{ root }} .cb-media { width: {{ s.img_w_d }}px; margin: 0 !important; }
+  {{ root }} .cb-media img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    object-fit: contain !important;
+    aspect-ratio: auto !important;
+  }
+  {{ root }} .cb-info { min-width: 0; text-align: left; }
+  {{ root }} .cb-badge {
+    display: inline-block;
+    margin: 0 0 6px !important;
+    padding: 4px {{ s.badge_pad_x }}px !important;
+    border-radius: {{ s.badge_radius }}px;
+    font-size: {{ s.badge_size }}px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    letter-spacing: .03em;
+    {%- if s.badge_uppercase %} text-transform: uppercase;{% endif %}
+    {%- if s.badge_font != blank %} font-family: {{ s.badge_font }} !important;{% endif %}
+  }
+  {{ root }} .cb-title {
+    display: block;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: {{ s.title_size_d }}px !important;
+    line-height: 1.15 !important;
+    color: {{ s.title_color }} !important;
+    font-weight: {{ s.title_weight }} !important;
+    {%- if s.title_font != blank %} font-family: {{ s.title_font }} !important;{% endif %}
+  }
+  {{ root }} .cb-prices {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 16px;
+    margin: 6px 0 0 !important;
+    {%- if s.price_font != blank %} font-family: {{ s.price_font }} !important;{% endif %}
+  }
+  {{ root }} .cb-price {
+    font-size: {{ s.price_size_d }}px !important;
+    color: {{ s.price_color }} !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+  }
+  {{ root }} .cb-compare {
+    font-size: {{ s.compare_size_d }}px !important;
+    color: {{ s.compare_color }} !important;
+    text-decoration: line-through !important;
+    line-height: 1.2 !important;
+  }
+  {{ root }} .cb-form { margin: 0 !important; }
+  {{ root }} .cb-btn {
+    appearance: none;
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    cursor: pointer;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: {{ s.btn_pad_y }}px {{ s.btn_pad_x }}px !important;
+    border-radius: {{ s.btn_radius }}px !important;
+    background: {{ s.btn_bg }} !important;
+    color: {{ s.btn_color }} !important;
+    font-size: {{ s.btn_font_size_d }}px !important;
+    font-weight: {{ s.btn_weight }} !important;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    box-shadow: none !important;
+    transition: background-color .2s ease, color .2s ease, opacity .2s ease;
+    {%- if s.btn_font != blank %} font-family: {{ s.btn_font }} !important;{% endif %}
+  }
+  {{ root }} .cb-btn::before, {{ root }} .cb-btn::after { display: none !important; }
+  {{ root }} .cb-btn:hover:not([disabled]) {
+    background: {{ s.btn_hover_bg }} !important;
+    color: {{ s.btn_hover_color }} !important;
+  }
+  {{ root }} .cb-btn span { color: inherit !important; font: inherit !important; }
+  {{ root }} .cb-btn[disabled] { opacity: .55; cursor: not-allowed; }
+  {{ root }} .cb-errors { grid-column: 1 / -1; margin: 0 !important; }
+  {{ root }} .cb-errors .product-form__error-message { font-size: 14px; }
+  {{ root }} .cb-empty {
+    padding: 14px;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #777;
+  }
+
+  @media screen and (max-width: 749px) {
+    {{ root }} { margin: {{ s.margin_top_m }}px 0 {{ s.margin_bottom_m }}px !important; }
+    {{ root }} .cb-heading { font-size: {{ s.heading_size_m }}px !important; }
+    {{ root }} .cb-list { gap: {{ s.cards_gap_m }}px; }
+    {{ root }} .cb-card {
+      grid-template-columns: {{ s.img_w_m }}px minmax(0, 1fr){% if s.btn_mobile == 'side' %} auto{% endif %};
+      column-gap: {{ s.img_gap_m }}px;
+      padding: {{ s.card_pad_m }}px !important;
+    }
+    {{ root }} .cb-card.is-no-image { grid-template-columns: minmax(0, 1fr){% if s.btn_mobile == 'side' %} auto{% endif %}; }
+    {{ root }} .cb-media { width: {{ s.img_w_m }}px; }
+    {{ root }} .cb-title { font-size: {{ s.title_size_m }}px !important; }
+    {{ root }} .cb-price { font-size: {{ s.price_size_m }}px !important; }
+    {{ root }} .cb-compare { font-size: {{ s.compare_size_m }}px !important; }
+    {{ root }} .cb-btn { font-size: {{ s.btn_font_size_m }}px !important; }
+    {%- if s.btn_mobile == 'below' %}
+    {{ root }} .cb-action { grid-column: 1 / -1; }
+    {{ root }} .cb-btn { width: 100% !important; }
+    {%- else %}
+    {{ root }} .cb-btn { padding-left: {{ s.btn_pad_x | times: 0.5 | round }}px !important; padding-right: {{ s.btn_pad_x | times: 0.5 | round }}px !important; white-space: normal; }
+    {%- endif %}
+  }
+{% endstyle %}
+
+<div id="cb-{{ block.id }}" class="cb-bundles" data-cb-bundles not-quick-add {{ block.shopify_attributes }}>
+  {%- if s.heading != blank -%}
+    <h2 class="cb-heading">{{ s.heading | escape }}</h2>
+  {%- endif -%}
+
+  <div class="cb-list">
+    {%- for i in (1..4) -%}
+      {%- liquid
+        assign p = 'pack' | append: i | append: '_'
+        assign k_enabled = p | append: 'enabled'
+        assign k_mode = p | append: 'mode'
+        assign k_product = p | append: 'product'
+        assign k_qty = p | append: 'qty'
+        assign k_discount = p | append: 'discount'
+        assign k_image = p | append: 'image'
+        assign k_title = p | append: 'title'
+        assign k_badge = p | append: 'badge'
+        assign k_badge_bg = p | append: 'badge_bg'
+        assign k_badge_color = p | append: 'badge_color'
+
+        unless s[k_enabled]
+          continue
+        endunless
+
+        assign variant = nil
+        assign qty = 1
+        assign price = nil
+        assign compare = nil
+        assign title = s[k_title]
+        assign img = s[k_image]
+        assign uses_current = false
+        assign pack_product = s[k_product]
+
+        if s[k_mode] == 'quantity'
+          if product != blank
+            assign variant = product.selected_or_first_available_variant
+            assign qty = s[k_qty]
+            assign uses_current = true
+            assign total = variant.price | times: qty
+            assign pct = s[k_discount]
+            if pct > 0
+              assign factor = 100 | minus: pct
+              assign price = total | times: factor | divided_by: 100
+              assign compare = total
+            else
+              assign price = total
+              if variant.compare_at_price > variant.price
+                assign compare = variant.compare_at_price | times: qty
+              endif
+            endif
+            if title == blank
+              assign title = product.title | append: ' x' | append: qty
+            endif
+            if img == blank
+              assign img = product.featured_image
+            endif
+          endif
+        elsif pack_product != blank
+          assign variant = pack_product.selected_or_first_available_variant
+          assign price = variant.price
+          if variant.compare_at_price > variant.price
+            assign compare = variant.compare_at_price
+          endif
+          if title == blank
+            assign title = pack_product.title
+          endif
+          if img == blank
+            assign img = pack_product.featured_image
+          endif
+        endif
+      -%}
+
+      {%- if variant == nil -%}
+        {%- if request.design_mode -%}
+          <div class="cb-empty">Paquete {{ i }}: elige el producto del paquete en la configuración del bloque.</div>
+        {%- endif -%}
+        {%- continue -%}
+      {%- endif -%}
+
+      {%- assign form_id = 'cb-form-' | append: block.id | append: '-' | append: i -%}
+
+      <div class="cb-card{% if img == blank %} is-no-image{% endif %}">
+        {%- if img != blank -%}
+          <div class="cb-media">
+            {{ img | image_url: width: 480 | image_tag: loading: 'lazy', alt: title, sizes: '(max-width: 749px) 160px, 240px' }}
+          </div>
+        {%- endif -%}
+
+        <div class="cb-info">
+          {%- if s[k_badge] != blank -%}
+            <span class="cb-badge" style="background: {{ s[k_badge_bg] }}; color: {{ s[k_badge_color] }};">{{ s[k_badge] | escape }}</span><br>
+          {%- endif -%}
+          <span class="cb-title">{{ title | escape }}</span>
+          {%- unless s.hide_prices -%}
+            <div class="cb-prices">
+              <span class="cb-price">{{ price | money }}</span>
+              {%- if s.show_compare and compare != nil and compare > price -%}
+                <span class="cb-compare">{{ compare | money }}</span>
+              {%- endif -%}
+            </div>
+          {%- endunless -%}
+        </div>
+
+        {%- capture pack_form -%}
+          <form method="post" action="{{ routes.cart_add_url }}" id="{{ form_id }}" class="cb-form form" accept-charset="UTF-8" enctype="multipart/form-data" novalidate="novalidate" data-type="add-to-cart-form">
+            <input type="hidden" name="form_type" value="product">
+            <input type="hidden" name="utf8" value="✓">
+            <input type="hidden" name="id" value="{{ variant.id }}" {% if uses_current %}data-cb-current-variant{% endif %}>
+            <input type="hidden" name="quantity" value="{{ qty }}">
+            <button
+              type="submit"
+              name="add"
+              class="cb-btn js-add-to-cart product-form__submit"
+              aria-label="{{ s.button_text | escape }}: {{ title | escape }}"
+              {% unless variant.available %}disabled{% endunless %}
+            >
+              <span>{%- if variant.available -%}{{ s.button_text | escape }}{%- else -%}{{ s.soldout_text | escape }}{%- endif -%}</span>
+              {%- if s.add_method == 'theme' -%}{% render 'button-loading-indicator' %}{%- endif -%}
+            </button>
+          </form>
+        {%- endcapture -%}
+
+        <div class="cb-action">
+          {%- if s.add_method == 'theme' -%}
+            <product-form class="cb-product-form" data-hide-errors="false">
+              <div class="product-form__error-message-wrapper cb-errors" role="alert" hidden>
+                <span class="product-form__error-message"></span>
+              </div>
+              {{ pack_form }}
+            </product-form>
+          {%- else -%}
+            {{ pack_form }}
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+<script>
+  (function () {
+    if (window.__cbBundlesReady) return;
+    window.__cbBundlesReady = true;
+
+    // En "Cantidad de este producto", usa la variante elegida en el formulario principal (talla, etc.)
+    function syncVariant(form) {
+      var input = form.querySelector('[data-cb-current-variant]');
+      if (!input) return;
+      var main = document.querySelector('form[id^="product-form-"]:not([id^="product-form-installment"]) [name="id"]');
+      if (main && main.value) input.value = main.value;
+    }
+
+    ['click', 'submit'].forEach(function (type) {
+      document.addEventListener(type, function (event) {
+        var form = event.target.closest('.cb-bundles .cb-form');
+        if (form) syncVariant(form);
+      }, true);
+    });
+  })();
+</script>
