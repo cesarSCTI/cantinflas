@@ -416,6 +416,10 @@
         "body_align": "center",
         "heading_size": 80,
         "body_size": 22,
+        "heading_size_mobile": 0,
+        "body_size_mobile": 0,
+        "tooltip_size_desktop": 0,
+        "tooltip_size_mobile": 0,
         "original": false,
         "image": "shopify://shop_images/magnific__use-img1-as-the-exact-reference-for-the-white-agua__2749.png",
         "decoration": "shopify://shop_images/MMMC_Image_Cantinflas_show_01_1.png",
@@ -424,7 +428,12 @@
         "marker_color": "#252525",
         "tooltip_background": "#ffffff",
         "tooltip_color": "#252525",
-        "first_open": false
+        "first_open": false,
+        "pulse_enable": true,
+        "pulse_color": "#ffffff",
+        "pulse_size": 10,
+        "pulse_duration": 2000,
+        "pulse_stagger": true
       }
     },
     "composition": {
