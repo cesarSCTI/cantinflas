@@ -37,14 +37,14 @@
             "show-separator-line": false,
             "color-background": "#000000",
             "margin-top": 16,
-            "margin-bottom": 16
+            "margin-bottom": 0
           }
         },
         "text_RkNfQ4": {
           "type": "text",
           "settings": {
             "heading": "",
-            "content": "<p>Elaborado con 100% agave azul Weber en Los Altos de Jalisco, un tequila que celebra nuestras raíces y el legado de Cantinflas.</p><p>Más que un tequila, representa una invitación a compartir, celebrar y recordar que los grandes momentos siempre encuentran un lugar alrededor de una buena conversación y una copa de tequila.</p><ul><li><strong>Alcohol:</strong> 40% Alc. Vol.</li><li><strong>Contenido neto:</strong> 700 ml</li><li><strong>NOM:</strong> 1499</li></ul>",
+            "content": "{{ product.description }}",
             "page": ""
           }
         },
