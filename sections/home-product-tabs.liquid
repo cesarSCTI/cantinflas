@@ -65,6 +65,41 @@
     {% unless section.settings.xd_cards_align == 'inherit' %}text-align: {{ section.settings.xd_cards_align }};{% endunless %}
   }
 
+  /* ---- Botón de colección por categoría ---- */
+  #shopify-section-{{ section.id }} .cantinflas-tabs-cta {
+    display: flex;
+    margin-top: {{ section.settings.xd_cta_gap_mobile }}px;
+    {% case section.settings.xd_cta_align %}
+      {% when 'left' %}justify-content: flex-start;
+      {% when 'right' %}justify-content: flex-end;
+      {% else %}justify-content: center;
+    {% endcase %}
+  }
+  #shopify-section-{{ section.id }} .cantinflas-tabs-cta a {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: {{ section.settings.xd_cta_pad_y }}px {{ section.settings.xd_cta_pad_x }}px !important;
+    border-radius: {{ section.settings.xd_cta_radius }}px !important;
+    border: {{ section.settings.xd_cta_border_width }}px solid {{ section.settings.xd_cta_border_color }} !important;
+    background: {{ section.settings.xd_cta_bg }} !important;
+    color: {{ section.settings.xd_cta_color }} !important;
+    font-size: {{ section.settings.xd_cta_size_mobile }}px !important;
+    font-weight: {{ section.settings.xd_cta_weight }} !important;
+    {%- if section.settings.xd_cta_font != blank %} font-family: {{ section.settings.xd_cta_font }} !important;{% endif %}
+    line-height: 1.2 !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+    {%- if section.settings.xd_cta_full_mobile %} width: 100%;{% endif %}
+  }
+  #shopify-section-{{ section.id }} .cantinflas-tabs-cta a:hover {
+    background: {{ section.settings.xd_cta_hover_bg }} !important;
+    color: {{ section.settings.xd_cta_hover_color }} !important;
+    border-color: {{ section.settings.xd_cta_hover_bg }} !important;
+  }
+
   /* ---- Escritorio ---- */
   @media (min-width: 900px) {
     #shopify-section-{{ section.id }} .cantinflas-product-tabs {
@@ -79,6 +114,13 @@
     }
     #shopify-section-{{ section.id }} .cantinflas-product-tabs [data-tab-list] button {
       font-size: {{ section.settings.xd_tabs_size_desktop }}px;
+    }
+    #shopify-section-{{ section.id }} .cantinflas-tabs-cta {
+      margin-top: {{ section.settings.xd_cta_gap_desktop }}px;
+    }
+    #shopify-section-{{ section.id }} .cantinflas-tabs-cta a {
+      font-size: {{ section.settings.xd_cta_size_desktop }}px !important;
+      width: auto;
     }
   }
 {% endstyle %}
@@ -140,6 +182,17 @@
           {% endif %}
         {% endfor %}
       </div>
+      {%- liquid
+        assign cta_url = block.settings.button_link
+        if cta_url == blank and block.settings.collection != blank
+          assign cta_url = block.settings.collection.url
+        endif
+      -%}
+      {%- if block.settings.show_button and block.settings.button_label != blank and cta_url != blank -%}
+        <div class="cantinflas-tabs-cta">
+          <a href="{{ cta_url }}">{{ block.settings.button_label | escape }}</a>
+        </div>
+      {%- endif -%}
     </section>
   {% endfor %}
 </cantinflas-product-tabs>
@@ -248,6 +301,26 @@
     {"type": "color", "id": "xd_cards_color", "label": "Color"},
     {"type": "select", "id": "xd_cards_align", "label": "Alineación", "default": "inherit", "options": [{"value": "inherit", "label": "Tema"}, {"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
 
+    {"type": "header", "content": "Botón de colección"},
+    {"type": "paragraph", "content": "El texto y el enlace de cada botón se editan dentro de cada categoría."},
+    {"type": "select", "id": "xd_cta_align", "label": "Alineación", "default": "center", "options": [{"value": "left", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "right", "label": "Derecha"}]},
+    {"type": "text", "id": "xd_cta_font", "label": "Tipografía", "info": "Opcional. Ej.: Montserrat, sans-serif"},
+    {"type": "range", "id": "xd_cta_size_desktop", "label": "Tamaño texto · Escritorio", "min": 10, "max": 32, "step": 1, "unit": "px", "default": 16},
+    {"type": "range", "id": "xd_cta_size_mobile", "label": "Tamaño texto · Móvil", "min": 10, "max": 28, "step": 1, "unit": "px", "default": 15},
+    {"type": "select", "id": "xd_cta_weight", "label": "Grosor", "default": "600", "options": [{"value": "400", "label": "400 · Regular"}, {"value": "500", "label": "500 · Medium"}, {"value": "600", "label": "600 · Semibold"}, {"value": "700", "label": "700 · Bold"}]},
+    {"type": "color", "id": "xd_cta_bg", "label": "Fondo", "default": "#348a5c"},
+    {"type": "color", "id": "xd_cta_color", "label": "Texto", "default": "#ffffff"},
+    {"type": "color", "id": "xd_cta_hover_bg", "label": "Fondo al pasar el mouse", "default": "#2a6f4a"},
+    {"type": "color", "id": "xd_cta_hover_color", "label": "Texto al pasar el mouse", "default": "#ffffff"},
+    {"type": "range", "id": "xd_cta_border_width", "label": "Grosor del borde", "min": 0, "max": 6, "step": 1, "unit": "px", "default": 0},
+    {"type": "color", "id": "xd_cta_border_color", "label": "Color del borde", "default": "#348a5c"},
+    {"type": "range", "id": "xd_cta_radius", "label": "Redondeo", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 40},
+    {"type": "range", "id": "xd_cta_pad_y", "label": "Relleno vertical", "min": 4, "max": 40, "step": 1, "unit": "px", "default": 12},
+    {"type": "range", "id": "xd_cta_pad_x", "label": "Relleno horizontal", "min": 8, "max": 120, "step": 2, "unit": "px", "default": 40},
+    {"type": "range", "id": "xd_cta_gap_desktop", "label": "Espacio sobre el botón · Escritorio", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64},
+    {"type": "range", "id": "xd_cta_gap_mobile", "label": "Espacio sobre el botón · Móvil", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 32},
+    {"type": "checkbox", "id": "xd_cta_full_mobile", "label": "Ancho completo en móvil", "default": false},
+
     {"type": "header", "content": "Espacios"},
     {"type": "range", "id": "xd_gap_title_intro", "label": "Entre título y subtítulo", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 16},
     {"type": "range", "id": "xd_gap_intro_tabs", "label": "Entre subtítulo y pestañas", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 32},
@@ -264,7 +337,11 @@
       "settings": [
         { "type": "text", "id": "title", "label": "Etiqueta" },
         { "type": "collection", "id": "collection", "label": "Colección" },
-        { "type": "textarea", "id": "sample_titles", "label": "Nombres de muestra, uno por línea" }
+        { "type": "textarea", "id": "sample_titles", "label": "Nombres de muestra, uno por línea" },
+        { "type": "header", "content": "Botón" },
+        { "type": "checkbox", "id": "show_button", "label": "Mostrar botón a la colección", "default": true },
+        { "type": "text", "id": "button_label", "label": "Texto del botón", "default": "Ir a colección" },
+        { "type": "url", "id": "button_link", "label": "Enlace (opcional)", "info": "Vacío = lleva a la colección de esta categoría." }
       ]
     }
   ],
