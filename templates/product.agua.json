@@ -34,8 +34,8 @@
         "water_copy": {
           "type": "text",
           "settings": {
-            "heading": "Sample Heading",
-            "content": "<p>Agua premium en envase de cartón sostenible de 500 ml, inspirada en el legado de Cantinflas. Un producto ecológico, práctico y coleccionable, ideal para consumo diario, oficinas, eventos y regalo.</p><ul><li>Vida útil: 24 meses</li><li>Contenido neto: 500 ml</li><li>Caja:  12 botellas mezcladas de Cantinflas Premium y Edición Museo Cantinflas</li></ul>",
+            "heading": "",
+            "content": "{{ block.settings.page.content }}",
             "page": ""
           }
         },
@@ -257,8 +257,25 @@
         "show_navigation": true,
         "infinite_loop": true,
         "autoplay": false,
+        "autoplay_delay": 4.5,
+        "show_rotation_button": false,
+        "nav_icon": "chevron",
+        "nav_position": "below",
         "navigation_color": "#252525",
-        "navigation_background": "#f4ede1"
+        "navigation_background": "#f4ede1",
+        "nav_border_color": "",
+        "nav_hover_color": "",
+        "nav_hover_background": "",
+        "nav_size": 48,
+        "nav_size_mobile": 44,
+        "nav_icon_size": 20,
+        "nav_stroke": 2,
+        "nav_border_width": 0,
+        "nav_radius": 50,
+        "nav_shadow": false,
+        "nav_gap": 12,
+        "nav_space": 8,
+        "nav_side_offset": 16
       }
     },
     "packaging": {
@@ -526,7 +543,7 @@
         "piece4"
       ],
       "custom_css": [
-        "p{margin:15px 0px;}"
+        "p {margin: 15px 0px;}"
       ],
       "settings": {
         "xd_water_layout": "water-faq",
