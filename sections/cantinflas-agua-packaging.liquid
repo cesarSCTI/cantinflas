@@ -75,7 +75,7 @@
   <div class="ca-pack__picture">
     {% render 'cantinflas-agua-image', image: section.settings.image, artwork: artwork, alt: 'Envase de Agua Cantinflas', sizes: '(min-width: 800px) 50vw, 100vw' %}
     {% for block in section.blocks %}
-      <details class="ca-pack__marker" name="AguaMarker-{{ section.id }}" style="--ca-marker-x: {{ block.settings.x }}%; --ca-marker-y: {{ block.settings.y }}%;{% if section.settings.pulse_stagger %} --ca-pulse-delay: {{ forloop.index0 | times: 0.35 }}s;{% endif %}" {% if section.settings.first_open and forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
+      <details class="ca-pack__marker" name="AguaMarker-{{ section.id }}" data-ca-exclusive style="--ca-marker-x: {{ block.settings.x }}%; --ca-marker-y: {{ block.settings.y }}%;{% if section.settings.pulse_stagger %} --ca-pulse-delay: {{ forloop.index0 | times: 0.35 }}s;{% endif %}" {% if section.settings.first_open and forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
         <summary aria-label="{{ block.settings.title | escape }}"><span aria-hidden="true"></span></summary>
         <div class="ca-pack__popover">
           {{ block.settings.title | escape }}
@@ -93,6 +93,21 @@
     {% endif %}
   </div>
 </div>
+
+{% javascript %}
+  /* Solo un marcador abierto a la vez (respaldo para navegadores que no soportan details[name]) */
+  if (!window.__caMarkerExclusiveReady) {
+    window.__caMarkerExclusiveReady = true;
+    document.addEventListener('toggle', (event) => {
+      const opened = event.target;
+      if (!(opened instanceof HTMLDetailsElement) || !opened.open || !opened.hasAttribute('data-ca-exclusive')) return;
+      const group = opened.getAttribute('name');
+      document.querySelectorAll('details[data-ca-exclusive][open]').forEach((other) => {
+        if (other !== opened && other.getAttribute('name') === group) other.open = false;
+      });
+    }, true);
+  }
+{% endjavascript %}
 
 {% schema %}
 {
