@@ -35,14 +35,14 @@
           "type": "text",
           "settings": {
             "heading": "",
-            "content": "{{ block.settings.page.content }}",
+            "content": "{{ product.description }}",
             "page": ""
           }
         },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
-            "picker_type": "dropdown",
+            "picker_type": "button",
             "color_swatch_names": "",
             "variant_picture_swatch_names": "",
             "thumb_size": 60,
@@ -118,7 +118,8 @@
         ".wt-product__name {text-transform: none; line-height: 1.06;}",
         ".price .price-item {color: inherit;}",
         ".product-form__submit {border-radius: 999px;}",
-        "shopify-accelerated-checkout {--shopify-accelerated-checkout-button-border-radius: 999px; --shopify-accelerated-checkout-button-block-size: 48px;}"
+        "shopify-accelerated-checkout {--shopify-accelerated-checkout-button-border-radius: 999px; --shopify-accelerated-checkout-button-block-size: 48px;}",
+        ".wt-product__add-to-cart_form .shopify-payment-button__button--unbranded {background: #36845D !important; border-color: #36845D !important;}"
       ],
       "settings": {
         "xd_tequila_design": false,
