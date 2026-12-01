@@ -111,6 +111,7 @@
       "settings": {
         "logo_image": "shopify://shop_images/Group_2756.png",
         "video_hosted": "shopify://files/videos/Video 1.mp4",
+        "video_hosted_mobile": "shopify://files/videos/Video_1_1080x1920_recorte_v2.mp4",
         "additional_text": "",
         "button_style": "link",
         "button_label": "",
