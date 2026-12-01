@@ -31,6 +31,13 @@
     }
   {% endif %}
 
+  /* ===== Ilustración lateral en móvil ===== */
+  {% if section.settings.hide_decoration_mobile %}
+    @media (max-width: 749px) {
+      {{ s }} .ca-pack__decoration { display: none !important; }
+    }
+  {% endif %}
+
   /* ===== Pulso de los marcadores ===== */
   {% if section.settings.pulse_enable %}
     {{ s }} .ca-pack__marker {
@@ -205,6 +212,7 @@
       "id": "decoration",
       "label": "Ilustración lateral"
     },
+    {"type": "checkbox", "id": "hide_decoration_mobile", "label": "Ocultar ilustración lateral en móvil", "default": false},
     {
       "type": "color_background",
       "id": "gradient",
