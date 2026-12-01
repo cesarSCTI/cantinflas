@@ -590,7 +590,7 @@
       ],
       "settings": {
         "xd_water_layout": "water-process",
-        "xd_artwork": "lab",
+        "xd_artwork": "none",
         "xd_faq_background": "#c22921",
         "heading": "Un proceso en cuatro etapas.",
         "intro": "",
