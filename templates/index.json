@@ -16,6 +16,13 @@
         "heading": "Cantinflas",
         "subheading": "Tienda oficial",
         "video": "shopify://files/videos/Video 1.mp4",
+        "custom_image_size": false,
+        "image_width_desktop": 620,
+        "image_width_mobile": 300,
+        "image_left_desktop": 190,
+        "image_left_mobile": 20,
+        "image_bottom_desktop": -170,
+        "image_bottom_mobile": -60,
         "cover_asset": "",
         "cover_width": 1920,
         "cover_height": 1080,
@@ -30,7 +37,14 @@
         "heading_color": "",
         "subheading_color": "",
         "heading_size": 108,
-        "heading_mobile": 42
+        "heading_mobile": 42,
+        "custom_padding": false,
+        "pad_top_desktop": 80,
+        "pad_bottom_desktop": 80,
+        "pad_top_mobile": 40,
+        "pad_bottom_mobile": 40,
+        "min_height_desktop": 0,
+        "min_height_mobile": 0
       }
     },
     "featured": {
@@ -222,7 +236,7 @@
           "settings": {
             "title": "Promocionales",
             "collection": "frontpage",
-            "sample_titles": "Plumas\nVaso\nGorra\nTaza Peltre Azul Chato"
+            "sample_titles": ""
           }
         }
       },
@@ -239,7 +253,7 @@
       "settings": {
         "heading": "Los consentidos de la casa",
         "xd_intro": "<p>Lo que más se antoja de cada rincón del mundo Cantinflas.</p>",
-        "products_to_show": 8,
+        "products_to_show": 4,
         "enable_quick_add_button": true,
         "xd_heading_color": "#2b3d8f",
         "xd_heading_align": "center",
@@ -513,6 +527,11 @@
         "hotspot_full_width": false,
         "hotspot_overlay_copy": false,
         "hotspot_anatomy_image": false,
+        "xd_pulse_enable": true,
+        "xd_pulse_color": "#ffffff",
+        "xd_pulse_size": 14,
+        "xd_pulse_duration": 2000,
+        "xd_pulse_stagger": true,
         "show_focus": false,
         "collage_label_1": "Ir a Galería",
         "collage_link_1": "shopify://pages/mundo-cantinflas",
@@ -666,6 +685,11 @@
         "hotspot_full_width": false,
         "hotspot_overlay_copy": false,
         "hotspot_anatomy_image": false,
+        "xd_pulse_enable": true,
+        "xd_pulse_color": "#ffffff",
+        "xd_pulse_size": 14,
+        "xd_pulse_duration": 2000,
+        "xd_pulse_stagger": true,
         "show_focus": false,
         "collage_label_1": "",
         "collage_link_1": "",
