@@ -190,8 +190,6 @@
         assign k_image = p | append: 'image'
         assign k_title = p | append: 'title'
         assign k_badge = p | append: 'badge'
-        assign k_price_manual = p | append: 'price_manual'
-        assign k_compare_manual = p | append: 'compare_manual'
         assign k_badge_bg = p | append: 'badge_bg'
         assign k_badge_color = p | append: 'badge_color'
 
@@ -274,8 +272,6 @@
               {%- assign price_txt = price | money -%}
               {%- assign compare_txt = '' -%}
               {%- if compare != nil and compare > price -%}{%- assign compare_txt = compare | money -%}{%- endif -%}
-              {%- if s[k_price_manual] != blank -%}{%- assign price_txt = s[k_price_manual] | escape -%}{%- endif -%}
-              {%- if s[k_compare_manual] != blank -%}{%- assign compare_txt = s[k_compare_manual] | escape -%}{%- endif -%}
               <span class="cb-price">{{ price_txt }}</span>
               {%- if s.show_compare and compare_txt != blank -%}
                 <span class="cb-compare">{{ compare_txt }}</span>
