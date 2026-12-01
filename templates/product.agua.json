@@ -163,7 +163,9 @@
         "body_align": "left",
         "heading_size": 80,
         "body_size": 22,
-        "original": true,
+        "original": false,
+        "portrait": "shopify://shop_images/WhatsApp_Image_2026-04-20_at_09.30.42.png",
+        "bottle": "shopify://shop_images/magnific__use-img1-as-the-exact-reference-keep-the-compositi__2747.png",
         "highlight": "Una forma de llevar contigo un pedacito de su historia y convertir un producto cotidiano en algo especial.",
         "highlight_color": "#36845d",
         "highlight_align": "center"
