@@ -51,18 +51,6 @@
     },
     "grid": {
       "type": "main-collection-product-grid",
-      "blocks": {
-        "agua_catalog_image": {
-          "type": "catalog_image",
-          "settings": {
-            "product": "agua-cantinflas",
-            "reference_art": "agua"
-          }
-        }
-      },
-      "block_order": [
-        "agua_catalog_image"
-      ],
       "custom_css": [
         ".collection__counter:not(.collection__empty-collection) {display: none !important;}"
       ],
