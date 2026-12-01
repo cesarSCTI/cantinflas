@@ -208,7 +208,7 @@
         "bottle_x_desktop": -10,
         "bottle_y_desktop": -30,
         "portrait_x_mobile": 20,
-        "portrait_y_mobile": 0,
+        "portrait_y_mobile": -10,
         "bottle_x_mobile": 0,
         "bottle_y_mobile": 0,
         "background": "#252525",
