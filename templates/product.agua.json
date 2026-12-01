@@ -424,7 +424,7 @@
         "marker_color": "#252525",
         "tooltip_background": "#ffffff",
         "tooltip_color": "#252525",
-        "first_open": true
+        "first_open": false
       }
     },
     "composition": {
