@@ -187,7 +187,7 @@
                 assign marker_url = block.settings.link
                 assign marker_label = block.settings.label | default: 'Ver más'
               %}
-              <details name="Hotspots-{{ section.id }}" class="cantinflas-editorial__hotspot{% if block.settings.marker_y > 50 %} cantinflas-editorial__hotspot--above{% endif %}" {{ block.shopify_attributes }} style="
+              <details name="Hotspots-{{ section.id }}" data-ce-exclusive class="cantinflas-editorial__hotspot{% if block.settings.marker_y > 50 %} cantinflas-editorial__hotspot--above{% endif %}" {{ block.shopify_attributes }} style="
                 --ce-x: {{ block.settings.marker_x }}%;
                 --ce-y: {{ block.settings.marker_y }}%;
                 --ce-dot: {{ block.settings.marker_color | default: '#c22921' }};
@@ -583,6 +583,21 @@
     }
   }
 {% endstylesheet %}
+
+{% javascript %}
+  /* Solo un marcador abierto a la vez (respaldo para navegadores que no soportan details[name]) */
+  if (!window.__ceHotspotExclusiveReady) {
+    window.__ceHotspotExclusiveReady = true;
+    document.addEventListener('toggle', (event) => {
+      const opened = event.target;
+      if (!(opened instanceof HTMLDetailsElement) || !opened.open || !opened.hasAttribute('data-ce-exclusive')) return;
+      const group = opened.getAttribute('name');
+      document.querySelectorAll('details[data-ce-exclusive][open]').forEach((other) => {
+        if (other !== opened && other.getAttribute('name') === group) other.open = false;
+      });
+    }, true);
+  }
+{% endjavascript %}
 
 {% schema %}
 {
