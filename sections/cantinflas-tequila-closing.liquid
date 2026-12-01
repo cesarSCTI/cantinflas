@@ -7,7 +7,139 @@
     assign signature = 'signature'
   endif
   assign button_link = section.settings.button_link | default: '#tequila-comprar'
+  assign s = '#shopify-section-' | append: section.id | append: ' .ct-tequila-close'
+  assign shadow_alpha = section.settings.heading_shadow | divided_by: 100.0
 -%}
+
+{% style %}
+  /* ================= Acomodo · Móvil: textos arriba, botella al final ================= */
+  {{ s }} {
+    padding: 0 !important;
+    overflow: hidden;
+    background: {{ section.settings.background }};
+  }
+  {{ s }} .ct-tequila-close__inner {
+    display: flex !important;
+    flex-direction: column;
+    gap: {{ section.settings.gap_mobile }}px;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  {{ s }} .ct-tequila-close__content {
+    order: 1;
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box;
+    padding: {{ section.settings.pad_top_mobile }}px {{ section.settings.pad_x_mobile }}px 0 !important;
+  }
+  {{ s }} .ct-tequila-close__bottle {
+    order: 2;
+    position: static !important;
+    width: {{ section.settings.bottle_width_mobile }}% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+  {{ s }} .ct-tequila-close__bottle :is(img, picture, svg) {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  /* ================= Textos ================= */
+  {{ s }} .ct-tequila__copy,
+  {{ s }} .ct-tequila__copy :is(p, li, strong, em) {
+    {% if section.settings.body_font != blank %}font-family: {{ section.settings.body_font }} !important;{% endif %}
+    font-weight: {{ section.settings.body_weight }} !important;
+    font-size: {{ section.settings.body_size_mobile }}px !important;
+    line-height: 1.3 !important;
+    color: {{ section.settings.body_color }} !important;
+  }
+  {{ s }} .ct-tequila__copy { text-align: {{ section.settings.body_align }}; }
+  {{ s }} .ct-tequila__copy p { margin: 0; }
+  {{ s }} .ct-tequila__heading {
+    {% if section.settings.heading_font != blank %}font-family: {{ section.settings.heading_font }} !important;{% endif %}
+    margin-top: {{ section.settings.gap_copy_heading }}px !important;
+    white-space: pre-line;
+    {% if section.settings.heading_shadow > 0 %}text-shadow: 0 .06em .22em rgb(0 0 0 / {{ shadow_alpha }});{% endif %}
+  }
+  {{ s }} .ct-tequila-close__action { margin-top: {{ section.settings.gap_heading_button }}px !important; }
+  {{ s }} .ct-tequila-close__signature {
+    margin-top: {{ section.settings.gap_button_signature }}px !important;
+    display: flex;
+    justify-content: {% case section.settings.button_align %}{% when 'left' %}flex-start{% when 'center' %}center{% else %}flex-end{% endcase %};
+  }
+  {{ s }} .ct-tequila-close__signature :is(img, svg) {
+    width: {{ section.settings.signature_width }}px !important;
+    max-width: 100%;
+    height: auto !important;
+  }
+
+  /* ================= Aviso legal ================= */
+  {{ s }} .ct-tequila-close__legal {
+    margin-top: {{ section.settings.gap_signature_legal }}px !important;
+    font-size: {{ section.settings.legal_size }}px !important;
+    line-height: 1.4;
+    color: {{ section.settings.legal_color }};
+    text-align: {{ section.settings.legal_align }};
+  }
+  {{ s }} .ct-tequila-close__legal p { margin: 0; color: inherit; font-size: inherit; }
+  {{ s }} .ct-tequila-close__legal p + p { margin-top: .5em; }
+
+  /* ================= Escritorio ================= */
+  @media (min-width: 750px) {
+    {{ s }} .ct-tequila-close__inner {
+      display: grid !important;
+      grid-template-columns: minmax(0, {{ section.settings.bottle_width_desktop }}fr) minmax(0, {{ 100 | minus: section.settings.bottle_width_desktop }}fr);
+      align-items: stretch;
+      gap: 0;
+      {% if section.settings.min_height_desktop > 0 %}min-height: {{ section.settings.min_height_desktop }}px;{% endif %}
+    }
+    {{ s }} .ct-tequila-close__bottle {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: end;
+      width: 100% !important;
+      padding-top: {{ section.settings.bottle_top_desktop }}px !important;
+      padding-left: {{ section.settings.bottle_left_desktop }}px !important;
+      box-sizing: border-box;
+    }
+    {{ s }} .ct-tequila-close__content {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: center;
+      justify-self: end;
+      max-width: {{ section.settings.content_max_width }}px !important;
+      padding: {{ section.settings.padding_top }}px {{ section.settings.pad_right_desktop }}px {{ section.settings.padding_bottom }}px 0 !important;
+    }
+    {{ s }} .ct-tequila__copy,
+    {{ s }} .ct-tequila__copy :is(p, li, strong, em) {
+      font-size: {{ section.settings.body_size }}px !important;
+    }
+    {% if section.settings.legal_layout == 'row' %}
+      {{ s }} .ct-tequila-close__legal {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: {% case section.settings.legal_align %}{% when 'left' %}flex-start{% when 'center' %}center{% else %}flex-end{% endcase %};
+        column-gap: {{ section.settings.legal_gap }}px;
+        row-gap: .4em;
+      }
+      {{ s }} .ct-tequila-close__legal p + p { margin-top: 0; }
+    {% endif %}
+  }
+  {% if section.settings.legal_layout == 'row' %}
+    /* En pantallas grandes el aviso no se corta y puede extenderse un poco más allá del bloque de texto */
+    @media (min-width: 1100px) {
+      {{ s }} .ct-tequila-close__legal { flex-wrap: nowrap; }
+      {{ s }} .ct-tequila-close__legal p { flex: none; white-space: nowrap; }
+    }
+  {% endif %}
+{% endstyle %}
 
 <div class="ct-tequila ct-tequila-close" style="
       --ct-bg: {{ section.settings.background }};
@@ -150,13 +282,18 @@
     {
       "type": "range",
       "id": "body_size",
-      "label": "Tamaño del texto",
+      "label": "Tamaño del texto · Escritorio",
       "min": 12,
       "max": 35,
       "step": 1,
       "unit": "px",
       "default": 28
     },
+    {"type": "range", "id": "body_size_mobile", "label": "Tamaño del texto · Móvil", "min": 12, "max": 28, "step": 1, "unit": "px", "default": 18},
+    {"type": "text", "id": "body_font", "label": "Familia tipográfica del texto", "default": "\"baga\", sans-serif", "info": "Vacío = la del tema."},
+    {"type": "select", "id": "body_weight", "label": "Grosor del texto", "default": "700", "options": [{"value": "400", "label": "400 · Regular"}, {"value": "500", "label": "500 · Medium"}, {"value": "600", "label": "600 · Semibold"}, {"value": "700", "label": "700 · Bold"}, {"value": "800", "label": "800 · Extra bold"}]},
+    {"type": "text", "id": "heading_font", "label": "Familia tipográfica del título", "default": "\"baga\", sans-serif", "info": "Vacío = la del tema."},
+    {"type": "range", "id": "heading_shadow", "label": "Sombra del título", "info": "0 = sin sombra.", "min": 0, "max": 60, "step": 5, "unit": "%", "default": 25},
     {
       "type": "image_picker",
       "id": "bottle",
@@ -256,7 +393,7 @@
     {
       "type": "range",
       "id": "padding_top",
-      "label": "Espacio superior",
+      "label": "Padding superior de los textos · Escritorio",
       "min": 0,
       "max": 100,
       "step": 1,
@@ -266,13 +403,39 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "Espacio inferior",
+      "label": "Padding inferior de los textos · Escritorio",
       "min": 0,
       "max": 100,
       "step": 1,
       "unit": "px",
       "default": 90
-    }
+    },
+
+    {"type": "header", "content": "Acomodo en escritorio"},
+    {"type": "range", "id": "bottle_width_desktop", "label": "Ancho de la columna de la botella", "min": 30, "max": 70, "step": 1, "unit": "%", "default": 47},
+    {"type": "range", "id": "bottle_top_desktop", "label": "Espacio arriba de la botella", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 40},
+    {"type": "range", "id": "bottle_left_desktop", "label": "Espacio a la izquierda de la botella", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 40},
+    {"type": "range", "id": "content_max_width", "label": "Ancho máximo de los textos", "min": 400, "max": 1200, "step": 20, "unit": "px", "default": 760},
+    {"type": "range", "id": "pad_right_desktop", "label": "Padding derecho de los textos", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 100},
+    {"type": "range", "id": "min_height_desktop", "label": "Alto mínimo de la sección", "info": "0 = automático.", "min": 0, "max": 1200, "step": 20, "unit": "px", "default": 0},
+
+    {"type": "header", "content": "Acomodo en móvil", "info": "En móvil van primero los textos y al final la botella."},
+    {"type": "range", "id": "pad_top_mobile", "label": "Padding superior", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 48},
+    {"type": "range", "id": "pad_x_mobile", "label": "Padding lateral", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 22},
+    {"type": "range", "id": "gap_mobile", "label": "Espacio entre textos y botella", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 32},
+    {"type": "range", "id": "bottle_width_mobile", "label": "Ancho de la botella", "min": 40, "max": 100, "step": 1, "unit": "%", "default": 100},
+
+    {"type": "header", "content": "Espacios entre elementos"},
+    {"type": "range", "id": "gap_copy_heading", "label": "Entre texto y título", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 40},
+    {"type": "range", "id": "gap_heading_button", "label": "Entre título y botón", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64},
+    {"type": "range", "id": "gap_button_signature", "label": "Entre botón y firma", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 88},
+    {"type": "range", "id": "signature_width", "label": "Ancho de la firma", "min": 80, "max": 400, "step": 5, "unit": "px", "default": 230},
+    {"type": "range", "id": "gap_signature_legal", "label": "Entre firma y aviso", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 36},
+
+    {"type": "header", "content": "Aviso legal"},
+    {"type": "select", "id": "legal_layout", "label": "Acomodo en escritorio", "default": "row", "options": [{"value": "row", "label": "En una fila"}, {"value": "stack", "label": "Uno debajo de otro"}], "info": "Cada párrafo del aviso es un elemento."},
+    {"type": "range", "id": "legal_size", "label": "Tamaño del aviso", "min": 9, "max": 20, "step": 1, "unit": "px", "default": 13},
+    {"type": "range", "id": "legal_gap", "label": "Separación entre elementos (en fila)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80}
   ],
   "presets": [
     {
