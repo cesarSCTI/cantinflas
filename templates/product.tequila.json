@@ -537,6 +537,9 @@
         "paloma",
         "diablo"
       ],
+      "custom_css": [
+        "@media screen and (max-width: 769px) {h3 {font-size: 20px !important; }}"
+      ],
       "settings": {
         "heading": "A tu manera, para cada ocasión",
         "heading_color": "#ffffff",
