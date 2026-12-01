@@ -931,6 +931,8 @@
               {% render block %}
             {%- when 'custom_liquid' -%}
               {{ block.settings.custom_liquid }}
+            {%- when 'cantinflas_bundles' -%}
+              {% render 'cantinflas-bundles', block: block, product: product %}
             {%- when 'xd_tequila_bundles' -%}
               <div class="ct-tequila-bundles" {{ block.shopify_attributes }}>
                 <h2>{{ block.settings.heading | escape }}</h2>
@@ -3497,6 +3499,997 @@
       "name": "t:sections.main-product.blocks.pickup-availability.name",
       "settings": [],
       "limit": 1
+    },
+    {
+      "type": "cantinflas_bundles",
+      "name": "Paquetes Cantinflas",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Cada paquete agrega al carrito sin salir de la página. El botón de compra normal sigue funcionando aparte."
+        },
+        {
+          "type": "select",
+          "id": "add_method",
+          "label": "Al agregar al carrito",
+          "default": "theme",
+          "options": [
+            {
+              "value": "theme",
+              "label": "Igual que el botón del tema"
+            },
+            {
+              "value": "cart",
+              "label": "Ir a la página del carrito"
+            }
+          ],
+          "info": "\"Igual que el botón del tema\" usa el mismo carrito/aviso que el botón Agregar al carrito principal."
+        },
+        {
+          "type": "header",
+          "content": "Título"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Título",
+          "default": "Llévate el paquete"
+        },
+        {
+          "type": "text",
+          "id": "heading_font",
+          "label": "Tipografía del título",
+          "info": "Opcional. Ej.: Montserrat, sans-serif"
+        },
+        {
+          "type": "range",
+          "id": "heading_size_d",
+          "label": "Tamaño título (escritorio)",
+          "min": 14,
+          "max": 56,
+          "step": 1,
+          "default": 30,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "heading_size_m",
+          "label": "Tamaño título (móvil)",
+          "min": 14,
+          "max": 44,
+          "step": 1,
+          "default": 24,
+          "unit": "px"
+        },
+        {
+          "type": "select",
+          "id": "heading_weight",
+          "label": "Grosor del título",
+          "default": "700",
+          "options": [
+            {
+              "value": "400",
+              "label": "Normal"
+            },
+            {
+              "value": "500",
+              "label": "Medio"
+            },
+            {
+              "value": "600",
+              "label": "Seminegrita"
+            },
+            {
+              "value": "700",
+              "label": "Negrita"
+            },
+            {
+              "value": "800",
+              "label": "Extra negrita"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "heading_align",
+          "label": "Alineación del título",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Izquierda"
+            },
+            {
+              "value": "center",
+              "label": "Centro"
+            },
+            {
+              "value": "right",
+              "label": "Derecha"
+            }
+          ]
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Color del título",
+          "default": "#222222"
+        },
+        {
+          "type": "range",
+          "id": "heading_gap",
+          "label": "Espacio bajo el título",
+          "min": 0,
+          "max": 60,
+          "step": 2,
+          "default": 24,
+          "unit": "px"
+        },
+        {
+          "type": "header",
+          "content": "Paquete 1"
+        },
+        {
+          "type": "checkbox",
+          "id": "pack1_enabled",
+          "label": "Mostrar este paquete",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "pack1_mode",
+          "label": "¿Qué agrega al carrito?",
+          "default": "product",
+          "visible_if": "{{ block.settings.pack1_enabled }}",
+          "options": [
+            {
+              "value": "product",
+              "label": "Un producto de paquete"
+            },
+            {
+              "value": "quantity",
+              "label": "Cantidad de este producto"
+            }
+          ]
+        },
+        {
+          "type": "product",
+          "id": "pack1_product",
+          "label": "Producto del paquete",
+          "info": "Ej.: el producto \"Tripack\". Usa su precio y precio de comparación de Shopify.",
+          "visible_if": "{{ block.settings.pack1_enabled and block.settings.pack1_mode == 'product' }}"
+        },
+        {
+          "type": "range",
+          "id": "pack1_qty",
+          "label": "Piezas a agregar",
+          "min": 2,
+          "max": 24,
+          "step": 1,
+          "default": 2,
+          "visible_if": "{{ block.settings.pack1_enabled and block.settings.pack1_mode == 'quantity' }}"
+        },
+        {
+          "type": "range",
+          "id": "pack1_discount",
+          "label": "Descuento mostrado",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "default": 0,
+          "unit": "%",
+          "visible_if": "{{ block.settings.pack1_enabled and block.settings.pack1_mode == 'quantity' }}",
+          "info": "Solo cambia el precio que se muestra. Para que se cobre, crea en Shopify un descuento automático igual."
+        },
+        {
+          "type": "image_picker",
+          "id": "pack1_image",
+          "label": "Imagen",
+          "info": "Vacío = imagen del producto.",
+          "visible_if": "{{ block.settings.pack1_enabled }}"
+        },
+        {
+          "type": "text",
+          "id": "pack1_title",
+          "label": "Nombre",
+          "default": "Dupacks",
+          "info": "Vacío = nombre del producto.",
+          "visible_if": "{{ block.settings.pack1_enabled }}"
+        },
+        {
+          "type": "text",
+          "id": "pack1_badge",
+          "label": "Etiqueta",
+          "info": "Ej.: MÁS COMPRADO. Vacío = sin etiqueta.",
+          "visible_if": "{{ block.settings.pack1_enabled }}",
+          "default": "Más comprado"
+        },
+        {
+          "type": "color",
+          "id": "pack1_badge_bg",
+          "label": "Fondo de etiqueta",
+          "default": "#6aa84f",
+          "visible_if": "{{ block.settings.pack1_enabled }}"
+        },
+        {
+          "type": "color",
+          "id": "pack1_badge_color",
+          "label": "Texto de etiqueta",
+          "default": "#ffffff",
+          "visible_if": "{{ block.settings.pack1_enabled }}"
+        },
+        {
+          "type": "header",
+          "content": "Paquete 2"
+        },
+        {
+          "type": "checkbox",
+          "id": "pack2_enabled",
+          "label": "Mostrar este paquete",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "pack2_mode",
+          "label": "¿Qué agrega al carrito?",
+          "default": "product",
+          "visible_if": "{{ block.settings.pack2_enabled }}",
+          "options": [
+            {
+              "value": "product",
+              "label": "Un producto de paquete"
+            },
+            {
+              "value": "quantity",
+              "label": "Cantidad de este producto"
+            }
+          ]
+        },
+        {
+          "type": "product",
+          "id": "pack2_product",
+          "label": "Producto del paquete",
+          "info": "Ej.: el producto \"Tripack\". Usa su precio y precio de comparación de Shopify.",
+          "visible_if": "{{ block.settings.pack2_enabled and block.settings.pack2_mode == 'product' }}"
+        },
+        {
+          "type": "range",
+          "id": "pack2_qty",
+          "label": "Piezas a agregar",
+          "min": 2,
+          "max": 24,
+          "step": 1,
+          "default": 2,
+          "visible_if": "{{ block.settings.pack2_enabled and block.settings.pack2_mode == 'quantity' }}"
+        },
+        {
+          "type": "range",
+          "id": "pack2_discount",
+          "label": "Descuento mostrado",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "default": 0,
+          "unit": "%",
+          "visible_if": "{{ block.settings.pack2_enabled and block.settings.pack2_mode == 'quantity' }}",
+          "info": "Solo cambia el precio que se muestra. Para que se cobre, crea en Shopify un descuento automático igual."
+        },
+        {
+          "type": "image_picker",
+          "id": "pack2_image",
+          "label": "Imagen",
+          "info": "Vacío = imagen del producto.",
+          "visible_if": "{{ block.settings.pack2_enabled }}"
+        },
+        {
+          "type": "text",
+          "id": "pack2_title",
+          "label": "Nombre",
+          "default": "Tripacks",
+          "info": "Vacío = nombre del producto.",
+          "visible_if": "{{ block.settings.pack2_enabled }}"
+        },
+        {
+          "type": "text",
+          "id": "pack2_badge",
+          "label": "Etiqueta",
+          "info": "Ej.: MÁS COMPRADO. Vacío = sin etiqueta.",
+          "visible_if": "{{ block.settings.pack2_enabled }}"
+        },
+        {
+          "type": "color",
+          "id": "pack2_badge_bg",
+          "label": "Fondo de etiqueta",
+          "default": "#6aa84f",
+          "visible_if": "{{ block.settings.pack2_enabled }}"
+        },
+        {
+          "type": "color",
+          "id": "pack2_badge_color",
+          "label": "Texto de etiqueta",
+          "default": "#ffffff",
+          "visible_if": "{{ block.settings.pack2_enabled }}"
+        },
+        {
+          "type": "header",
+          "content": "Paquete 3"
+        },
+        {
+          "type": "checkbox",
+          "id": "pack3_enabled",
+          "label": "Mostrar este paquete",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "pack3_mode",
+          "label": "¿Qué agrega al carrito?",
+          "default": "product",
+          "visible_if": "{{ block.settings.pack3_enabled }}",
+          "options": [
+            {
+              "value": "product",
+              "label": "Un producto de paquete"
+            },
+            {
+              "value": "quantity",
+              "label": "Cantidad de este producto"
+            }
+          ]
+        },
+        {
+          "type": "product",
+          "id": "pack3_product",
+          "label": "Producto del paquete",
+          "info": "Ej.: el producto \"Tripack\". Usa su precio y precio de comparación de Shopify.",
+          "visible_if": "{{ block.settings.pack3_enabled and block.settings.pack3_mode == 'product' }}"
+        },
+        {
+          "type": "range",
+          "id": "pack3_qty",
+          "label": "Piezas a agregar",
+          "min": 2,
+          "max": 24,
+          "step": 1,
+          "default": 2,
+          "visible_if": "{{ block.settings.pack3_enabled and block.settings.pack3_mode == 'quantity' }}"
+        },
+        {
+          "type": "range",
+          "id": "pack3_discount",
+          "label": "Descuento mostrado",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "default": 0,
+          "unit": "%",
+          "visible_if": "{{ block.settings.pack3_enabled and block.settings.pack3_mode == 'quantity' }}",
+          "info": "Solo cambia el precio que se muestra. Para que se cobre, crea en Shopify un descuento automático igual."
+        },
+        {
+          "type": "image_picker",
+          "id": "pack3_image",
+          "label": "Imagen",
+          "info": "Vacío = imagen del producto.",
+          "visible_if": "{{ block.settings.pack3_enabled }}"
+        },
+        {
+          "type": "text",
+          "id": "pack3_title",
+          "label": "Nombre",
+          "default": "Caja de 6 botellas",
+          "info": "Vacío = nombre del producto.",
+          "visible_if": "{{ block.settings.pack3_enabled }}"
+        },
+        {
+          "type": "text",
+          "id": "pack3_badge",
+          "label": "Etiqueta",
+          "info": "Ej.: MÁS COMPRADO. Vacío = sin etiqueta.",
+          "visible_if": "{{ block.settings.pack3_enabled }}",
+          "default": "Ahorra más"
+        },
+        {
+          "type": "color",
+          "id": "pack3_badge_bg",
+          "label": "Fondo de etiqueta",
+          "default": "#4a7ff0",
+          "visible_if": "{{ block.settings.pack3_enabled }}"
+        },
+        {
+          "type": "color",
+          "id": "pack3_badge_color",
+          "label": "Texto de etiqueta",
+          "default": "#ffffff",
+          "visible_if": "{{ block.settings.pack3_enabled }}"
+        },
+        {
+          "type": "header",
+          "content": "Paquete 4"
+        },
+        {
+          "type": "checkbox",
+          "id": "pack4_enabled",
+          "label": "Mostrar este paquete",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "pack4_mode",
+          "label": "¿Qué agrega al carrito?",
+          "default": "product",
+          "visible_if": "{{ block.settings.pack4_enabled }}",
+          "options": [
+            {
+              "value": "product",
+              "label": "Un producto de paquete"
+            },
+            {
+              "value": "quantity",
+              "label": "Cantidad de este producto"
+            }
+          ]
+        },
+        {
+          "type": "product",
+          "id": "pack4_product",
+          "label": "Producto del paquete",
+          "info": "Ej.: el producto \"Tripack\". Usa su precio y precio de comparación de Shopify.",
+          "visible_if": "{{ block.settings.pack4_enabled and block.settings.pack4_mode == 'product' }}"
+        },
+        {
+          "type": "range",
+          "id": "pack4_qty",
+          "label": "Piezas a agregar",
+          "min": 2,
+          "max": 24,
+          "step": 1,
+          "default": 2,
+          "visible_if": "{{ block.settings.pack4_enabled and block.settings.pack4_mode == 'quantity' }}"
+        },
+        {
+          "type": "range",
+          "id": "pack4_discount",
+          "label": "Descuento mostrado",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "default": 0,
+          "unit": "%",
+          "visible_if": "{{ block.settings.pack4_enabled and block.settings.pack4_mode == 'quantity' }}",
+          "info": "Solo cambia el precio que se muestra. Para que se cobre, crea en Shopify un descuento automático igual."
+        },
+        {
+          "type": "image_picker",
+          "id": "pack4_image",
+          "label": "Imagen",
+          "info": "Vacío = imagen del producto.",
+          "visible_if": "{{ block.settings.pack4_enabled }}"
+        },
+        {
+          "type": "text",
+          "id": "pack4_title",
+          "label": "Nombre",
+          "info": "Vacío = nombre del producto.",
+          "visible_if": "{{ block.settings.pack4_enabled }}"
+        },
+        {
+          "type": "text",
+          "id": "pack4_badge",
+          "label": "Etiqueta",
+          "info": "Ej.: MÁS COMPRADO. Vacío = sin etiqueta.",
+          "visible_if": "{{ block.settings.pack4_enabled }}"
+        },
+        {
+          "type": "color",
+          "id": "pack4_badge_bg",
+          "label": "Fondo de etiqueta",
+          "default": "#6aa84f",
+          "visible_if": "{{ block.settings.pack4_enabled }}"
+        },
+        {
+          "type": "color",
+          "id": "pack4_badge_color",
+          "label": "Texto de etiqueta",
+          "default": "#ffffff",
+          "visible_if": "{{ block.settings.pack4_enabled }}"
+        },
+        {
+          "type": "header",
+          "content": "Tarjetas"
+        },
+        {
+          "type": "color",
+          "id": "card_bg",
+          "label": "Fondo de tarjeta",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "card_border_color",
+          "label": "Color del borde",
+          "default": "#f0f0f0"
+        },
+        {
+          "type": "range",
+          "id": "card_border_width",
+          "label": "Grosor del borde",
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "default": 3,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "card_radius",
+          "label": "Redondeo de tarjeta",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "checkbox",
+          "id": "card_shadow",
+          "label": "Sombra suave",
+          "default": false
+        },
+        {
+          "type": "range",
+          "id": "card_pad_d",
+          "label": "Relleno (escritorio)",
+          "min": 8,
+          "max": 60,
+          "step": 2,
+          "default": 24,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "card_pad_m",
+          "label": "Relleno (móvil)",
+          "min": 8,
+          "max": 40,
+          "step": 2,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "cards_gap_d",
+          "label": "Separación (escritorio)",
+          "min": 0,
+          "max": 60,
+          "step": 2,
+          "default": 20,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "cards_gap_m",
+          "label": "Separación (móvil)",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "default": 14,
+          "unit": "px"
+        },
+        {
+          "type": "header",
+          "content": "Imagen"
+        },
+        {
+          "type": "paragraph",
+          "content": "La imagen nunca se recorta: se ajusta completa al ancho que elijas."
+        },
+        {
+          "type": "range",
+          "id": "img_w_d",
+          "label": "Ancho imagen (escritorio)",
+          "min": 40,
+          "max": 240,
+          "step": 4,
+          "default": 100,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "img_w_m",
+          "label": "Ancho imagen (móvil)",
+          "min": 40,
+          "max": 160,
+          "step": 4,
+          "default": 72,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "img_gap_d",
+          "label": "Espacio imagen-texto (esc.)",
+          "min": 8,
+          "max": 100,
+          "step": 4,
+          "default": 32,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "img_gap_m",
+          "label": "Espacio imagen-texto (móvil)",
+          "min": 4,
+          "max": 40,
+          "step": 2,
+          "default": 14,
+          "unit": "px"
+        },
+        {
+          "type": "header",
+          "content": "Nombre del paquete"
+        },
+        {
+          "type": "text",
+          "id": "title_font",
+          "label": "Tipografía del nombre",
+          "info": "Opcional. Ej.: baga, serif"
+        },
+        {
+          "type": "range",
+          "id": "title_size_d",
+          "label": "Tamaño (escritorio)",
+          "min": 14,
+          "max": 56,
+          "step": 1,
+          "default": 32,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "title_size_m",
+          "label": "Tamaño (móvil)",
+          "min": 14,
+          "max": 40,
+          "step": 1,
+          "default": 22,
+          "unit": "px"
+        },
+        {
+          "type": "select",
+          "id": "title_weight",
+          "label": "Grosor",
+          "default": "700",
+          "options": [
+            {
+              "value": "400",
+              "label": "Normal"
+            },
+            {
+              "value": "500",
+              "label": "Medio"
+            },
+            {
+              "value": "600",
+              "label": "Seminegrita"
+            },
+            {
+              "value": "700",
+              "label": "Negrita"
+            },
+            {
+              "value": "800",
+              "label": "Extra negrita"
+            }
+          ]
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Color",
+          "default": "#222222"
+        },
+        {
+          "type": "header",
+          "content": "Precio"
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_prices",
+          "label": "Ocultar precios",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_compare",
+          "label": "Mostrar precio tachado",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "price_font",
+          "label": "Tipografía del precio",
+          "info": "Opcional"
+        },
+        {
+          "type": "range",
+          "id": "price_size_d",
+          "label": "Precio (escritorio)",
+          "min": 12,
+          "max": 36,
+          "step": 1,
+          "default": 20,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "price_size_m",
+          "label": "Precio (móvil)",
+          "min": 12,
+          "max": 28,
+          "step": 1,
+          "default": 17,
+          "unit": "px"
+        },
+        {
+          "type": "color",
+          "id": "price_color",
+          "label": "Color del precio",
+          "default": "#2b3a8c"
+        },
+        {
+          "type": "range",
+          "id": "compare_size_d",
+          "label": "Tachado (escritorio)",
+          "min": 10,
+          "max": 32,
+          "step": 1,
+          "default": 20,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "compare_size_m",
+          "label": "Tachado (móvil)",
+          "min": 10,
+          "max": 24,
+          "step": 1,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "color",
+          "id": "compare_color",
+          "label": "Color del tachado",
+          "default": "#b5b5b5"
+        },
+        {
+          "type": "header",
+          "content": "Etiqueta"
+        },
+        {
+          "type": "text",
+          "id": "badge_font",
+          "label": "Tipografía de etiqueta",
+          "info": "Opcional"
+        },
+        {
+          "type": "range",
+          "id": "badge_size",
+          "label": "Tamaño de letra",
+          "min": 8,
+          "max": 20,
+          "step": 1,
+          "default": 13,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "badge_pad_x",
+          "label": "Relleno lateral",
+          "min": 4,
+          "max": 30,
+          "step": 1,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "badge_radius",
+          "label": "Redondeo",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 4,
+          "unit": "px"
+        },
+        {
+          "type": "checkbox",
+          "id": "badge_uppercase",
+          "label": "Mayúsculas",
+          "default": true
+        },
+        {
+          "type": "header",
+          "content": "Botón"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Texto del botón",
+          "default": "Agregar al carrito"
+        },
+        {
+          "type": "text",
+          "id": "soldout_text",
+          "label": "Texto si está agotado",
+          "default": "Agotado"
+        },
+        {
+          "type": "text",
+          "id": "btn_font",
+          "label": "Tipografía del botón",
+          "info": "Opcional"
+        },
+        {
+          "type": "range",
+          "id": "btn_font_size_d",
+          "label": "Texto (escritorio)",
+          "min": 12,
+          "max": 24,
+          "step": 1,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "btn_font_size_m",
+          "label": "Texto (móvil)",
+          "min": 12,
+          "max": 20,
+          "step": 1,
+          "default": 15,
+          "unit": "px"
+        },
+        {
+          "type": "select",
+          "id": "btn_weight",
+          "label": "Grosor del texto",
+          "default": "700",
+          "options": [
+            {
+              "value": "400",
+              "label": "Normal"
+            },
+            {
+              "value": "500",
+              "label": "Medio"
+            },
+            {
+              "value": "600",
+              "label": "Seminegrita"
+            },
+            {
+              "value": "700",
+              "label": "Negrita"
+            }
+          ]
+        },
+        {
+          "type": "color",
+          "id": "btn_bg",
+          "label": "Fondo",
+          "default": "#b0362a"
+        },
+        {
+          "type": "color",
+          "id": "btn_color",
+          "label": "Color del texto",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "btn_hover_bg",
+          "label": "Fondo al pasar el mouse",
+          "default": "#8f2a20"
+        },
+        {
+          "type": "color",
+          "id": "btn_hover_color",
+          "label": "Texto al pasar el mouse",
+          "default": "#ffffff"
+        },
+        {
+          "type": "range",
+          "id": "btn_radius",
+          "label": "Redondeo",
+          "min": 0,
+          "max": 60,
+          "step": 2,
+          "default": 40,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "btn_pad_y",
+          "label": "Relleno vertical",
+          "min": 4,
+          "max": 30,
+          "step": 1,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "btn_pad_x",
+          "label": "Relleno horizontal",
+          "min": 8,
+          "max": 80,
+          "step": 2,
+          "default": 36,
+          "unit": "px"
+        },
+        {
+          "type": "select",
+          "id": "btn_mobile",
+          "label": "Botón en móvil",
+          "default": "below",
+          "options": [
+            {
+              "value": "below",
+              "label": "Debajo, a todo lo ancho"
+            },
+            {
+              "value": "side",
+              "label": "A un lado"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Espaciado del bloque"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "label": "Arriba (escritorio)",
+          "min": 0,
+          "max": 80,
+          "step": 2,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "label": "Abajo (escritorio)",
+          "min": 0,
+          "max": 80,
+          "step": 2,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "margin_top_m",
+          "label": "Arriba (móvil)",
+          "min": 0,
+          "max": 80,
+          "step": 2,
+          "default": 12,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_m",
+          "label": "Abajo (móvil)",
+          "min": 0,
+          "max": 80,
+          "step": 2,
+          "default": 12,
+          "unit": "px"
+        }
+      ]
     },
     {
       "type": "xd_tequila_bundles",
