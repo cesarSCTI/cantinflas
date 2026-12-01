@@ -85,7 +85,7 @@
             "xd_shop_shipping": false,
             "xd_product_specs": false,
             "heading": "Especificaciones",
-            "content": "<ul><li>Vida útil: 24 meses</li><li>Contenido neto: 500 ml</li><li>Caja:  12 botellas mezcladas de Cantinflas Premium y Edición Museo Cantinflas</li></ul>",
+            "content": "<ul><li><strong>Contenido Neto: </strong>500 ml</li><li><strong>Tipo de agua: </strong>Agua osmotizada con minerales esenciales.&nbsp;</li><li><strong>Categoría: </strong>Bebida refrescante.</li><li><strong>Presentación: </strong>Envase de cartón Tetra Prisma Aseptic.</li><li><strong>Origen: </strong>España.</li><li><strong>Vida útil: </strong>24 meses.</li></ul>",
             "metafield_variables": "",
             "page": "",
             "icon": "agave"
@@ -119,7 +119,7 @@
         ".price .price-item {color: inherit;}",
         ".product-form__submit {border-radius: 999px;}",
         "shopify-accelerated-checkout {--shopify-accelerated-checkout-button-border-radius: 999px; --shopify-accelerated-checkout-button-block-size: 48px;}",
-        ".wt-product__add-to-cart_form .shopify-payment-button__button--unbranded {background: #36845D !important; border-color: #36845D !important;}"
+        ".wt-product__add-to-cart_form .shopify-payment-button__button--unbranded {background: #36845d !important; border-color: #36845d !important;}"
       ],
       "settings": {
         "xd_tequila_design": false,
