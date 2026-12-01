@@ -614,7 +614,7 @@
           "type": "cocktail",
           "settings": {
             "title": "MARGARITA",
-            "image": "shopify://shop_images/img-receta-margarita.png",
+            "image": "shopify://shop_images/img-receta-margarita_794a9cdc-1414-4088-b6b3-e15c53cb12eb.png",
             "reference": "margarita",
             "image_x": 50,
             "image_y": 50,
@@ -632,7 +632,7 @@
           "type": "cocktail",
           "settings": {
             "title": "PALOMA",
-            "image": "shopify://shop_images/img-receta-paloma.png",
+            "image": "shopify://shop_images/img-receta-paloma_56c0b5e3-31cd-4382-9623-34b8611fdcd3.png",
             "reference": "paloma",
             "image_x": 50,
             "image_y": 50,
@@ -650,7 +650,7 @@
           "type": "cocktail",
           "settings": {
             "title": "MEXICAN EL DIABLO",
-            "image": "shopify://shop_images/img-receta-mexican_el_diablo.png",
+            "image": "shopify://shop_images/img-receta-diablo.png",
             "reference": "diablo",
             "image_x": 50,
             "image_y": 50,
