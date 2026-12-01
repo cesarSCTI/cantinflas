@@ -185,7 +185,7 @@
     "intro": {
       "type": "cantinflas-agua-intro",
       "custom_css": [
-        ".ca-intro__highlight {font-family: var(--font-headline) !important; font-size: clamp(20px,1.65vw,20px) !important;}"
+        ".ca-intro__highlight {font-family: var(--font-headline) !important; font-size: clamp(20px, 1.65vw, 20px) !important;}"
       ],
       "settings": {
         "heading": "¡Mucho más que agua!",
@@ -200,6 +200,20 @@
         "original": false,
         "portrait": "shopify://shop_images/WhatsApp_Image_2026-04-20_at_09.30.42.png",
         "bottle": "shopify://shop_images/magnific__use-img1-as-the-exact-reference-keep-the-compositi__2747.png",
+        "no_crop": true,
+        "custom_art": true,
+        "portrait_width_desktop": 360,
+        "portrait_width_mobile": 170,
+        "bottle_width_desktop": 480,
+        "bottle_width_mobile": 220,
+        "portrait_x_desktop": 0,
+        "portrait_y_desktop": 0,
+        "bottle_x_desktop": 0,
+        "bottle_y_desktop": 0,
+        "portrait_x_mobile": 0,
+        "portrait_y_mobile": 0,
+        "bottle_x_mobile": 0,
+        "bottle_y_mobile": 0,
         "highlight": "Una forma de llevar contigo un pedacito de su historia y convertir un producto cotidiano en algo especial.",
         "highlight_color": "#36845d",
         "highlight_align": "center"

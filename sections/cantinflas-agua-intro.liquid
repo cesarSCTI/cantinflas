@@ -28,6 +28,18 @@
     }
   {% endif %}
 
+  /* ===== Rotación ===== */
+  {% if section.settings.custom_rotation %}
+    {{ s }} :is(.ca-intro__portrait, .ca-intro__bottle),
+    {{ s }} :is(.ca-intro__portrait, .ca-intro__bottle) > *,
+    {{ s }} :is(.ca-intro__portrait, .ca-intro__bottle) :is(img, picture) {
+      transform: none !important;
+      rotate: none;
+    }
+    {{ s }} .ca-intro__portrait > * { rotate: {{ section.settings.portrait_angle }}deg !important; }
+    {{ s }} .ca-intro__bottle > * { rotate: {{ section.settings.bottle_angle }}deg !important; }
+  {% endif %}
+
   /* ===== Tamaño y posición ===== */
   {% if section.settings.custom_art %}
     {{ s }} .ca-intro__portrait {
@@ -252,6 +264,11 @@
       "label": "Imagen de la edición Museo"
     },
     {"type": "checkbox", "id": "no_crop", "label": "Mostrar las imágenes completas (sin recorte)", "info": "Si una imagen se sale de la pantalla, muévela o hazla más chica con los ajustes de abajo.", "default": true},
+
+    {"type": "header", "content": "Rotación de las imágenes"},
+    {"type": "checkbox", "id": "custom_rotation", "label": "Personalizar rotación", "info": "Apagado = se quedan con la inclinación actual.", "default": false},
+    {"type": "range", "id": "portrait_angle", "label": "Rotación del retrato", "min": -20, "max": 20, "step": 1, "unit": "°", "default": -12, "visible_if": "{{ section.settings.custom_rotation }}"},
+    {"type": "range", "id": "bottle_angle", "label": "Rotación de la edición Museo", "min": -20, "max": 20, "step": 1, "unit": "°", "default": 12, "visible_if": "{{ section.settings.custom_rotation }}"},
 
     {"type": "header", "content": "Tamaño de las imágenes"},
     {"type": "checkbox", "id": "custom_art", "label": "Personalizar tamaño y posición", "info": "Apagado = se quedan como están.", "default": false},
