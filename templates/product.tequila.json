@@ -71,6 +71,7 @@
         },
         "tequila_bundles": {
           "type": "xd_tequila_bundles",
+          "disabled": true,
           "settings": {
             "heading": "Llévate el paquete",
             "names": "Dupacks\nTripacks\nCaja de 6 botellas",
