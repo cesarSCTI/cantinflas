@@ -99,7 +99,7 @@
         "show_country_selector_flag": false,
         "show_language_selector": false,
         "drawer_title": "",
-        "enable_submenu_link_in_drawer": false,
+        "enable_submenu_link_in_drawer": true,
         "typing_search": "Que buscas..",
         "suggestions_title": "",
         "suggestions_menu": ""
