@@ -228,7 +228,10 @@
           "settings": {
             "title": "Bebidas",
             "collection": "bebidas",
-            "sample_titles": ""
+            "sample_titles": "",
+            "show_button": true,
+            "button_label": "Ir a colección",
+            "button_link": ""
           }
         },
         "piece2": {
@@ -236,7 +239,10 @@
           "settings": {
             "title": "Promocionales",
             "collection": "promocionales",
-            "sample_titles": ""
+            "sample_titles": "",
+            "show_button": true,
+            "button_label": "Ir a colección",
+            "button_link": ""
           }
         }
       },
@@ -274,11 +280,28 @@
         "xd_tabs_gap": 20,
         "xd_cards_color": "",
         "xd_cards_align": "center",
+        "xd_cta_align": "center",
+        "xd_cta_font": "",
+        "xd_cta_size_desktop": 16,
+        "xd_cta_size_mobile": 15,
+        "xd_cta_weight": "600",
+        "xd_cta_bg": "#348a5c",
+        "xd_cta_color": "#ffffff",
+        "xd_cta_hover_bg": "#2a6f4a",
+        "xd_cta_hover_color": "#ffffff",
+        "xd_cta_border_width": 0,
+        "xd_cta_border_color": "#348a5c",
+        "xd_cta_radius": 40,
+        "xd_cta_pad_y": 12,
+        "xd_cta_pad_x": 40,
+        "xd_cta_gap_desktop": 64,
+        "xd_cta_gap_mobile": 48,
+        "xd_cta_full_mobile": true,
         "xd_gap_title_intro": 16,
         "xd_gap_intro_tabs": 40,
         "xd_gap_tabs_products": 32,
         "xd_padding_top_desktop": 80,
-        "xd_padding_bottom_desktop": 100,
+        "xd_padding_bottom_desktop": 80,
         "xd_padding_top_mobile": 48,
         "xd_padding_bottom_mobile": 60
       }
