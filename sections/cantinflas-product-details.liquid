@@ -223,11 +223,12 @@
           {% capture row_style %}--cd-row-title: {{ block.settings.heading_color | default: section.settings.text_color }}; --cd-row-text: {{ block.settings.body_color | default: section.settings.text_color }}; --cd-row-head-align: {{ block.settings.heading_align }}; --cd-row-text-align: {{ block.settings.text_align }};{% endcapture %}
           {% if section.settings.presentation == 'steps' and block.settings.text != blank or section.settings.presentation == 'steps' and block.settings.image != blank %}
             <details class="cantinflas-details__row" style="{{ row_style }}"
+              name="{% if water_process %}AguaProcess{% else %}CantinflasDetails{% endif %}-{{ section.id }}" data-cd-exclusive
               {% if water_process %}
-                name="AguaProcess-{{ section.id }}" data-water-stage="{{ forloop.index }}"
+                data-water-stage="{{ forloop.index }}"
                 {% if block.settings.image != blank %}data-water-stage-has-image{% endif %}
-                {% unless process_step_opened %}open{% assign process_step_opened = true %}{% endunless %}
-              {% elsif forloop.first and section.settings.xd_water_layout != 'water-faq' %}
+                {% if section.settings.first_open %}{% unless process_step_opened %}open{% assign process_step_opened = true %}{% endunless %}{% endif %}
+              {% elsif forloop.first and section.settings.first_open %}
                 open
               {% endif %}
               {{ block.shopify_attributes }}
@@ -302,6 +303,19 @@
 {% endstylesheet %}
 
 {% javascript %}
+  /* Solo una etapa abierta a la vez (respaldo para navegadores que no soportan details[name]) */
+  if (!window.__cdExclusiveReady) {
+    window.__cdExclusiveReady = true;
+    document.addEventListener('toggle', (event) => {
+      const opened = event.target;
+      if (!(opened instanceof HTMLDetailsElement) || !opened.open || !opened.hasAttribute('data-cd-exclusive')) return;
+      const group = opened.getAttribute('name');
+      document.querySelectorAll('details[data-cd-exclusive][open]').forEach((other) => {
+        if (other !== opened && other.getAttribute('name') === group) other.open = false;
+      });
+    }, true);
+  }
+
   if (window.Shopify?.designMode) {
     document.addEventListener('shopify:block:select', (event) => {
       const stage = event.target.closest('details[data-water-stage]');
@@ -317,6 +331,7 @@
     {"type":"select","id":"xd_water_layout","label":"Composición de Agua","options":[{"value":"none","label":"Original del tema"},{"value":"water-composition","label":"Composición mineral"},{"value":"water-process","label":"Proceso en cuatro etapas"},{"value":"water-faq","label":"Preguntas frecuentes"}],"default":"none"},
     {"type":"select","id":"xd_artwork","label":"Imagen original de XD","options":[{"value":"none","label":"Ninguna"},{"value":"lab","label":"Laboratorio"},{"value":"bottle","label":"Envase de Agua"}],"default":"none"},
     {"type":"color","id":"xd_faq_background","label":"Fondo de las preguntas","default":"#c22921"},
+    {"type":"checkbox","id":"first_open","label":"Dejar la primera etapa abierta al cargar","info":"Solo se puede abrir una etapa a la vez.","default":true},
     {
       "type": "text",
       "id": "heading",
