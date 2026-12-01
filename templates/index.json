@@ -228,14 +228,14 @@
           "settings": {
             "title": "Bebidas",
             "collection": "bebidas",
-            "sample_titles": "Agua Premium\nFestival Dunkel\nTequila Cantinflas"
+            "sample_titles": ""
           }
         },
         "piece2": {
           "type": "category",
           "settings": {
             "title": "Promocionales",
-            "collection": "frontpage",
+            "collection": "promocionales",
             "sample_titles": ""
           }
         }
