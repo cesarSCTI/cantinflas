@@ -28,6 +28,20 @@
     }
   {% endif %}
 
+  /* ===== Tamaños en móvil (0 = automático) ===== */
+  @media (max-width: 749px) {
+    {% if section.settings.heading_size_mobile > 0 %}
+      {{ s }} .ca-agua__heading { font-size: {{ section.settings.heading_size_mobile }}px !important; }
+    {% endif %}
+    {% if section.settings.body_size_mobile > 0 %}
+      {{ s }} .ca-agua__body,
+      {{ s }} .ca-agua__body :is(p, li) { font-size: {{ section.settings.body_size_mobile }}px !important; }
+    {% endif %}
+    {% if section.settings.highlight_size_mobile > 0 %}
+      {{ s }} .ca-intro__highlight { font-size: {{ section.settings.highlight_size_mobile }}px !important; }
+    {% endif %}
+  }
+
   /* ===== Rotación ===== */
   {% if section.settings.custom_rotation %}
     {{ s }} :is(.ca-intro__portrait, .ca-intro__bottle),
@@ -240,7 +254,7 @@
     {
       "type": "range",
       "id": "heading_size",
-      "label": "Tamaño máximo del título",
+      "label": "Tamaño del título · Escritorio",
       "default": 80,
       "min": 24,
       "max": 112,
@@ -250,13 +264,16 @@
     {
       "type": "range",
       "id": "body_size",
-      "label": "Tamaño máximo del texto",
+      "label": "Tamaño del texto · Escritorio",
       "default": 22,
       "min": 12,
       "max": 36,
       "step": 1,
       "unit": "px"
     },
+    {"type": "range", "id": "heading_size_mobile", "label": "Tamaño del título · Móvil", "info": "0 = automático (como está ahora).", "min": 0, "max": 72, "step": 1, "unit": "px", "default": 0},
+    {"type": "range", "id": "body_size_mobile", "label": "Tamaño del texto · Móvil", "info": "0 = automático.", "min": 0, "max": 28, "step": 1, "unit": "px", "default": 0},
+    {"type": "range", "id": "highlight_size_mobile", "label": "Tamaño de la frase destacada · Móvil", "info": "0 = automático.", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 0},
     {
       "type": "checkbox",
       "id": "original",
