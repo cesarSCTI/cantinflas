@@ -24,6 +24,10 @@
     assign s = '#shopify-section-' | append: section.id | append: ' .cantinflas-details'
     assign text_col = section.settings.text_column_width
     assign media_col = 100 | minus: text_col
+    assign is_faq = false
+    if section.settings.xd_water_layout == 'water-faq'
+      assign is_faq = true
+    endif
   -%}
   {% style %}
     /* ================= Móvil ================= */
@@ -51,11 +55,14 @@
     {{ s }} .cantinflas-details__intro > :first-child { margin-top: 0; }
     {{ s }} .cantinflas-details__layout { gap: {{ section.settings.gap_columns_mobile }}px !important; }
 
-    {{ s }} .cantinflas-details__row {
-      padding-block: {{ section.settings.row_pad_mobile }}px !important;
-      border-bottom: {{ section.settings.row_border_width }}px solid {{ section.settings.row_border_color | default: 'currentColor' }} !important;
-      {% if section.settings.row_bg != blank %}background: {{ section.settings.row_bg }} !important; padding-inline: {{ section.settings.row_pad_mobile }}px !important;{% endif %}
-    }
+    {%- comment -%} En "Preguntas frecuentes" cada pregunta ya es una tarjeta: no se le agrega línea ni padding extra {%- endcomment -%}
+    {% unless is_faq %}
+      {{ s }} .cantinflas-details__row {
+        padding-block: {{ section.settings.row_pad_mobile }}px !important;
+        border-bottom: {{ section.settings.row_border_width }}px solid {{ section.settings.row_border_color | default: 'currentColor' }} !important;
+        {% if section.settings.row_bg != blank %}background: {{ section.settings.row_bg }} !important; padding-inline: {{ section.settings.row_pad_mobile }}px !important;{% endif %}
+      }
+    {% endunless %}
     {{ s }} .cantinflas-details__row :is(summary, h3) {
       font-size: {{ section.settings.row_title_size_mobile }}px !important;
       font-weight: {{ section.settings.row_title_weight }} !important;
@@ -93,10 +100,12 @@
       {{ s }} .cantinflas-details__intro,
       {{ s }} .cantinflas-details__intro :is(p, li) { font-size: {{ section.settings.intro_size_desktop }}px !important; }
       {{ s }} .cantinflas-details__layout { gap: {{ section.settings.gap_columns_desktop }}px !important; }
-      {{ s }} .cantinflas-details__row { padding-block: {{ section.settings.row_pad_desktop }}px !important; }
-      {% if section.settings.row_bg != blank %}
-        {{ s }} .cantinflas-details__row { padding-inline: {{ section.settings.row_pad_desktop }}px !important; }
-      {% endif %}
+      {% unless is_faq %}
+        {{ s }} .cantinflas-details__row { padding-block: {{ section.settings.row_pad_desktop }}px !important; }
+        {% if section.settings.row_bg != blank %}
+          {{ s }} .cantinflas-details__row { padding-inline: {{ section.settings.row_pad_desktop }}px !important; }
+        {% endif %}
+      {% endunless %}
       {{ s }} .cantinflas-details__row :is(summary, h3) { font-size: {{ section.settings.row_title_size_desktop }}px !important; }
       {{ s }} .cantinflas-details__row .rte,
       {{ s }} .cantinflas-details__row .rte :is(p, li) { font-size: {{ section.settings.row_text_size_desktop }}px !important; }
@@ -452,11 +461,11 @@
     {"type": "range", "id": "row_text_size_desktop", "label": "Texto de etapa · Escritorio", "min": 10, "max": 32, "step": 1, "unit": "px", "default": 17, "visible_if": "{{ section.settings.custom_style }}"},
     {"type": "range", "id": "row_text_size_mobile", "label": "Texto de etapa · Móvil", "min": 10, "max": 24, "step": 1, "unit": "px", "default": 15, "visible_if": "{{ section.settings.custom_style }}"},
     {"type": "range", "id": "gap_row_title_text", "label": "Espacio entre título y texto de la etapa", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 10, "visible_if": "{{ section.settings.custom_style }}"},
-    {"type": "range", "id": "row_pad_desktop", "label": "Padding de cada etapa · Escritorio", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 18, "visible_if": "{{ section.settings.custom_style }}"},
+    {"type": "range", "id": "row_pad_desktop", "label": "Padding de cada etapa · Escritorio", "info": "No aplica en Preguntas frecuentes.", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 18, "visible_if": "{{ section.settings.custom_style }}"},
     {"type": "range", "id": "row_pad_mobile", "label": "Padding de cada etapa · Móvil", "min": 0, "max": 48, "step": 2, "unit": "px", "default": 14, "visible_if": "{{ section.settings.custom_style }}"},
     {"type": "color", "id": "row_bg", "label": "Fondo de cada etapa", "info": "Vacío = transparente.", "visible_if": "{{ section.settings.custom_style }}"},
     {"type": "color", "id": "row_border_color", "label": "Color de la línea separadora", "info": "Vacío = color del texto.", "visible_if": "{{ section.settings.custom_style }}"},
-    {"type": "range", "id": "row_border_width", "label": "Grosor de la línea separadora", "info": "0 = sin línea.", "min": 0, "max": 4, "step": 1, "unit": "px", "default": 1, "visible_if": "{{ section.settings.custom_style }}"},
+    {"type": "range", "id": "row_border_width", "label": "Grosor de la línea separadora", "info": "0 = sin línea. No aplica en Preguntas frecuentes.", "min": 0, "max": 4, "step": 1, "unit": "px", "default": 1, "visible_if": "{{ section.settings.custom_style }}"},
     {"type": "color", "id": "row_open_color", "label": "Color del título de la etapa abierta", "visible_if": "{{ section.settings.custom_style }}"},
     {"type": "color", "id": "row_hover_color", "label": "Color del título · Hover", "visible_if": "{{ section.settings.custom_style }}"},
 
