@@ -105,7 +105,7 @@
           "type": "separator",
           "settings": {
             "show-separator-line": true,
-            "color-background": "#E0DEDB",
+            "color-background": "#e0dedb",
             "margin-top": 0,
             "margin-bottom": 0
           }
@@ -126,7 +126,7 @@
           "type": "separator",
           "settings": {
             "show-separator-line": true,
-            "color-background": "#E0DEDB",
+            "color-background": "#e0dedb",
             "margin-top": 0,
             "margin-bottom": 0
           }
@@ -184,6 +184,9 @@
     },
     "intro": {
       "type": "cantinflas-agua-intro",
+      "custom_css": [
+        ".ca-intro__highlight {font-family: var(--font-headline) !important; font-size: clamp(20px,1.65vw,20px) !important;}"
+      ],
       "settings": {
         "heading": "¡Mucho más que agua!",
         "body": "<p>Agua premium en envase de cartón sostenible de 500 ml, inspirada en el legado de Cantinflas.</p><p>Inspirada en uno de los personajes más emblemáticos de México, esta propuesta combina calidad, sostenibilidad y un diseño exclusivo que celebra el universo de Mario Moreno.</p><p>Su presentación práctica la convierte en una opción para acompañar distintos momentos del día, mientras que su identidad visual puede hacerla atractiva para quienes disfrutan de los productos relacionados con Cantinflas.</p>",
