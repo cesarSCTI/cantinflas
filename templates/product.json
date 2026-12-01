@@ -80,8 +80,18 @@
             "background_color": "rgba(0,0,0,0)"
           }
         },
+        "separator_RmcAXx": {
+          "type": "separator",
+          "settings": {
+            "show-separator-line": false,
+            "color-background": "#000000",
+            "margin-top": 16,
+            "margin-bottom": 16
+          }
+        },
         "1c9b0bb2-fe62-4649-9439-76836162d773": {
           "type": "collapsible_tab",
+          "disabled": true,
           "settings": {
             "xd_shop_shipping": false,
             "xd_product_specs": true,
@@ -90,6 +100,16 @@
             "metafield_variables": "",
             "page": "",
             "icon": "star"
+          }
+        },
+        "separator_rneGrE": {
+          "type": "separator",
+          "disabled": true,
+          "settings": {
+            "show-separator-line": true,
+            "color-background": "#E0DEDB",
+            "margin-top": 0,
+            "margin-bottom": 0
           }
         },
         "5fed6e0f-fb7e-4874-8ba9-3321623fc828": {
@@ -103,6 +123,15 @@
             "page": "",
             "icon": "box"
           }
+        },
+        "separator_KwDWai": {
+          "type": "separator",
+          "settings": {
+            "show-separator-line": true,
+            "color-background": "#E0DEDB",
+            "margin-top": 0,
+            "margin-bottom": 0
+          }
         }
       },
       "block_order": [
@@ -112,8 +141,11 @@
         "variant_picker",
         "buy_buttons",
         "payments_badge_EFynmG",
+        "separator_RmcAXx",
         "1c9b0bb2-fe62-4649-9439-76836162d773",
-        "5fed6e0f-fb7e-4874-8ba9-3321623fc828"
+        "separator_rneGrE",
+        "5fed6e0f-fb7e-4874-8ba9-3321623fc828",
+        "separator_KwDWai"
       ],
       "custom_css": [
         ".wt-product__name {text-transform: none; line-height: 1.06;}",
@@ -179,7 +211,7 @@
         "show_product_rating": false,
         "color-body-text": "rgba(0,0,0,0)",
         "background_color": "rgba(0,0,0,0)",
-        "margin-top": 0,
+        "margin-top": 40,
         "margin-bottom": 60
       }
     }
