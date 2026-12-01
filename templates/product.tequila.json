@@ -15,11 +15,11 @@
         "title": {
           "type": "title",
           "settings": {
-            "xd_display_title": "Tequila Cantinflas Blanco",
+            "xd_display_title": "",
             "brand": "",
             "enable_vendor_link": false,
-            "size_text": 180,
-            "size_text_mobile": 140
+            "size_text": 200,
+            "size_text_mobile": 160
           }
         },
         "price": {
@@ -29,6 +29,15 @@
             "show_shipping_policy": false,
             "size_text": 140,
             "size_text_mobile": 140
+          }
+        },
+        "separator_hHgRtd": {
+          "type": "separator",
+          "settings": {
+            "show-separator-line": false,
+            "color-background": "#000000",
+            "margin-top": 16,
+            "margin-bottom": 16
           }
         },
         "text_RkNfQ4": {
@@ -69,15 +78,6 @@
           }
         },
         "separator_Qt7zAY": {
-          "type": "separator",
-          "settings": {
-            "show-separator-line": false,
-            "color-background": "#000000",
-            "margin-top": 16,
-            "margin-bottom": 16
-          }
-        },
-        "separator_WFBCzT": {
           "type": "separator",
           "settings": {
             "show-separator-line": false,
@@ -127,41 +127,21 @@
             "margin-top": 0,
             "margin-bottom": 0
           }
-        },
-        "e23830b4-3ca6-452f-a7d1-cb245a3e9282": {
-          "type": "bulletpoints",
-          "disabled": true,
-          "settings": {
-            "metafield": "custom.features",
-            "default_text": ""
-          }
-        },
-        "feature_tags_44iTGm": {
-          "type": "feature_tags",
-          "disabled": true,
-          "settings": {
-            "metafield": "custom.feature_tags",
-            "limit": 4,
-            "text_color": "rgba(0,0,0,0)",
-            "border_color": "rgba(0,0,0,0)"
-          }
         }
       },
       "block_order": [
         "title",
         "price",
+        "separator_hHgRtd",
         "text_RkNfQ4",
         "buy_buttons",
         "payments_badge_EFynmG",
         "tequila_bundles",
         "separator_Qt7zAY",
-        "separator_WFBCzT",
         "1c9b0bb2-fe62-4649-9439-76836162d773",
         "2ce0b4b1-3440-40cd-92c2-15d46e61dfca",
         "5fed6e0f-fb7e-4874-8ba9-3321623fc828",
-        "separator_jY8GV3",
-        "e23830b4-3ca6-452f-a7d1-cb245a3e9282",
-        "feature_tags_44iTGm"
+        "separator_jY8GV3"
       ],
       "custom_css": [
         ".wt-product__add-to-cart_form .shopify-payment-button__button--unbranded {background: #36845d !important; border-color: #36845d !important;}"
@@ -206,7 +186,7 @@
         "heading_color": "#f2b846",
         "heading_align": "left",
         "heading_size": 80,
-        "heading_mobile": 36,
+        "heading_mobile": 34,
         "body": "<p>Hay nombres que forman parte del corazón de un país. Cantinflas es uno de ellos.</p><p>Hoy, su legado vive en un tequila elaborado con 100% agave azul Weber, en Los Altos de Jalisco, como un homenaje a nuestras raíces, nuestra cultura y al espíritu alegre que caracterizó a Mario Moreno.</p><p>Su autenticidad, alegría, ingenio y humanidad siguen presentes, y cada botella invita a compartir, celebrar y disfrutar esos momentos que se construyen alrededor de una buena conversación y una copa de tequila.</p>",
         "body_color": "#ffffff",
         "body_align": "left",
@@ -477,11 +457,11 @@
         "h3 {font-family: baga !important;}"
       ],
       "settings": {
-        "heading": "Un perfil que se disfruta\nen cada sorbo",
+        "heading": "Un perfil que se disfruta en cada sorbo",
         "heading_color": "#c22921",
         "heading_align": "right",
         "heading_size": 80,
-        "heading_mobile": 36,
+        "heading_mobile": 30,
         "background": "#f4ede1",
         "card_background": "#ffffff",
         "card_title_color": "#252525",

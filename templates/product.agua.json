@@ -15,7 +15,7 @@
         "title": {
           "type": "title",
           "settings": {
-            "xd_display_title": "Agua Premium Cantinflas | Envase Eco-Friendly",
+            "xd_display_title": "",
             "brand": "",
             "enable_vendor_link": false,
             "size_text": 180,
@@ -74,9 +74,19 @@
           "settings": {
             "content": "",
             "desktop_text_horizontal_position": "center",
-            "badge_type": "payment_icons",
+            "badge_type": "image",
+            "desktop_image": "shopify://shop_images/Group_4.png",
             "color-body-text": "rgba(0,0,0,0)",
             "background_color": "rgba(0,0,0,0)"
+          }
+        },
+        "separator_Q6UXL6": {
+          "type": "separator",
+          "settings": {
+            "show-separator-line": false,
+            "color-background": "#000000",
+            "margin-top": 16,
+            "margin-bottom": 16
           }
         },
         "1c9b0bb2-fe62-4649-9439-76836162d773": {
@@ -91,16 +101,34 @@
             "icon": "agave"
           }
         },
+        "separator_Mjt9Xd": {
+          "type": "separator",
+          "settings": {
+            "show-separator-line": true,
+            "color-background": "#E0DEDB",
+            "margin-top": 0,
+            "margin-bottom": 0
+          }
+        },
         "5fed6e0f-fb7e-4874-8ba9-3321623fc828": {
           "type": "collapsible_tab",
           "settings": {
-            "xd_shop_shipping": true,
+            "xd_shop_shipping": false,
             "xd_product_specs": false,
             "heading": "Políticas de Envío",
             "content": "<p>Consulta las opciones y costos de envío al finalizar la compra.</p>",
             "metafield_variables": "",
             "page": "",
             "icon": "boxpackage"
+          }
+        },
+        "separator_ddJgQf": {
+          "type": "separator",
+          "settings": {
+            "show-separator-line": true,
+            "color-background": "#E0DEDB",
+            "margin-top": 0,
+            "margin-bottom": 0
           }
         }
       },
@@ -111,8 +139,11 @@
         "variant_picker",
         "buy_buttons",
         "payments_badge_EFynmG",
+        "separator_Q6UXL6",
         "1c9b0bb2-fe62-4649-9439-76836162d773",
-        "5fed6e0f-fb7e-4874-8ba9-3321623fc828"
+        "separator_Mjt9Xd",
+        "5fed6e0f-fb7e-4874-8ba9-3321623fc828",
+        "separator_ddJgQf"
       ],
       "custom_css": [
         ".wt-product__name {text-transform: none; line-height: 1.06;}",
