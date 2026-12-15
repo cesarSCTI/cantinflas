@@ -78,8 +78,18 @@
             "margin-bottom": 0
           }
         },
+        "complementary_JNKg7W": {
+          "type": "complementary",
+          "settings": {
+            "block_heading": "Llévate el paquete",
+            "product_list_limit": 3,
+            "show_vendor": false,
+            "image-ratio": "square"
+          }
+        },
         "cantinflas_bundles_tkMtnj": {
           "type": "cantinflas_bundles",
+          "disabled": true,
           "settings": {
             "add_method": "theme",
             "heading": "Llévate el paquete",
@@ -240,6 +250,7 @@
         "buy_buttons",
         "payments_badge_EFynmG",
         "separator_Q3hUgE",
+        "complementary_JNKg7W",
         "cantinflas_bundles_tkMtnj",
         "separator_Qt7zAY",
         "1c9b0bb2-fe62-4649-9439-76836162d773",
