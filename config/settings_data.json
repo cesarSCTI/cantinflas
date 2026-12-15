@@ -87,7 +87,7 @@
     "collection_cross_sells": "",
     "enable_free_shipping_bar": true,
     "free_shipping_bar_amount": "999",
-    "free_shipping_bar_text": "¡Gasta ||amount|| más y obtén envío GRATIS!",
+    "free_shipping_bar_text": "¡Necesitas ||amount|| más para obtener envío GRATIS!",
     "free_shipping_bar_text_success": "¡Ya tienes envío gratis!",
     "show_flag_in_localization_drawer": false,
     "currency_code_enabled": true,
