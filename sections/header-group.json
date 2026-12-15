@@ -14,6 +14,13 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
+        "announcement_zCWxT8": {
+          "type": "announcement",
+          "settings": {
+            "text": "Envío gratis desde $999.00 MXN",
+            "link": ""
+          }
+        },
         "announcement_pHd987": {
           "type": "announcement",
           "settings": {
@@ -23,6 +30,7 @@
         }
       },
       "block_order": [
+        "announcement_zCWxT8",
         "announcement_pHd987"
       ],
       "custom_css": [
@@ -32,7 +40,7 @@
         "xd_text_controls": true,
         "xd_text_color": "#ffffff",
         "xd_text_align": "center",
-        "marquee": false,
+        "marquee": true,
         "animation_speed": "150",
         "checkbox_close_announcement": false,
         "color-body-text": "#ffffff",
