@@ -145,6 +145,11 @@
         "type": "shopify://apps/instafeed/blocks/head-block/c447db20-095d-4a10-9725-b5977662c9d5",
         "disabled": false,
         "settings": {}
+      },
+      "15788432985743173273": {
+        "type": "shopify://apps/terms-and-conditions/blocks/embed/01a10e06-6568-7741-9b35-a5afaba58e66",
+        "disabled": false,
+        "settings": {}
       }
     }
   },
