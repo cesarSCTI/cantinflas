@@ -89,6 +89,15 @@
             "margin-bottom": 16
           }
         },
+        "complementary_kPmQNg": {
+          "type": "complementary",
+          "settings": {
+            "block_heading": "Llévate el paquete",
+            "product_list_limit": 3,
+            "show_vendor": false,
+            "image-ratio": "square"
+          }
+        },
         "1c9b0bb2-fe62-4649-9439-76836162d773": {
           "type": "collapsible_tab",
           "disabled": true,
@@ -142,6 +151,7 @@
         "buy_buttons",
         "payments_badge_EFynmG",
         "separator_RmcAXx",
+        "complementary_kPmQNg",
         "1c9b0bb2-fe62-4649-9439-76836162d773",
         "separator_rneGrE",
         "5fed6e0f-fb7e-4874-8ba9-3321623fc828",
