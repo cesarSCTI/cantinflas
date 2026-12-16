@@ -96,11 +96,52 @@
         "margin-top": 0,
         "margin-bottom": 20
       }
+    },
+    "rich_text_8aHxc7": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_Qw86PP": {
+          "type": "heading",
+          "settings": {
+            "heading": "¿Necesitas factura?",
+            "disable_on_mobile": false,
+            "size_heading": 70,
+            "size_heading_mobile": 100
+          }
+        },
+        "text_zbrWNA": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Solicita tu factura a <a>tienda@cantinflas.com</a> dentro del mismo mes de tu compra, con tu número de pedido y tu constancia de situación fiscal.</p>",
+            "disable_on_mobile": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_Qw86PP",
+        "text_zbrWNA"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_width": "regular",
+        "desktop_text_horizontal_position": "center",
+        "color-body-text": "transparent",
+        "background_color": "transparent",
+        "margin-top": 0,
+        "margin-bottom": 20,
+        "xd_heading_color": "#000000",
+        "xd_heading_align": "inherit",
+        "xd_body_color": "",
+        "xd_body_align": "inherit",
+        "xd_button_color": "",
+        "xd_button_align": "inherit"
+      }
     }
   },
   "order": [
     "cart-items",
     "cart-footer",
-    "featured-collection"
+    "featured-collection",
+    "rich_text_8aHxc7"
   ]
 }
