@@ -14,10 +14,17 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
+        "announcement_pHd987": {
+          "type": "announcement",
+          "settings": {
+            "text": "Envíos a toda la República Mexicana",
+            "link": ""
+          }
+        },
         "announcement_GitAcB": {
           "type": "announcement",
           "settings": {
-            "text": "Productos oficiales de la Tienda del Museo Cantinflas",
+            "text": "Productos oficiales del Museo Cantinflas",
             "link": ""
           }
         },
@@ -27,19 +34,12 @@
             "text": "Envío gratis desde $999.00 MXN",
             "link": ""
           }
-        },
-        "announcement_pHd987": {
-          "type": "announcement",
-          "settings": {
-            "text": "Envíos a toda la República Mexicana",
-            "link": ""
-          }
         }
       },
       "block_order": [
+        "announcement_pHd987",
         "announcement_GitAcB",
-        "announcement_zCWxT8",
-        "announcement_pHd987"
+        "announcement_zCWxT8"
       ],
       "custom_css": [
         ".wt-announcement {font-weight: bold !important; text-transform: uppercase; padding: 5px 0px;}"
@@ -48,7 +48,7 @@
         "xd_text_controls": true,
         "xd_text_color": "#ffffff",
         "xd_text_align": "center",
-        "marquee": true,
+        "marquee": false,
         "animation_speed": "150",
         "checkbox_close_announcement": false,
         "color-body-text": "#ffffff",
