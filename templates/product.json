@@ -71,6 +71,7 @@
         },
         "payments_badge_EFynmG": {
           "type": "payments_badge",
+          "disabled": true,
           "settings": {
             "content": "",
             "desktop_text_horizontal_position": "center",
