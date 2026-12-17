@@ -69,7 +69,7 @@
         "spacing_desktop": "24",
         "full-width-enabled": true,
         "spacing_mobile": "12",
-        "image_ratio": "adapt",
+        "image_ratio": "square",
         "show_video": false,
         "show_secondary_image": true,
         "show_vendor": false,
